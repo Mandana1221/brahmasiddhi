@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カンダナ第3章 解説</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho+B1:wght@600;800&display=swap">
+<style>
+/* 相手（ニヤーヤなど）の主張＝黄土、シュリーハルシャの応答＝藍、補説＝緑灰。全図表で共通 */
+:root{
+  --bg:#f5f6f2; --surface:#ffffff; --ink:#1f2a2e; --muted:#5b6866; --rule:#d5dbd6;
+  --sid:#2f4a8a; --sid-soft:#e3e8f4; --pp:#9a6a12; --pp-soft:#f5ead2; --neu:#4f6b63; --neu-soft:#e3ece8;
+  --f-head:"Noto Serif","Shippori Mincho B1","Noto Serif JP",serif;
+  --f-body:"Noto Sans","Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  --f-term:"Noto Serif","Georgia",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141a1c; --surface:#1b2326; --ink:#e3e8e6; --muted:#9aa8a5; --rule:#33403f;
+  --sid:#9db3ec; --sid-soft:#22304e; --pp:#e2b45c; --pp-soft:#3a2f17; --neu:#9cc3b6; --neu-soft:#1f3330; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141a1c; --surface:#1b2326; --ink:#e3e8e6; --muted:#9aa8a5; --rule:#33403f;
+  --sid:#9db3ec; --sid-soft:#22304e; --pp:#e2b45c; --pp-soft:#3a2f17; --neu:#9cc3b6; --neu-soft:#1f3330; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.85}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 5rem}
+h1,h2,h3,h4{font-family:var(--f-head);text-wrap:balance;line-height:1.4;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800}
+h2{font-size:1.55rem;font-weight:800;margin-top:3.5rem;padding-top:1.2rem;border-top:2px solid var(--ink)}
+h3{font-size:1.25rem;font-weight:600;margin-top:2.4rem}
+h4{font-size:1.05rem;font-weight:600;margin-top:1.6rem}
+p{margin:.8rem 0}
+i,.t{font-family:var(--f-term);font-style:italic}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.lede{color:var(--muted);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.88rem;color:var(--muted);margin-top:1rem}
+.pg{font-family:var(--f-term);font-size:.82em;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;font-size:.85rem;margin:1.2rem 0}
+.chip{display:inline-flex;align-items:center;gap:.4rem}
+.chip::before{content:"";width:.85rem;height:.85rem;border-radius:3px;background:var(--c);display:inline-block}
+.pp{--c:var(--pp)} .sid{--c:var(--sid)} .neu{--c:var(--neu)}
+nav.toc{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1rem 1.2rem;margin-top:1.6rem}
+nav.toc ol{margin:.3rem 0 0;padding-left:1.4rem}
+nav.toc ol ol{padding-left:1.2rem;font-size:.92rem}
+nav.toc a{color:var(--sid)}
+.tbl{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--surface)}
+th,td{border:1px solid var(--rule);padding:.5rem .65rem;vertical-align:top;text-align:left}
+th{background:var(--neu-soft);font-weight:600}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-term)}
+tr.part td{background:var(--sid-soft);font-weight:600}
+td.p{color:var(--pp)} td.s{color:var(--sid)}
+.tag{font-size:.72rem;padding:.05rem .4rem;border-radius:3px;margin-right:.35rem;white-space:nowrap;vertical-align:1px}
+.tag.p{background:var(--pp-soft);color:var(--pp)} .tag.s{background:var(--sid-soft);color:var(--sid)} .tag.n{background:var(--neu-soft);color:var(--neu)}
+figure{margin:1.4rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1rem}
+figure .svg{overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .term{font-family:var(--f-term);font-style:italic}
+svg .box-s{fill:var(--sid-soft);stroke:var(--sid)} svg .box-p{fill:var(--pp-soft);stroke:var(--pp)} svg .box-n{fill:var(--neu-soft);stroke:var(--neu)}
+svg .ln{stroke:var(--muted);fill:none;stroke-width:1.4} svg .ln-s{stroke:var(--sid);fill:none;stroke-width:1.8} svg .ln-p{stroke:var(--pp);fill:none;stroke-width:1.8}
+svg .dash{stroke-dasharray:5 4}
+svg .x{stroke:var(--pp);stroke-width:2.4}
+svg .mut{fill:var(--muted)} svg .s{fill:var(--sid)} svg .p{fill:var(--pp)}
+svg .fs{fill:var(--sid-soft)} svg .fp{fill:var(--pp-soft)} svg .fn{fill:var(--neu-soft)}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:3px solid var(--neu);background:var(--neu-soft);font-size:.95rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+.pair>div{min-width:0;background:var(--surface);border:1px solid var(--rule);border-top:3px solid var(--c);border-radius:4px;padding:.7rem 1rem}
+.pair h4{margin:0 0 .3rem}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+.point{background:var(--sid-soft);border-radius:6px;padding:.8rem 1rem;margin:1.2rem 0}
+.point b:first-child{color:var(--sid)}
+.q{background:var(--surface);border:1px dashed var(--rule);border-radius:6px;padding:.8rem 1rem;margin:1.2rem 0}
+.note{font-size:.85rem;color:var(--muted)}
+a{color:var(--sid)}
+a:focus-visible{outline:2px solid var(--sid);outline-offset:2px}
+.back{font-size:.85rem;margin:0 0 1.2rem}
+dl.gl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1rem;margin:1rem 0}
+dl.gl dt{font-weight:600} dl.gl dd{margin:0}
+@media (max-width:560px){dl.gl{grid-template-columns:1fr} dl.gl dd{margin-bottom:.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="index.html">← 原典研究の書庫</a>　｜　<a href="khandana_kadan.html">科段（全章）</a>　｜　<a href="khandana_kaisetsu_1.html">第1章</a>・<a href="khandana_kaisetsu_2.html">第2章</a>の解説</p>
+
+<header>
+  <p class="eyebrow">Śrīharṣa · Khaṇḍanakhaṇḍakhādya · Chapter 3</p>
+  <h1>『カンダナカンダカーディヤ』第3章 解説</h1>
+  <p class="lede">第3章「代名詞の意味の定義不能」を、大学1年生向けに図と表で解説します。たった9頁の短い章ですが、「〜は何か？」という一つの問いの中の「何」という小さな語から、問いそのものが成り立たないことを示す、頭の体操のような章です。</p>
+  <div class="meta"><span>底本：Chowkhamba Vidyabhawan 版（Svāmī Yogīndrānanda 校訂）のサンスクリット本文</span><span>〔p.〕は底本の印刷頁</span><span>節番号は<a href="khandana_kadan.html">科段</a>と共通</span></div>
+  <div class="legend">
+    <span class="chip pp">問う人（相手）の主張</span>
+    <span class="chip sid">シュリーハルシャの応答</span>
+    <span class="chip neu">補足・中立</span>
+  </div>
+  <nav class="toc" aria-label="このページの構成">
+    <strong>このページの構成</strong>
+    <ol>
+      <li><a href="#intro">第3章のあらまし</a></li>
+      <li><a href="#words">まず覚えたい用語</a></li>
+      <li><a href="#map">第3章の地図</a></li>
+      <li><a href="#s2">3.2　「何」は四つのどの意味か</a></li>
+      <li><a href="#s24">3.2.4　問いには同じ言葉で答える</a></li>
+      <li><a href="#s3">3.3　問う人は何を知っているのか</a></li>
+      <li><a href="#s4">3.4　結び</a></li>
+      <li><a href="#summary">まとめと考える問い</a></li>
+    </ol>
+  </nav>
+</header>
+
+<!-- ============ 1 ============ -->
+<h2 id="intro">1. 第3章のあらまし</h2>
+
+<h3>代名詞とは</h3>
+<p>サンスクリット文法でいう<b>代名詞</b>（<i>sarvanāman</i>）には、「それ（<i>tad</i>）」「これ（<i>idam</i>）」「何（<i>kim</i>）」などが含まれます。私たちは毎日これらの語を使い、「それを取って」「何がほしい？」と、ほとんどの会話が代名詞に頼っています。第3章はこう始まります〔p.591〕。</p>
+<blockquote>多くの言語活動が依拠する代名詞の意味は、どう定義できるのか。</blockquote>
+<p>第1章で「定義対象は定義にかかっているが、定義は成り立たない」と述べたシュリーハルシャは、ここで、議論の場でいちばんよく使われる代名詞「何」を例に、それを実地に示します。</p>
+
+<h3>舞台は「神の存在」の論争</h3>
+<p>例として取り上げられるのは、神（<i>īśvara</i>）の存在をめぐる論争です。ある人がこう問います。</p>
+<blockquote><span class="tag p">問う人</span>神の存在について、認識手段は<b>何</b>か（<i>kiṃ pramāṇam</i>）？</blockquote>
+<p>つまり「神がいると、何によって分かるのか。根拠を示せ」という問いです。この章では、シュリーハルシャは<b>神の存在を論証する側</b>に立って答えています（「我々の神の成立の望みはたやすく叶う」〔p.596〕）。第1章1.9で「否定の論法は、どの学派の立場に立っても使える」と述べていたとおり、ここでは神を認める立場に立って、問う人の問いを崩してみせるのです。</p>
+
+<div class="tbl"><table>
+<thead><tr><th>章</th><th>主題</th><th>頁</th><th>頁数</th></tr></thead>
+<tbody>
+<tr><td>第1章</td><td>認識手段と誤った理由の定義の否定</td><td class="num">5–548</td><td class="num">544</td></tr>
+<tr><td>第2章</td><td>敗北の判定基準の否定</td><td class="num">549–590</td><td class="num">42</td></tr>
+<tr class="part"><td>第3章</td><td>代名詞の意味の否定 ← このページ</td><td class="num">591–599</td><td class="num">9</td></tr>
+<tr><td>第4章</td><td>さまざまな基本概念の否定</td><td class="num">600–792</td><td class="num">193</td></tr>
+</tbody></table></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="words">2. まず覚えたい用語</h2>
+<div class="tbl"><table>
+<thead><tr><th>用語</th><th>原語</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td>代名詞</td><td><i>sarvanāman</i></td><td>「それ」「これ」「何」など、具体的な名前の代わりに使う語</td></tr>
+<tr><td>何</td><td><i>kim</i></td><td>疑問の代名詞。非難・軽蔑・推測・問いなど、いくつもの意味で使われる</td></tr>
+<tr><td>神</td><td><i>īśvara</i></td><td>世界を造った主宰神。ニヤーヤ学派は推論で神の存在を論証する</td></tr>
+<tr><td>認識手段</td><td><i>pramāṇa</i></td><td>正しい認識を生む手段（知覚・推論など）</td></tr>
+<tr><td>知りたい欲求</td><td><i>jijñāsā</i></td><td>「知りたい」という気持ち。まったく知らないものには起こらない</td></tr>
+<tr><td>不足の誤り</td><td>―</td><td>言うべきことを言っていないという欠陥</td></tr>
+<tr><td>非確定</td><td><i>anadhyavasāya</i></td><td>「何かあるが、何か分からない」というぼんやりした認識</td></tr>
+<tr><td>特殊</td><td><i>viśeṣa</i></td><td>一般（類）に対して、個別のもの・個別の種類</td></tr>
+</tbody></table></div>
+
+<!-- ============ 3 ============ -->
+<h2 id="map">3. 第3章の地図</h2>
+<figure>
+<div class="svg"><svg viewBox="0 0 760 250" role="img" aria-labelledby="f1t">
+<title id="f1t">第3章の構成</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker></defs>
+<rect x="250" y="10" width="260" height="56" rx="8" class="box-p"/>
+<text x="380" y="34" text-anchor="middle" font-size="13" font-weight="700">「神の存在について認識手段は何か」</text>
+<text x="380" y="54" text-anchor="middle" font-size="12" class="mut">問う人の問い〔p.591〕</text>
+<path d="M380 66 V82 M190 82 H570 M190 82 V98 M570 82 V98" class="ln"/>
+<rect x="30" y="100" width="320" height="90" rx="8" class="box-s"/>
+<text x="190" y="128" text-anchor="middle" font-weight="700">攻め方A：「何」という語の意味</text>
+<text x="190" y="152" text-anchor="middle" font-size="12">非難・軽蔑・推測・問いのどれか</text>
+<text x="190" y="172" text-anchor="middle" font-size="12" class="mut">3.2〔pp.591–595〕</text>
+<rect x="410" y="100" width="320" height="90" rx="8" class="box-s"/>
+<text x="570" y="128" text-anchor="middle" font-weight="700">攻め方B：問う人の頭の中</text>
+<text x="570" y="152" text-anchor="middle" font-size="12">知りたい欲求のもとにある認識は正しいか誤りか</text>
+<text x="570" y="172" text-anchor="middle" font-size="12" class="mut">3.3〔pp.596–599〕</text>
+<text x="380" y="230" text-anchor="middle" font-size="13">「何」の<tspan font-weight="700">語の意味</tspan>からも、問いを発する<tspan font-weight="700">心の状態</tspan>からも、問いは成り立たない</text>
+</svg></div>
+<figcaption>図1　第3章の二つの攻め方。前半は言葉の側から、後半は問う人の心の側から問いを崩す。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<thead><tr><th>節</th><th>内容</th><th>頁</th></tr></thead>
+<tbody>
+<tr><td class="num">3.1</td><td>序：代名詞の意味はどう定義できるのか</td><td class="num">591</td></tr>
+<tr><td class="num">3.2</td><td>「何」は非難・軽蔑・推測・問いのどれの意味か</td><td class="num">591–595</td></tr>
+<tr><td class="num">3.3</td><td>知りたい欲求の原因である認識は、正しいか誤りか</td><td class="num">596–599</td></tr>
+<tr><td class="num">3.4</td><td>結び：他の代名詞も同じように否定できる</td><td class="num">599</td></tr>
+</tbody></table></div>
+
+<!-- ============ 3.2 ============ -->
+<h2 id="s2">4. 3.2　「何」は四つのどの意味か〔pp.591–595〕</h2>
+<p>日本語の「何」も、いつも質問とは限りません。「何を言うか！」（非難）、「何だ、こんなもの」（軽蔑）、「何かの間違いだろうか」（推測）、「これは何？」（問い）。サンスクリットの <i>kim</i> も同じです。シュリーハルシャは、問う人の「何」がどの意味でも困ったことになると示します。</p>
+
+<figure>
+<div class="svg"><svg viewBox="0 0 760 330" role="img" aria-labelledby="f2t">
+<title id="f2t">何の四つの意味</title>
+<rect x="290" y="10" width="180" height="44" rx="6" class="box-p"/><text x="380" y="38" text-anchor="middle" font-weight="700">「何（kim）」</text>
+<path d="M380 54 V70 M95 70 H665 M95 70 V84 M285 70 V84 M475 70 V84 M665 70 V84" class="ln"/>
+<rect x="20" y="86" width="150" height="70" rx="6" class="box-n"/><text x="95" y="114" text-anchor="middle" font-weight="700">① 非難</text><text x="95" y="138" text-anchor="middle" font-size="11.5">「認識手段などない」</text>
+<rect x="210" y="86" width="150" height="70" rx="6" class="box-n"/><text x="285" y="114" text-anchor="middle" font-weight="700">② 軽蔑</text><text x="285" y="138" text-anchor="middle" font-size="11.5">「劣った認識手段だ」</text>
+<rect x="400" y="86" width="150" height="70" rx="6" class="box-n"/><text x="475" y="114" text-anchor="middle" font-weight="700">③ 推測</text><text x="475" y="138" text-anchor="middle" font-size="11.5">「これだろうか」</text>
+<rect x="590" y="86" width="150" height="70" rx="6" class="box-n"/><text x="665" y="114" text-anchor="middle" font-weight="700">④ 問い</text><text x="665" y="138" text-anchor="middle" font-size="11.5">「どれか教えて」</text>
+<path d="M95 156 V174 M285 156 V174 M475 156 V174 M665 156 V174" class="ln"/>
+<rect x="20" y="176" width="150" height="110" rx="6" class="box-s"/>
+<text x="95" y="200" text-anchor="middle" font-size="11.5">主張だけで理由を</text><text x="95" y="218" text-anchor="middle" font-size="11.5">言っていない</text><text x="95" y="246" text-anchor="middle" font-size="12" font-weight="700" class="s">不足の誤り</text><text x="95" y="272" text-anchor="middle" font-size="11" class="mut">pp.591–592</text>
+<rect x="210" y="176" width="150" height="110" rx="6" class="box-s"/>
+<text x="285" y="200" text-anchor="middle" font-size="11.5">「認識手段なのに</text><text x="285" y="218" text-anchor="middle" font-size="11.5">証明しない」は矛盾</text><text x="285" y="246" text-anchor="middle" font-size="12" font-weight="700" class="s">矛盾か無用</text><text x="285" y="272" text-anchor="middle" font-size="11" class="mut">p.592</text>
+<rect x="400" y="176" width="150" height="110" rx="6" class="box-s"/>
+<text x="475" y="200" text-anchor="middle" font-size="11.5">「これか、あれか」の</text><text x="475" y="218" text-anchor="middle" font-size="11.5">別の候補を言っていない</text><text x="475" y="246" text-anchor="middle" font-size="12" font-weight="700" class="s">不足の誤り</text><text x="475" y="272" text-anchor="middle" font-size="11" class="mut">p.593</text>
+<rect x="590" y="176" width="150" height="110" rx="6" class="box-s"/>
+<text x="665" y="200" text-anchor="middle" font-size="11.5">答えは</text><text x="665" y="218" text-anchor="middle" font-size="11.5">「同じ言葉」で返せる</text><text x="665" y="246" text-anchor="middle" font-size="12" font-weight="700" class="s">答えは簡単</text><text x="665" y="272" text-anchor="middle" font-size="11" class="mut">pp.593–595</text>
+<text x="380" y="316" text-anchor="middle" font-size="13" class="s">①〜③なら問う人の側に誤りがあり、④なら答えるのはたやすい</text>
+</svg></div>
+<figcaption>図2　「何」の四つの意味と、それぞれの結果。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+<thead><tr><th>「何」の意味</th><th class="p">問いはこう読める</th><th class="s">シュリーハルシャの応答</th><th>頁</th></tr></thead>
+<tbody>
+<tr><td>① 非難</td><td>「神の存在に認識手段などない」</td><td>それは主張にすぎない。主張だけでは証明にならないので、理由などを言うべきなのに言っていない（不足の誤り）</td><td class="num">591–592</td></tr>
+<tr><td>② 軽蔑</td><td>「神の存在についての、劣った認識手段だ」</td><td>これも主張にすぎない。「証明しないから劣っている」なら、「認識手段なのに証明しない」は矛盾。別の理由なら、それを言え。「認識手段」は比喩だと言っても、本物の認識手段に使えば比喩でなく、見かけの認識手段に使えば指摘する意味がない。「神の存在について」という限定も無用になる</td><td class="num">592</td></tr>
+<tr><td>③ 推測</td><td>「これが認識手段だろうか」</td><td>推測なら「これか、それとも別のものか」と別の候補も言うべきなのに言っていない（不足の誤り）</td><td class="num">593</td></tr>
+<tr><td>④ 問い</td><td>「認識手段はどれか、教えてほしい」</td><td>答えは簡単。次の節で見る</td><td class="num">593–595</td></tr>
+</tbody></table></div>
+
+<!-- ============ 3.2.4 ============ -->
+<h2 id="s24">5. 3.2.4　問いには同じ言葉で答える〔pp.593–595〕</h2>
+<p>「何」が本当に問いなら、シュリーハルシャはまじめに答えます。ただし、その答え方が人を食っています。問う人が使った<b>同じ言葉</b>で答えるのです。</p>
+
+<div class="tbl"><table>
+<thead><tr><th class="p">問う人が求めるもの</th><th class="s">シュリーハルシャの答え</th><th>理由</th></tr></thead>
+<tbody>
+<tr><td>認識手段<b>一般</b></td><td>「神の存在について、認識手段（がある）」</td><td>問われたことに答えればよい。認識手段一般は「認識手段」という語で言われている〔pp.593–594〕</td></tr>
+<tr><td>認識手段の<b>特殊</b>（どの種類か）</td><td>答えはやはり「認識手段」。その特殊は何かと問われれば「<b>特殊</b>」</td><td>問いの文の「何」は「特殊」と同じものを指す。だから答えの文の「特殊」も同じものを指す〔p.594〕</td></tr>
+<tr><td>その認識手段の<b>個体</b>そのもの</td><td>答えはやはり「特殊」</td><td>問いの「特殊」が他のすべてから区別される個体を指すなら、答えの「特殊」も同じ個体を指す〔pp.594–595〕</td></tr>
+<tr><td>「推論か、他のものか」</td><td>「推論」</td><td>「どの推論か」と問われれば、また同じように答える〔p.595〕</td></tr>
+</tbody></table></div>
+
+<figure>
+<div class="svg"><svg viewBox="0 0 760 260" role="img" aria-labelledby="f3t">
+<title id="f3t">問いと答えの鏡</title>
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker></defs>
+<rect x="20" y="40" width="320" height="110" rx="10" class="box-p"/>
+<text x="180" y="68" text-anchor="middle" font-weight="700">問いの文</text>
+<text x="180" y="98" text-anchor="middle" font-size="14">神の存在について、</text>
+<text x="180" y="122" text-anchor="middle" font-size="14">認識手段は<tspan font-weight="700" class="p">何（の特殊）</tspan>か？</text>
+<rect x="420" y="40" width="320" height="110" rx="10" class="box-s"/>
+<text x="580" y="68" text-anchor="middle" font-weight="700">答えの文</text>
+<text x="580" y="98" text-anchor="middle" font-size="14">神の存在について、</text>
+<text x="580" y="122" text-anchor="middle" font-size="14">認識手段は<tspan font-weight="700" class="s">特殊</tspan>である。</text>
+<path d="M340 95 H418" class="ln" marker-end="url(#ar2)"/>
+<text x="380" y="85" text-anchor="middle" font-size="11" class="mut">同じ言葉</text>
+<text x="380" y="190" text-anchor="middle" font-size="13">問いの言葉が指すものを、答えの同じ言葉もそのまま指す</text>
+<text x="380" y="216" text-anchor="middle" font-size="12.5" class="s">「あなたの問いの文が意図するものを、我々の答えの文が示した」〔pp.594–595〕</text>
+</svg></div>
+<figcaption>図3　問いと答えの鏡。問う人が自分の問いの対象をどんな言葉で言っても、答える側は同じ言葉で返せる。</figcaption>
+</figure>
+
+<p>シュリーハルシャはこれを二つの偈にまとめます〔p.595〕。</p>
+<blockquote>偈1：問う者が自分の問いの対象をどんな言葉でどう述べるか、答える者も同じ言葉で同じものを言うべきだ。<br>偈2：問いの対象をその言葉で言えば答えになる。あなたもこの同じ言葉で自分の問いの対象を言ったのだ。</blockquote>
+
+<div class="point"><b>ポイント</b>　ふざけた答えに見えますが、狙いは真剣です。「何」という代名詞の意味を相手がはっきり定義できない限り、問いの対象もはっきりしない。対象がはっきりしない問いには、同じくらいはっきりしない答えで十分だ、というわけです。「何」の意味を定義しようとすれば、結局「問いの対象」を問いの言葉で言い直すしかない――ここに代名詞の意味の定義不能が表れています。</div>
+
+<!-- ============ 3.3 ============ -->
+<h2 id="s3">6. 3.3　問う人は何を知っているのか〔pp.596–599〕</h2>
+<p>後半では、言葉ではなく<b>問う人の心</b>に目を向けます。出発点はこうです〔p.596〕。</p>
+<blockquote>問いの「何」からは、対象が<b>知りたいもの</b>だと分かる。知りたい欲求は、まったく知らないものには起こらない。</blockquote>
+<p>たとえば、存在すら知らないものについて「それは何？」とは聞けません。だから問う人は、神の認識手段について<b>すでに何らかの認識</b>をもっているはずです。では、その認識は正しいのか、誤っているのか。</p>
+
+<figure>
+<div class="svg"><svg viewBox="0 0 760 380" role="img" aria-labelledby="f4t">
+<title id="f4t">問う人の認識の分岐</title>
+<rect x="230" y="10" width="300" height="56" rx="6" class="box-p"/>
+<text x="380" y="34" text-anchor="middle" font-size="13" font-weight="700">問う人の「知りたい欲求」のもとにある認識</text>
+<text x="380" y="54" text-anchor="middle" font-size="12" class="mut">pp.596–599</text>
+<path d="M380 66 V82 M100 82 H660 M100 82 V96 M287 82 V96 M473 82 V96 M660 82 V96" class="ln"/>
+<rect x="20" y="98" width="160" height="56" rx="6" class="box-n"/><text x="100" y="124" text-anchor="middle" font-size="12.5" font-weight="700">正しい認識</text><text x="100" y="144" text-anchor="middle" font-size="11" class="mut">3.3.1</text>
+<rect x="207" y="98" width="160" height="56" rx="6" class="box-n"/><text x="287" y="124" text-anchor="middle" font-size="12.5" font-weight="700">誤った認識</text><text x="287" y="144" text-anchor="middle" font-size="11" class="mut">3.3.2–3.3.5</text>
+<rect x="393" y="98" width="160" height="56" rx="6" class="box-n"/><text x="473" y="124" text-anchor="middle" font-size="12.5" font-weight="700">疑い</text><text x="473" y="144" text-anchor="middle" font-size="11" class="mut">3.3.6–3.3.7</text>
+<rect x="580" y="98" width="160" height="56" rx="6" class="box-n"/><text x="660" y="124" text-anchor="middle" font-size="12.5" font-weight="700">非確定</text><text x="660" y="144" text-anchor="middle" font-size="11" class="mut">3.3.8</text>
+<path d="M100 154 V172 M287 154 V172 M473 154 V172 M660 154 V172" class="ln"/>
+<rect x="20" y="174" width="160" height="150" rx="6" class="box-s"/>
+<text x="100" y="198" text-anchor="middle" font-size="11.5">その認識が認識手段を</text><text x="100" y="216" text-anchor="middle" font-size="11.5">示し、認識手段が</text><text x="100" y="234" text-anchor="middle" font-size="11.5">神の存在を示す</text>
+<text x="100" y="270" text-anchor="middle" font-size="12" font-weight="700" class="s">神の存在は</text><text x="100" y="290" text-anchor="middle" font-size="12" font-weight="700" class="s">たやすく成立</text>
+<rect x="207" y="174" width="160" height="150" rx="6" class="box-s"/>
+<text x="287" y="198" text-anchor="middle" font-size="11.5">誤った認識を我々にも</text><text x="287" y="216" text-anchor="middle" font-size="11.5">生ませたいのか？</text>
+<text x="287" y="252" text-anchor="middle" font-size="12" font-weight="700" class="s">それは得意な</text><text x="287" y="272" text-anchor="middle" font-size="12" font-weight="700" class="s">あなたが自分で</text><text x="287" y="292" text-anchor="middle" font-size="12" font-weight="700" class="s">やればよい</text>
+<rect x="393" y="174" width="160" height="150" rx="6" class="box-s"/>
+<text x="473" y="198" text-anchor="middle" font-size="11.5">本当に疑うなら</text><text x="473" y="216" text-anchor="middle" font-size="11.5">論争相手ではなく弟子。</text><text x="473" y="234" text-anchor="middle" font-size="11.5">わざとの疑いなら、</text><text x="473" y="252" text-anchor="middle" font-size="11.5">先に確定がある</text>
+<text x="473" y="282" text-anchor="middle" font-size="12" font-weight="700" class="s">弟子になるか、</text><text x="473" y="302" text-anchor="middle" font-size="12" font-weight="700" class="s">確定を論難される</text>
+<rect x="580" y="174" width="160" height="150" rx="6" class="box-s"/>
+<text x="660" y="198" text-anchor="middle" font-size="11.5">ぼんやりした認識も</text><text x="660" y="216" text-anchor="middle" font-size="11.5">正しいか誤りかの</text><text x="660" y="234" text-anchor="middle" font-size="11.5">どちらか</text>
+<text x="660" y="270" text-anchor="middle" font-size="12" font-weight="700" class="s">二択に</text><text x="660" y="290" text-anchor="middle" font-size="12" font-weight="700" class="s">逆戻り</text>
+<text x="380" y="360" text-anchor="middle" font-size="13" class="s">どの場合でも、問う人は「神の認識手段は何か」と問う立場に立てない</text>
+</svg></div>
+<figcaption>図4　問う人の認識の四つの場合。「互いに矛盾するとき、第三の場合はない」という道理で、最後は正しいか誤りかの二択に戻る〔p.599〕。</figcaption>
+</figure>
+
+<h3>誤った認識の場合〔pp.596–598〕</h3>
+<p>この部分は、シュリーハルシャの皮肉がもっとも冴えるところです。</p>
+<div class="tbl"><table>
+<thead><tr><th class="p">問う人の望み（想定）</th><th class="s">シュリーハルシャの応答</th><th>頁</th></tr></thead>
+<tbody>
+<tr><td>自分の誤った認識の対象について、我々にも誤った認識を生ませたい</td><td>自分でできることを他人に頼むことはない。誤った認識を生むのが得意なあなたがやればよい。我々は正しい認識を生む者で、誤った認識にはまったく無力だ</td><td class="num">596–597</td></tr>
+<tr><td>自分の誤った認識の対象を、正しい認識の対象にしてほしい</td><td>矛盾している。誤った認識の対象となっている形のままで、正しい認識の対象にはならない</td><td class="num">597</td></tr>
+<tr><td>あなたの定説に従って正しい認識を生むべきだから問う</td><td>あなたが誤って認識手段と思っている見かけの手段を説くのは、我々の定説ではない。むしろ、あなたが誤って見かけだと思っている本物の認識手段を示すのが我々の定説だ</td><td class="num">597</td></tr>
+<tr><td>認識手段によるかどうかにかかわらず知らせてほしい</td><td>それなら誤った認識でも足りるので、やはり「自分でできることを他人に頼む」ことになる</td><td class="num">598</td></tr>
+</tbody></table></div>
+
+<h3>疑いの場合〔pp.598–599〕</h3>
+<div class="pair">
+<div style="--c:var(--pp)"><h4>本当に疑っているなら</h4><p>あなたは意見の対立する論争相手ではなく、すべてを疑う者として問うていることになる。「弟子となって、長く足に仕えて我々を喜ばせよ。疑いを断ってやろう」〔p.598〕。</p></div>
+<div style="--c:var(--sid)"><h4>わざと疑っているなら</h4><p>「我々は意見が対立しており、疑いは意図的なものだ」と言うなら、あなたは一方を確定したうえで疑いをとっている。その確定が正しいか誤りかを、先の論法で論難すればよい〔pp.598–599〕。</p></div>
+</div>
+<p>最後に「非確定（ぼんやりした認識）によって知った」という逃げ道もふさぎます。それも正しいか誤りかの二択に捕らえられるからです〔p.599〕。</p>
+
+<!-- ============ 3.4 ============ -->
+<h2 id="s4">7. 3.4　結び〔p.599〕</h2>
+<blockquote>神の意図などについても、それぞれの所にある他の代名詞の否定を、ここに見るべきである。</blockquote>
+<p>「何」で示したやり方は、「それ」「これ」など他の代名詞にもそのまま使える、ということです。第1章でも、「真実（<i>tattva</i>）」の語を「それ（<i>tat</i>）であること」と分析して、「それ」が何を指すか決まらないと論じていました（1.11〔p.127〕）。代名詞の意味の不確かさは、本書全体を通じて使われる武器なのです。</p>
+<p>章は「詩人・論理家の帝王シュリーハルシャ作『カンダナカンダカーディヤ』の、代名詞の意味の定義不能と名づける第3章」という奥書で終わります〔p.599〕。</p>
+
+<!-- ============ summary ============ -->
+<h2 id="summary">8. まとめと考える問い</h2>
+<figure>
+<div class="svg"><svg viewBox="0 0 760 230" role="img" aria-labelledby="f5t">
+<title id="f5t">第3章のまとめ</title>
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="mut"/></marker></defs>
+<rect x="20" y="20" width="220" height="110" rx="8" class="box-p"/>
+<text x="130" y="50" text-anchor="middle" font-weight="700">問い</text>
+<text x="130" y="78" text-anchor="middle" font-size="12">「神の存在について</text><text x="130" y="98" text-anchor="middle" font-size="12">認識手段は何か」</text>
+<rect x="270" y="20" width="220" height="110" rx="8" class="box-s"/>
+<text x="380" y="50" text-anchor="middle" font-weight="700">言葉の側（3.2）</text>
+<text x="380" y="78" text-anchor="middle" font-size="12">非難・軽蔑・推測 → 誤り</text><text x="380" y="98" text-anchor="middle" font-size="12">問い → 同じ言葉で答える</text>
+<rect x="520" y="20" width="220" height="110" rx="8" class="box-s"/>
+<text x="630" y="50" text-anchor="middle" font-weight="700">心の側（3.3）</text>
+<text x="630" y="78" text-anchor="middle" font-size="12">正しい → 神は成立</text><text x="630" y="98" text-anchor="middle" font-size="12">誤り・疑い → 問えない</text>
+<path d="M240 75 H268" class="ln" marker-end="url(#ar3)"/><path d="M490 75 H518" class="ln" marker-end="url(#ar3)"/>
+<text x="380" y="172" text-anchor="middle" font-size="13" class="s">結論：代名詞「何」の意味は定義できず、それに依拠する問いも成り立たない</text>
+<text x="380" y="200" text-anchor="middle" font-size="12" class="mut">同じ方法は「それ」「これ」など他の代名詞にも使える（3.4）</text>
+</svg></div>
+<figcaption>図5　第3章の議論の流れ。</figcaption>
+</figure>
+
+<h3>第1・2章とのつながり</h3>
+<div class="tbl"><table>
+<thead><tr><th>章</th><th>否定するもの</th><th>共通する手口</th></tr></thead>
+<tbody>
+<tr><td>第1章</td><td>正しく知るための道具の定義</td><td rowspan="3">語の意味をいくつかに分け、どれをとっても欠陥が出ることを示す。相手の言葉や前提を相手に跳ね返す</td></tr>
+<tr><td>第2章</td><td>論争の勝ち負けのルールの定義</td></tr>
+<tr><td>第3章</td><td>議論で使う代名詞「何」の意味</td></tr>
+</tbody></table></div>
+
+<h3>考える問い</h3>
+<div class="q">
+<ol>
+<li>日本語の「何」が、非難・軽蔑・推測・問いのそれぞれの意味で使われる例文を作ってみましょう。文だけを見て、どの意味かを決めることはできるでしょうか。</li>
+<li>「これは何？」と聞かれて「これは〈何か〉です」と答えるのは、答えになっていないでしょうか。シュリーハルシャの「同じ言葉で答える」やり方（3.2.4）は、どこまで正当でしょうか。</li>
+<li>「まったく知らないものについては、知りたいと思えない」（3.3）は本当でしょうか。身近な経験から考えてみましょう。</li>
+<li>この章では、不二一元論者のシュリーハルシャが「神の存在を論証する側」に立っています。立場を自由に変えて論じることには、どんな意味があるでしょうか（第1章1.9も参考に）。</li>
+</ol>
+</div>
+
+<h3>用語集（本ページの訳語）</h3>
+<dl class="gl">
+<dt>代名詞</dt><dd><i>sarvanāman</i></dd>
+<dt>何</dt><dd><i>kim</i></dd>
+<dt>それ／これ</dt><dd><i>tad</i>／<i>idam</i></dd>
+<dt>神</dt><dd><i>īśvara</i></dd>
+<dt>知りたい欲求</dt><dd><i>jijñāsā</i></dd>
+<dt>非確定</dt><dd><i>anadhyavasāya</i></dd>
+<dt>一般／特殊</dt><dd><i>sāmānya</i>／<i>viśeṣa</i></dd>
+<dt>見かけの認識手段</dt><dd><i>pramāṇābhāsa</i></dd>
+</dl>
+
+<p class="note" style="margin-top:2.5rem">このページはサンスクリット本文だけに基づいて書いています。節番号と頁は<a href="khandana_kadan.html">科段</a>と共通です。<a href="khandana_kaisetsu_2.html">← 第2章の解説</a></p>
+</div>
+</body>
+</html>
