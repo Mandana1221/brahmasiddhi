@@ -24,7 +24,13 @@ def nm(s):
 idx=[i for i,c in enumerate(txt) if c not in DROP]
 N=''.join(txt[i] for i in idx)
 def pos(a):
-    k=N.find(nm(a)); assert k>=0,('anchor?',a); assert N.find(nm(a),k+1)<0,('dup',a); return idx[k]
+    x=nm(a)
+    while len(x)>=8:
+        k=N.find(x)
+        if k>=0:
+            assert N.find(x,k+1)<0,('dup',a,x); return idx[k]
+        x=x[:-1]
+    raise AssertionError(('anchor?',a))
 s0=pos(start); s1=pos(end) if end!='-' else len(txt)
 lines=open(tpl,encoding='utf-8').read().split('\n')
 anc=[(i,l[6:]) for i,l in enumerate(lines) if l.startswith('SA: @@')]
