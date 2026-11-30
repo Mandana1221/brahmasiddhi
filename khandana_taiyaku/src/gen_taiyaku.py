@@ -5,7 +5,7 @@ os.makedirs(OUT, exist_ok=True)
 S = os.path.dirname(D)
 nm = open(S + '/nm_part1.html', encoding='utf-8').read()
 STYLE = nm[nm.index('<style>'):nm.index('</style>') + 8]
-STYLE = STYLE.replace('</style>', 'a{color:var(--sid)}\n.titlebox{font-family:var(--f-sa);text-align:center;font-size:1.15rem;line-height:2}\n</style>')
+STYLE = STYLE.replace('</style>', 'a{color:var(--sid)}\nh1,h2,h3,h4,nav.toc a,.ja,.note{overflow-wrap:anywhere}\n.titlebox{font-family:var(--f-sa);text-align:center;font-size:1.15rem;line-height:2}\n</style>')
 HEAD = '''<!DOCTYPE html>
 <html lang="ja">
 <head>
