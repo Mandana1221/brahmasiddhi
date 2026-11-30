@@ -6,7 +6,7 @@
 @u 4.10.1 | s | 差異とは何か：姿か、相互非存在か、別の性質か | 667
 SA: @@१०. भेदलक्षणखण्डनम्
 JA: 〔見出し〕10. 差異の定義の否定。<br>では、その差異（<i>bheda</i>）とは何かを言わねばならない。それは（ものの）姿（<i>svarūpa</i>）か、相互非存在（<i>itaretarābhāva</i>）か、別の性質（<i>dharmāntara</i>）か。
-NOTE: 〔表〕差異についての三つの案<br>① 姿：壺の差異とは、壺の姿そのもの（壺であること自体が、他と違うこと）。<br>② 相互非存在：「壺は布ではない」という否定（壺に布との同一性がないこと）。<br>③ 別の性質：壺に、差異という別の性質（「別異性」など）がある。<br>〔関連〕<a href="https://mandana1221.github.io/brahmasiddhi/atmatattvaviveka_zenyaku.html#n2-4-9" target="_blank" rel="noopener">ウダヤナ『アートマタットヴァ・ヴィヴェーカ』2.4.9（差異の三つの案。シュリーハルシャはこの議論を相手にしている）</a>
+NOTE: 〔表〕差異についての三つの案<br>① 姿：壺の差異とは、壺の姿そのもの（壺であること自体が、他と違うこと）。<br>② 相互非存在：「壺は布ではない」という否定（壺に布との同一性がないこと）。<br>③ 別の性質：壺に、差異という別の性質（「別異性」など）がある。<br>〔関連〕<a href="https://mandana1221.github.io/brahmasiddhi/atmatattvaviveka_zenyaku.html#n2-4-9" target="_blank" rel="noopener">ウダヤナ『アートマタットヴァ・ヴィヴェーカ』2.4.9（差異の三つの案。シュリーハルシャはこの議論を相手にしている）</a><br>〔関連〕<a href="https://keikataoka1969-boop.github.io/vidhiviveka/kiranavali_taiyaku.html#n4-9-1" target="_blank" rel="noopener">ウダヤナ『キラナーヴァリー』4.9.1（別異性の定義：「これはあれと別」）</a>
 @h3 4.10.2 | p | 姿の否定 | 667–669
 @u 4.10.2.1 | s | 違うものを同じと見誤ることが説明できない | 667
 SA: @@नाद्यः, भिन्नेऽभिन्नभ्रमानुपपत्ति
