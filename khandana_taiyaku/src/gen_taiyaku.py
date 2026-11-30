@@ -187,6 +187,17 @@ for f, *_ in PLAN:
     src = os.path.join(D, f + '.src')
     if not os.path.exists(src): continue
     meta, items, bad = build(src)
+    a, b = re.findall(r'\d+', meta['pages'])[:2]
+    seg = mula[mula.index('=== p.%s ===' % a):mula.index('=== p.%d ===' % (int(b) + 1))].replace('(no mūla on this page)', '')
+    rest = norm(seg)
+    for t, x in items:
+        txt = x['SA'] if t == 'u' else (x[1] if t == 'title' else None)
+        if txt:
+            for c in re.split(r'\s*\(बन्धन\)\s*', txt):
+                n = norm(c)
+                if n in rest: rest = rest.replace(n, '|', 1)
+    rest = re.sub(r'\|+', '|', rest).strip('|')
+    print(f, 'uncovered:', [r[:40] + ('…' if len(r) > 40 else '') + f'({len(r)})' for r in rest.split('|') if r])
     total_bad += bad
     open(os.path.join(OUT, f + '.html'), 'w', encoding='utf-8').write(render(meta, items))
     print(f, 'units', sum(1 for t, _ in items if t == 'u'), 'bad', bad)
