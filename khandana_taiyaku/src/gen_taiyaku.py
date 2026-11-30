@@ -53,6 +53,7 @@ def norm(s):
     s = re.sub(r'=== p\.\d+ ===', ' ', s)
     s = s.replace('-\n', '').replace('‌', '').replace('‍', '')
     s = re.sub(r'[\s\-–—]+', '', s)
+    s = s.replace('(nomūlaonthispage)', '')
     s = s.replace('॥', '').replace('।', '').replace("'", '').replace('‘', '').replace('’', '')
     return s
 NM = norm(mula)
