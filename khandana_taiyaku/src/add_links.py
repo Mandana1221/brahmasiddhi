@@ -20,7 +20,7 @@ def apply(path,u,items):
   j=i+1
   while j<len(L) and not L[j].startswith('@'): j+=1
   blk=range(i+1,j)
-  add=['〔関連〕<a href="%s" target="_blank" rel="noopener">%s</a>'%(U(h),l) for h,l in items if U(h) not in '\n'.join(L[i:j])]
+  add=[(('%s<a href="%s" target="_blank" rel="noopener">%s</a>'%(l[:l.index('〕')+1],U(h),l[l.index('〕')+1:])) if l.startswith('〔') else '〔関連〕<a href="%s" target="_blank" rel="noopener">%s</a>'%(U(h),l)) for h,l in items if U(h) not in '\n'.join(L[i:j])]
   if not add: return 0
   n=[k for k in blk if L[k].startswith('NOTE:')]
   if n: L[n[0]]=L[n[0]].rstrip()+'<br>'+'<br>'.join(add)
