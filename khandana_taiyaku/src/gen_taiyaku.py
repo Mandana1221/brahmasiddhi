@@ -5,7 +5,7 @@ os.makedirs(OUT, exist_ok=True)
 S = os.path.dirname(D)
 nm = open(S + '/nm_part1.html', encoding='utf-8').read()
 STYLE = nm[nm.index('<style>'):nm.index('</style>') + 8]
-STYLE = STYLE.replace('</style>', 'a{color:var(--sid)}\nh1,h2,h3,h4,nav.toc a,.ja,.note{overflow-wrap:anywhere}\n.titlebox{font-family:var(--f-sa);text-align:center;font-size:1.3rem;line-height:2}\n.sa{font-size:1.25rem;line-height:2.05}\n</style>')
+STYLE = STYLE.replace('</style>', 'a{color:var(--sid)}\nh1,h2,h3,h4,nav.toc a,.ja,.note{overflow-wrap:anywhere}\n.titlebox{font-family:var(--f-sa);text-align:center;font-size:1.45rem;line-height:2}\n.sa{font-size:1.4rem;line-height:2.1}\n</style>')
 HEAD = '''<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -155,7 +155,7 @@ def render(meta, items):
             note = f'<div class="note"><span class="lbl">解説</span>{x["NOTE"]}</div>' if x['NOTE'] else ''
             body += f'''<article class="unit {kcls(f[1])}" id="u{aid(f[0])}">
 <header><span class="no">{f[0]}</span><h4>{f[2]}</h4><span class="pg">{pp} {pg}</span></header>
-<div class="cols"><div class="sa" lang="sa">{x['SA']}</div><div class="ja"><p>{x['JA']}</p></div></div>{note}</article>
+<div class="cols"><div class="sa" lang="sa">{re.sub(r" +([।॥])", "\u00a0\\1", x['SA'])}</div><div class="ja"><p>{x['JA']}</p></div></div>{note}</article>
 '''
     body += '</section>\n'
     out += body
