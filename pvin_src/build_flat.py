@@ -102,9 +102,9 @@ def parse(pid):
             cur = {'ref': m.group(2), 'ja': []}
             items.append((m.group(1), cur))
             continue
-        m = re.match(r'^([JNGSRPQWT])\s?(.*)$', line)
+        m = re.match(r'^([JNGSRPQWTD])\s?(.*)$', line)
         if m and (cur is None or m.group(1) != 'J' or 'ref' in cur):
-            if m.group(1) in 'NGSRPQWT':
+            if m.group(1) in 'NGSRPQWTD':
                 cur = {'ja': [m.group(2)]}
                 items.append((m.group(1), cur))
             else:
@@ -256,9 +256,9 @@ def build_chapter(chno, name, sk_name, parts, lead, facts):
                 body.append(f'<{tag} class="sub-h" id="{hid}"><span class="snum">{hn}</span>{html.escape(d["ttl"])}{sk}</{tag}>')
             elif kind in 'LV':
                 notes = []
-                while i + 1 < len(items) and items[i + 1][0] in 'NSRPWT':
+                while i + 1 < len(items) and items[i + 1][0] in 'NSRPWTD':
                     notes.append((items[i + 1][0], items[i + 1][1]['ja']))
-                    if items[i + 1][0] in 'PWT':
+                    if items[i + 1][0] in 'PWTD':
                         pq += 1                         # P/Q は追加行なので番号に数えない
                     i += 1
                 body.append(mula(kind, d, f'u{pid}-{i - pq}', notes))
@@ -306,6 +306,12 @@ def build_chapter(chno, name, sk_name, parts, lead, facts):
                     'PVSV の偈番号は Gnoli の番号による。欄の文は PVSV の側から見て書かれている</small></dd></div>')
         pv3_howto = '<div><b>PV I・PVSV との関係</b>解説欄の緑の見出しの段。PVSV の対応箇所（Gnoli の頁・行）と、同文・異読・改変の別</div>\n    '
     tz_note = tz_howto = ''
+    if chno == 3:     # ダルモッタラ注（PVinṬ）
+        pv3_fact = ('\n  <div><dt>PVinṬ</dt><dd>ダルモッタラ『プラマーナ・ヴィニシュチャヤ・ティーカー』第3章<br><small>P. Hugon（with T. Iwata, T. Watanabe）, '
+                    '<i>Dharmottara\'s Pramāṇaviniścayaṭīkā, Chapter 3. Diplomatic Edition</i>（STTAR 21）Beijing–Vienna 2020。'
+                    '各ブロックの「ダルモッタラ注（PVinṬ）」欄に注釈の要点を加えた。（　）内は写本の葉・行（例：2a4）。'
+                    '写本は ff.1–90, 101–126, 157–160 のみ現存するので、その間（本文 l.258–289 と l.392–447 のあたり）には注がない</small></dd></div>')
+        pv3_howto = '<div><b>ダルモッタラ注</b>解説欄の青緑の見出しの段。ダルモッタラの注釈（PVinṬ）の要点。（2a4）は写本の葉・行</div>\n    '
     if chno == 1:     # 戸崎訳（1986–1993）との対照
         src_dir = ROOT / 'pvin_src'
         pv3_fact += '\n' + (src_dir / 'tosaki_fact_ch1.html').read_text(encoding='utf-8').rstrip('\n')
@@ -357,6 +363,7 @@ h4.sub-h{{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:
 .point.stk-pt .lbl{{color:var(--accent)}}
 .mula .exp .stk.pv3 .lbl{{color:var(--ans)}}
 .mula .exp .stk.pv3 p{{margin:0}}
+.mula .exp .stk.dh .lbl{{color:#2F6F6A}}
 .mula .exp .stk.tz .lbl,.howto b.tzb{{color:var(--tz)}}
 .mula .exp .stk.tz p{{margin:0 0 .5em}}
 .mula .exp .stk.tz p:last-child{{margin-bottom:0}}
