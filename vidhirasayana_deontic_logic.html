@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>義務論理で読む『ヴィディ・ラサーヤナ』— 三種の規定（vidhi）入門</title>
+<style>
+  :root{
+    --ink:#1f2328; --sub:#57606a; --line:#d0d7de; --bg:#fbfaf7; --card:#ffffff;
+    --apurva:#2f6fb0; --niyama:#2e8b57; --pari:#b5452f; --accent:#8a5a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.85;font-size:16px}
+  main{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:1.65rem;line-height:1.4;margin:.2em 0 .3em}
+  h2{font-size:1.3rem;margin:2.4em 0 .6em;padding-bottom:.25em;border-bottom:2px solid var(--line)}
+  h3{font-size:1.08rem;margin:1.6em 0 .4em}
+  .lead{color:var(--sub)}
+  .note{background:#fff8e6;border:1px solid #f0d58a;border-radius:8px;padding:12px 16px;font-size:.92rem}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:16px 0}
+  .formula{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.15rem;
+    background:#f3f4f6;border-radius:8px;padding:10px 14px;margin:10px 0;overflow-x:auto;white-space:nowrap}
+  .skt{font-style:italic}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.93rem;background:var(--card)}
+  th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+  th{background:#f1f3f5}
+  .tag{display:inline-block;padding:1px 9px;border-radius:999px;color:#fff;font-size:.85rem;font-weight:600}
+  .t-a{background:var(--apurva)} .t-n{background:var(--niyama)} .t-p{background:var(--pari)}
+  .c-a{color:var(--apurva);font-weight:700} .c-n{color:var(--niyama);font-weight:700} .c-p{color:var(--pari);font-weight:700}
+  figure{margin:18px 0;text-align:center}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:.88rem;color:var(--sub);margin-top:4px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .toc a{color:var(--apurva);text-decoration:none} .toc li{margin:2px 0}
+  code{background:#f3f4f6;padding:0 4px;border-radius:4px}
+  .small{font-size:.88rem;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+
+<p class="small"><a href="index.html">← 目次へ戻る</a></p>
+<h1>義務論理で読む『ヴィディ・ラサーヤナ』<br><span style="font-size:1.05rem;color:var(--sub)">アッパヤ・ディークシタ <span class="skt">Vidhirasāyana</span> ― 三種の規定（vidhi）を記号と図で理解する</span></h1>
+
+<p class="lead">ヴェーダの命令文（vidhi＝規定）は、どれも「〜すべし」という同じ形をしています。でもミーマーンサー学派は、その働きは<strong>3種類</strong>に分かれると考えました。アッパヤ・ディークシタ（16世紀）の『ヴィディ・ラサーヤナ』は、この3種類の<strong>定義</strong>を一つずつ吟味した書物です。このページでは、現代の<strong>義務論理（deontic logic）</strong>の記号を使って、その区別をできるだけやさしく説明します。</p>
+
+<div class="note">
+<strong>このページについて：</strong>このページは、ミーマーンサー学で一般に知られている三種の規定の理論（『ヴィディ・ラサーヤナ』が検討の対象にしている枠組み）をもとに書いた<strong>入門用の解説</strong>です。サイト上の対訳本文（vidhiviveka/vidhirasayana）を一節ずつ照合したものではありません。アッパヤ自身の細かな立場や各部の議論については、対訳本文で確認してください。義務論理による定式化は、理解を助けるための<strong>現代的な再構成</strong>です。
+</div>
+
+<div class="card toc">
+<strong>目次</strong>
+<ol>
+  <li><a href="#s1">準備：義務論理の基本記号</a></li>
+  <li><a href="#s2">鍵となる考え方「既得（prāpti）」</a></li>
+  <li><a href="#s3">定義の詩節（三種の規定）</a></li>
+  <li><a href="#s4"><span class="c-a">アプールヴァ規定</span>（未知の規定）</a></li>
+  <li><a href="#s5"><span class="c-n">ニヤマ規定</span>（限定の規定）</a></li>
+  <li><a href="#s6"><span class="c-p">パリサンキヤー規定</span>（排除の規定）</a></li>
+  <li><a href="#s7">ニヤマとパリサンキヤーはどう違う？</a></li>
+  <li><a href="#s8">パリサンキヤーの「三つの欠点」</a></li>
+  <li><a href="#s9">全体のまとめ（判定フローチャートと総合表）</a></li>
+  <li><a href="#s10">ふりかえり・用語集</a></li>
+</ol>
+</div>
+
+<!-- ================================================= -->
+<h2 id="s1">1. 準備：義務論理の基本記号</h2>
+
+<p>義務論理は「〜しなければならない」「〜してもよい」「〜してはならない」を記号で扱う論理です。まずはこの表だけ覚えれば十分です。</p>
+
+<table>
+<tr><th>記号</th><th>読み方</th><th>意味</th><th>サンスクリットでいえば</th></tr>
+<tr><td class="formula" style="font-size:1rem">O(a)</td><td>オー・エー</td><td>a をする<strong>義務</strong>がある（〜すべし）</td><td>vidhi / kartavya</td></tr>
+<tr><td class="formula" style="font-size:1rem">P(a)</td><td>ピー・エー</td><td>a をしても<strong>よい</strong>（許可）</td><td>anujñā</td></tr>
+<tr><td class="formula" style="font-size:1rem">F(a)</td><td>エフ・エー</td><td>a をしては<strong>ならない</strong>（禁止）</td><td>niṣedha / pratiṣedha</td></tr>
+<tr><td class="formula" style="font-size:1rem">O(a | G)</td><td>G のもとで a が義務</td><td><strong>条件つき義務</strong>：目的 G を果たすなら a をせよ</td><td>（祭式の手順の規定はほぼこれ）</td></tr>
+<tr><td class="formula" style="font-size:1rem">¬, ∧, ∨, →</td><td>否定・かつ・または・ならば</td><td>ふつうの論理記号</td><td></td></tr>
+</table>
+
+<p>三つの演算子は、互いに書き換えられます。</p>
+<div class="formula">F(a) ≡ O(¬a)　　　P(a) ≡ ¬O(¬a)　　　O(a) → P(a)</div>
+
+<figure>
+<svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+  <rect x="20" y="20" width="160" height="56" rx="8" fill="#e8f0fa" stroke="#2f6fb0"/>
+  <text x="100" y="45" text-anchor="middle" font-weight="bold">O(a) 義務</text>
+  <text x="100" y="65" text-anchor="middle" font-size="12">すべし</text>
+  <rect x="380" y="20" width="160" height="56" rx="8" fill="#fbe9e5" stroke="#b5452f"/>
+  <text x="460" y="45" text-anchor="middle" font-weight="bold">F(a) = O(¬a) 禁止</text>
+  <text x="460" y="65" text-anchor="middle" font-size="12">すべからず</text>
+  <rect x="20" y="220" width="160" height="56" rx="8" fill="#e9f5ee" stroke="#2e8b57"/>
+  <text x="100" y="245" text-anchor="middle" font-weight="bold">P(a) 許可</text>
+  <text x="100" y="265" text-anchor="middle" font-size="12">してよい</text>
+  <rect x="380" y="220" width="160" height="56" rx="8" fill="#f4f4f4" stroke="#888"/>
+  <text x="460" y="245" text-anchor="middle" font-weight="bold">P(¬a)</text>
+  <text x="460" y="265" text-anchor="middle" font-size="12">しなくてよい</text>
+  <line x1="180" y1="48" x2="380" y2="48" stroke="#b5452f" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="280" y="40" text-anchor="middle" font-size="12" fill="#b5452f">両立しない</text>
+  <line x1="180" y1="76" x2="380" y2="220" stroke="#555" stroke-width="1.5"/>
+  <line x1="380" y1="76" x2="180" y2="220" stroke="#555" stroke-width="1.5"/>
+  <text x="280" y="140" text-anchor="middle" font-size="12">矛盾（片方が真なら他方は偽）</text>
+  <line x1="100" y1="76" x2="100" y2="220" stroke="#2e8b57" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="108" y="150" font-size="12" fill="#2e8b57">含意</text>
+  <line x1="460" y1="76" x2="460" y2="220" stroke="#2e8b57" stroke-width="2" marker-end="url(#ar)"/>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+</svg>
+<figcaption>図1　義務論理の「対当の四角形」：義務・禁止・許可の関係</figcaption>
+</figure>
+
+<!-- ================================================= -->
+<h2 id="s2">2. 鍵となる考え方「既得（<span class="skt">prāpti</span>）」</h2>
+
+<p>ミーマーンサー学の大原則は、<strong>ヴェーダは、他の手段では知りえないことだけを教える</strong>というものです。すでに知られていること（知覚・推論・常識・欲求などで「既に得られている」こと）を、ヴェーダがわざわざ繰り返すのは無駄だからです。</p>
+
+<p>そこで、ある規定文を読むときには、<strong>その行為が規定の前からどの程度「得られて（prāpta）」いたか</strong>を調べます。これを記号で <code>K</code>（Knowledge／既得の状態）と書くことにしましょう。</p>
+
+<table>
+<tr><th>既得のパターン</th><th>記号で書くと</th><th>結果として生じる規定</th></tr>
+<tr><td>まったく得られていない<br><span class="skt">atyantam aprāptiḥ</span></td><td class="formula" style="font-size:1rem">¬K(a)</td><td><span class="tag t-a">アプールヴァ</span></td></tr>
+<tr><td>他の選択肢と「どちらか一方」として部分的に得られている<br><span class="skt">pākṣikī prāptiḥ</span></td><td class="formula" style="font-size:1rem">K(a ∨ b)　（a と b は交互）</td><td><span class="tag t-n">ニヤマ</span></td></tr>
+<tr><td>他のものと「同時に」得られている<br><span class="skt">yugapat prāptiḥ</span></td><td class="formula" style="font-size:1rem">K(P(a) ∧ P(b))</td><td><span class="tag t-p">パリサンキヤー</span></td></tr>
+</table>
+
+<p>つまり、<strong>同じ「〜すべし」という文でも、背景にある既得 K が違えば、論理的な働きが変わる</strong>のです。これが三種の規定の核心です。</p>
+
+<div class="card">
+<strong>ポイント：規定は「更新（アップデート）」である</strong><br>
+現代風に言えば、規定は真空の中で義務を作るのではなく、<strong>すでにある規範状態 K を書き換える操作</strong>です。
+<div class="formula">K（規定の前）　──[ 規定文 V ]──▶　K′（規定の後）</div>
+三種の規定は、この書き換え方の三つのタイプだと考えることができます。<br>
+・<span class="c-a">アプールヴァ</span>＝何もないところに<strong>追加</strong>する<br>
+・<span class="c-n">ニヤマ</span>＝「どちらか」を<strong>一つに絞る</strong><br>
+・<span class="c-p">パリサンキヤー</span>＝「どちらも」から<strong>他方を取り除く</strong>
+</div>
+
+<!-- ================================================= -->
+<h2 id="s3">3. 定義の詩節（三種の規定）</h2>
+
+<p>三種の規定は、ミーマーンサー学でよく引かれる次の詩節で定義されます。『ヴィディ・ラサーヤナ』は、このような定義が本当に正確か（言いすぎ・言い足りない点がないか）を吟味していきます。</p>
+
+<div class="card" style="text-align:center">
+<p class="skt" style="font-size:1.1rem;margin:.2em 0">vidhir atyantam aprāptau niyamaḥ pākṣike sati |<br>tatra cānyatra ca prāptau parisaṅkhyeti gīyate ||</p>
+<p style="margin:.4em 0 0">「全く得られていないときは<strong class="c-a">（アプールヴァ）規定</strong>、<br>一方の場合（pakṣa）にだけ得られているときは<strong class="c-n">ニヤマ</strong>、<br>そこにも他にも（同時に）得られているときは<strong class="c-p">パリサンキヤー</strong>と呼ばれる。」</p>
+</div>
+
+<table>
+<tr><th></th><th><span class="tag t-a">アプールヴァ規定</span><br><span class="skt">apūrva-vidhi</span></th><th><span class="tag t-n">ニヤマ規定</span><br><span class="skt">niyama-vidhi</span></th><th><span class="tag t-p">パリサンキヤー規定</span><br><span class="skt">parisaṅkhyā-vidhi</span></th></tr>
+<tr><th>名前の意味</th><td>「前になかった（apūrva）」</td><td>「制限・限定（niyama）」</td><td>「数え尽くし・列挙による排除（parisaṅkhyā）」</td></tr>
+<tr><th>既得の状態</th><td>全く未得</td><td>選択肢の一方として交互に得られる</td><td>他と同時に得られる</td></tr>
+<tr><th>典型例</th><td><span class="skt">vrīhīn prokṣati</span><br>「米粒に水を振りかける」</td><td><span class="skt">vrīhīn avahanti</span><br>「米粒を（臼で）搗く」</td><td><span class="skt">pañca pañcanakhā bhakṣyāḥ</span><br>「五爪の動物は五種が食べてよい」</td></tr>
+<tr><th>働き</th><td>新しい義務を<strong>加える</strong></td><td>選択肢を<strong>一つに固定</strong>する</td><td>列挙外を<strong>排除</strong>する</td></tr>
+</table>
+
+<!-- ================================================= -->
+<h2 id="s4">4. <span class="c-a">アプールヴァ規定</span>（全く未知のことを教える規定）</h2>
+
+<h3>例：「米粒に水を振りかける（<span class="skt">vrīhīn prokṣati</span>）」</h3>
+<p>米に水を振りかけること（浄めの所作 prokṣaṇa）が祭式の役に立つなどということは、知覚でも推論でもわかりません。ヴェーダが言わなければ、誰も思いつかない行為です。</p>
+
+<div class="formula">規定前：　¬K( p → G )　　　（p＝振りかけ、G＝祭式の完成）</div>
+<div class="formula">規定後：　O( p | G )　　　　（祭式を行うなら、振りかけをせよ）</div>
+
+<figure>
+<svg viewBox="0 0 600 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+  <defs><marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fb0"/></marker></defs>
+  <rect x="20" y="30" width="200" height="110" rx="12" fill="#fafafa" stroke="#999" stroke-dasharray="5 4"/>
+  <text x="120" y="22" text-anchor="middle" fill="#555">規定の前（K）</text>
+  <text x="120" y="92" text-anchor="middle" fill="#999">（何も知られていない）</text>
+  <line x1="230" y1="85" x2="370" y2="85" stroke="#2f6fb0" stroke-width="3" marker-end="url(#arA)"/>
+  <text x="300" y="72" text-anchor="middle" fill="#2f6fb0" font-weight="bold">追加</text>
+  <rect x="380" y="30" width="200" height="110" rx="12" fill="#e8f0fa" stroke="#2f6fb0"/>
+  <text x="480" y="22" text-anchor="middle" fill="#555">規定の後（K′）</text>
+  <circle cx="480" cy="85" r="34" fill="#2f6fb0"/>
+  <text x="480" y="90" text-anchor="middle" fill="#fff" font-weight="bold">O(p)</text>
+</svg>
+<figcaption>図2　アプールヴァ規定：空の状態に新しい義務を「追加」する</figcaption>
+</figure>
+
+<p>これが最も基本的な規定で、ヴェーダの本来の役割（未知のことを知らせる）にいちばんよく合っています。</p>
+
+<!-- ================================================= -->
+<h2 id="s5">5. <span class="c-n">ニヤマ規定</span>（「どちらか」を一つに絞る規定）</h2>
+
+<h3>例：「米粒を搗く（<span class="skt">vrīhīn avahanti</span>）」</h3>
+<p>祭式の供物を作るには、米のもみ殻を取り除く必要があります。これは常識（経験）でわかります。もみ殻を取る方法は、<strong>臼で搗く（a）</strong>こともできるし、<strong>爪でむく（b）</strong>こともできます。つまり、ヴェーダがなくても「a か b のどちらか」は既に得られています。ただし、b を選んだ場合（その pakṣa）には a は行われません。</p>
+
+<div class="formula">規定前：　K( (a → G) ∧ (b → G) )　かつ　a と b は交互（どちらか一方）</div>
+<p>このとき「搗け」という規定は、<strong>a が選ばれない場合（b の場合）でも a をせよ</strong>と命じ、選択肢を a に固定します。</p>
+<div class="formula">規定後：　O( a | G )　　⇒（結果として）　¬P( b | G )</div>
+
+<figure>
+<svg viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+  <defs><marker id="arN" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e8b57"/></marker></defs>
+  <rect x="20" y="30" width="220" height="130" rx="12" fill="#fafafa" stroke="#999"/>
+  <text x="130" y="22" text-anchor="middle" fill="#555">規定の前（K）：どちらか一方</text>
+  <circle cx="85" cy="95" r="36" fill="#cfe9da" stroke="#2e8b57"/>
+  <text x="85" y="91" text-anchor="middle">a</text><text x="85" y="109" text-anchor="middle" font-size="11">臼で搗く</text>
+  <text x="130" y="100" text-anchor="middle" font-weight="bold">or</text>
+  <circle cx="175" cy="95" r="36" fill="#eee" stroke="#888"/>
+  <text x="175" y="91" text-anchor="middle">b</text><text x="175" y="109" text-anchor="middle" font-size="11">爪でむく</text>
+  <line x1="250" y1="95" x2="360" y2="95" stroke="#2e8b57" stroke-width="3" marker-end="url(#arN)"/>
+  <text x="305" y="82" text-anchor="middle" fill="#2e8b57" font-weight="bold">一つに固定</text>
+  <rect x="370" y="30" width="210" height="130" rx="12" fill="#e9f5ee" stroke="#2e8b57"/>
+  <text x="475" y="22" text-anchor="middle" fill="#555">規定の後（K′）</text>
+  <circle cx="435" cy="95" r="36" fill="#2e8b57"/>
+  <text x="435" y="100" text-anchor="middle" fill="#fff" font-weight="bold">O(a)</text>
+  <circle cx="525" cy="95" r="30" fill="#fff" stroke="#bbb" stroke-dasharray="4 3"/>
+  <text x="525" y="100" text-anchor="middle" fill="#aaa">b</text>
+  <line x1="502" y1="72" x2="548" y2="118" stroke="#b5452f" stroke-width="2"/>
+</svg>
+<figcaption>図3　ニヤマ規定：交互に可能だった a / b のうち、a に「固定」する</figcaption>
+</figure>
+
+<div class="card">
+<strong>なぜわざわざ固定するのか？</strong><br>
+ミーマーンサー学では、ニヤマに従うこと自体が<strong>目に見えない効力（<span class="skt">adṛṣṭa</span>／<span class="skt">apūrva</span>）</strong>を生み、祭式の結果に寄与すると考えます。殻が取れるという<strong>目に見える結果</strong>は爪でも得られますが、規定どおり臼で搗かなければ、祭式は正しく完成しません。だからこの規定は「無駄な繰り返し」ではなく、ちゃんと新しい情報を持っているのです。
+</div>
+
+<p>論理的に見ると、ニヤマの本体は<strong>肯定</strong>（O(a)）であり、b の排除は<strong>結果として付いてくる</strong>（arthāt）ものです。ここが次のパリサンキヤーとの大きな違いです。</p>
+
+<!-- ================================================= -->
+<h2 id="s6">6. <span class="c-p">パリサンキヤー規定</span>（列挙して他を排除する規定）</h2>
+
+<h3>例：「五爪の動物は、五種が食べてよい（<span class="skt">pañca pañcanakhā bhakṣyāḥ</span>）」</h3>
+<p>人は空腹や好み（<span class="skt">rāga</span>＝欲求）によって、ヴェーダに言われなくても肉を食べようとします。五本爪の動物（ウサギ・ヤマアラシなど五種と、それ以外の五爪動物）は、<strong>欲求によって同時にすべて</strong>「食べられるもの」として得られています。</p>
+
+<div class="formula">規定前：　K( P(eat₅) ∧ P(eat₀) )　　（eat₅＝列挙された五種を食べる、eat₀＝それ以外の五爪動物を食べる）</div>
+<p>このとき「五種は食べてよい」という文は、すでに許されていることを繰り返すだけでは意味がありません。そこでこの文は、<strong>本当は「それ以外は食べるな」を言っている</strong>と解釈されます。</p>
+<div class="formula">規定後：　P(eat₅)　∧　F(eat₀)　　　（＝ O(¬eat₀) ）</div>
+
+<figure>
+<svg viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="14">
+  <defs><marker id="arP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5452f"/></marker></defs>
+  <rect x="20" y="30" width="230" height="140" rx="12" fill="#fafafa" stroke="#999"/>
+  <text x="135" y="22" text-anchor="middle" fill="#555">規定の前（K）：どちらも許可</text>
+  <ellipse cx="135" cy="100" rx="100" ry="58" fill="#f6dcd5" stroke="#b5452f"/>
+  <circle cx="95" cy="100" r="32" fill="#fff" stroke="#b5452f"/>
+  <text x="95" y="96" text-anchor="middle" font-size="12">五種</text><text x="95" y="112" text-anchor="middle" font-size="11">eat₅</text>
+  <text x="180" y="96" text-anchor="middle" font-size="12">その他</text><text x="180" y="112" text-anchor="middle" font-size="11">eat₀</text>
+  <line x1="260" y1="100" x2="360" y2="100" stroke="#b5452f" stroke-width="3" marker-end="url(#arP)"/>
+  <text x="310" y="87" text-anchor="middle" fill="#b5452f" font-weight="bold">他を排除</text>
+  <rect x="370" y="30" width="210" height="140" rx="12" fill="#fbe9e5" stroke="#b5452f"/>
+  <text x="475" y="22" text-anchor="middle" fill="#555">規定の後（K′）</text>
+  <circle cx="430" cy="100" r="34" fill="#fff" stroke="#2e8b57" stroke-width="2"/>
+  <text x="430" y="96" text-anchor="middle" font-size="12">P(eat₅)</text><text x="430" y="112" text-anchor="middle" font-size="11">許可のまま</text>
+  <rect x="482" y="72" width="84" height="56" rx="8" fill="#b5452f"/>
+  <text x="524" y="97" text-anchor="middle" fill="#fff" font-weight="bold" font-size="13">F(eat₀)</text>
+  <text x="524" y="115" text-anchor="middle" fill="#fff" font-size="11">新たに禁止</text>
+</svg>
+<figcaption>図4　パリサンキヤー規定：同時に許されていたものから、列挙外を「排除」する</figcaption>
+</figure>
+
+<div class="card">
+<strong>大事な注意：</strong>パリサンキヤーは「五種を食べよ」という<strong>義務ではありません</strong>。
+<div class="formula">✕　O(eat₅)　　　○　P(eat₅) ∧ F(eat₀)</div>
+文の形は肯定（「食べてよい／食べるべし」）なのに、<strong>実質的な内容は禁止</strong>です。この「形と中身のずれ」が、次の「三つの欠点」につながります。
+</div>
+
+<!-- ================================================= -->
+<h2 id="s7">7. ニヤマとパリサンキヤーはどう違う？</h2>
+
+<p>どちらも「a 以外は駄目」という結果になるので、混同しやすい二つです。違いを記号で並べてみましょう。</p>
+
+<table>
+<tr><th>観点</th><th><span class="tag t-n">ニヤマ</span></th><th><span class="tag t-p">パリサンキヤー</span></th></tr>
+<tr><td>既得のしかた</td><td>交互（<span class="skt">pākṣika</span>）<br><span class="formula" style="font-size:.95rem;display:inline-block">K(a ∨ b)</span>　a をする時は b をしない</td><td>同時（<span class="skt">yugapat</span>）<br><span class="formula" style="font-size:.95rem;display:inline-block">K(P(a) ∧ P(b))</span>　両方ありうる</td></tr>
+<tr><td>文が直接言うこと</td><td><strong>a をせよ</strong>（肯定が本体）</td><td>a は許可（既知）→ <strong>b をするな</strong>が本体</td></tr>
+<tr><td>規定後の論理式</td><td class="formula" style="font-size:1rem">O(a | G)</td><td class="formula" style="font-size:1rem">P(a) ∧ F(b)</td></tr>
+<tr><td>a は義務になるか</td><td><strong>なる</strong>（搗かねばならない）</td><td><strong>ならない</strong>（食べなくてもよい）</td></tr>
+<tr><td>他の排除</td><td>結果として（含意的に）</td><td>それ自体が主目的</td></tr>
+<tr><td>違反すると</td><td>祭式が不完全になる（見えない効力が生じない）</td><td>禁止違反の罪になる</td></tr>
+<tr><td>文の意味と働きのずれ</td><td>小さい（言ったとおりの意味）</td><td>大きい（肯定文で禁止を表す）→ 三つの欠点</td></tr>
+</table>
+
+<figure>
+<svg viewBox="0 0 620 230" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <text x="155" y="20" text-anchor="middle" font-weight="bold" fill="#2e8b57">ニヤマ：時間軸で見ると</text>
+  <text x="465" y="20" text-anchor="middle" font-weight="bold" fill="#b5452f">パリサンキヤー：時間軸で見ると</text>
+  <!-- niyama timeline -->
+  <line x1="20" y1="70" x2="290" y2="70" stroke="#999"/>
+  <text x="20" y="55" fill="#555">規定前</text>
+  <rect x="60" y="62" width="40" height="16" fill="#2e8b57"/><text x="80" y="95" text-anchor="middle">a</text>
+  <rect x="110" y="62" width="40" height="16" fill="#aaa"/><text x="130" y="95" text-anchor="middle">b</text>
+  <rect x="160" y="62" width="40" height="16" fill="#2e8b57"/><text x="180" y="95" text-anchor="middle">a</text>
+  <rect x="210" y="62" width="40" height="16" fill="#aaa"/><text x="230" y="95" text-anchor="middle">b</text>
+  <line x1="20" y1="160" x2="290" y2="160" stroke="#999"/>
+  <text x="20" y="145" fill="#555">規定後</text>
+  <rect x="60" y="152" width="40" height="16" fill="#2e8b57"/><rect x="110" y="152" width="40" height="16" fill="#2e8b57"/>
+  <rect x="160" y="152" width="40" height="16" fill="#2e8b57"/><rect x="210" y="152" width="40" height="16" fill="#2e8b57"/>
+  <text x="155" y="190" text-anchor="middle">毎回 a（b の回が a で埋まる）</text>
+  <!-- parisankhya -->
+  <line x1="330" y1="70" x2="600" y2="70" stroke="#999"/>
+  <text x="330" y="55" fill="#555">規定前</text>
+  <rect x="370" y="54" width="40" height="12" fill="#2e8b57"/><rect x="370" y="74" width="40" height="12" fill="#b5452f"/>
+  <rect x="470" y="54" width="40" height="12" fill="#2e8b57"/><rect x="470" y="74" width="40" height="12" fill="#b5452f"/>
+  <text x="440" y="105" text-anchor="middle">a も b も同時に可</text>
+  <line x1="330" y1="160" x2="600" y2="160" stroke="#999"/>
+  <text x="330" y="145" fill="#555">規定後</text>
+  <rect x="370" y="144" width="40" height="12" fill="#fff" stroke="#2e8b57"/><rect x="370" y="164" width="40" height="12" fill="#fff" stroke="#b5452f" stroke-dasharray="3 2"/>
+  <rect x="470" y="144" width="40" height="12" fill="#fff" stroke="#2e8b57"/><rect x="470" y="164" width="40" height="12" fill="#fff" stroke="#b5452f" stroke-dasharray="3 2"/>
+  <text x="465" y="190" text-anchor="middle">a は任意、b は禁止</text>
+  <text x="310" y="222" text-anchor="middle" fill="#555" font-size="12">■塗りつぶし＝実行　□白抜き＝してもしなくてもよい　破線＝禁止</text>
+</svg>
+<figcaption>図5　「交互の既得」と「同時の既得」の違い</figcaption>
+</figure>
+
+<!-- ================================================= -->
+<h2 id="s8">8. パリサンキヤーの「三つの欠点（<span class="skt">doṣa-traya</span>）」</h2>
+
+<p>パリサンキヤーは「肯定文なのに禁止を意味する」ので、解釈としては無理をしています。ミーマーンサー学ではその無理を次の三つの欠点として数えます。だから<strong>パリサンキヤーは、他の解釈（アプールヴァやニヤマ）が成り立たない時の最後の手段</strong>とされます。</p>
+
+<table>
+<tr><th>#</th><th>欠点（サンスクリット）</th><th>やさしく言うと</th><th>記号で見ると</th></tr>
+<tr><td>1</td><td><span class="skt">svārtha-hāni</span>（自己の意味の放棄）</td><td>文がもともと言っている「五種を食べよ／よい」という意味を、主張としては捨ててしまう</td><td class="formula" style="font-size:.95rem">P(eat₅) は新情報でない → 文の本来の意味が空になる</td></tr>
+<tr><td>2</td><td><span class="skt">parārtha-kalpanā</span>（他の意味の想定）</td><td>文に書かれていない「他は食べるな」という意味を想定して付け加える</td><td class="formula" style="font-size:.95rem">＋ F(eat₀) を補う</td></tr>
+<tr><td>3</td><td><span class="skt">prāpta-bādha</span>（既得の否定）</td><td>欲求によって既に許されていた「他のものを食べる」ことを打ち消す</td><td class="formula" style="font-size:.95rem">K の P(eat₀) を F(eat₀) で上書き</td></tr>
+</table>
+
+<figure>
+<svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <defs><marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b5452f"/></marker></defs>
+  <rect x="10" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#b5452f"/>
+  <text x="95" y="68" text-anchor="middle" font-weight="bold">文の字義</text>
+  <text x="95" y="90" text-anchor="middle">「五種は食べてよい」</text>
+  <rect x="215" y="40" width="170" height="70" rx="10" fill="#fff" stroke="#b5452f"/>
+  <text x="300" y="68" text-anchor="middle" font-weight="bold">想定される意味</text>
+  <text x="300" y="90" text-anchor="middle">「他は食べるな」</text>
+  <rect x="420" y="40" width="170" height="70" rx="10" fill="#fbe9e5" stroke="#b5452f"/>
+  <text x="505" y="68" text-anchor="middle" font-weight="bold">既得の打ち消し</text>
+  <text x="505" y="90" text-anchor="middle">P(eat₀) → F(eat₀)</text>
+  <line x1="180" y1="75" x2="213" y2="75" stroke="#b5452f" stroke-width="2" marker-end="url(#arR)"/>
+  <line x1="385" y1="75" x2="418" y2="75" stroke="#b5452f" stroke-width="2" marker-end="url(#arR)"/>
+  <text x="95" y="132" text-anchor="middle" fill="#b5452f">① 自己の意味の放棄</text>
+  <text x="300" y="132" text-anchor="middle" fill="#b5452f">② 他の意味の想定</text>
+  <text x="505" y="132" text-anchor="middle" fill="#b5452f">③ 既得の否定</text>
+</svg>
+<figcaption>図6　パリサンキヤー解釈の三段階と、それぞれに伴う欠点</figcaption>
+</figure>
+
+<!-- ================================================= -->
+<h2 id="s9">9. 全体のまとめ</h2>
+
+<h3>判定フローチャート：ある規定文はどの種類か？</h3>
+<figure>
+<svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+  <defs><marker id="arF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs>
+  <rect x="220" y="10" width="200" height="40" rx="8" fill="#f1f3f5" stroke="#444"/>
+  <text x="320" y="35" text-anchor="middle" font-weight="bold">規定文「a すべし」</text>
+  <line x1="320" y1="50" x2="320" y2="75" stroke="#444" marker-end="url(#arF)"/>
+  <polygon points="320,78 470,118 320,158 170,118" fill="#fff" stroke="#444"/>
+  <text x="320" y="113" text-anchor="middle">a は規定の前から</text>
+  <text x="320" y="131" text-anchor="middle">得られていたか？ K(a)?</text>
+  <line x1="170" y1="118" x2="95" y2="118" stroke="#444"/><line x1="95" y1="118" x2="95" y2="265" stroke="#444" marker-end="url(#arF)"/>
+  <text x="130" y="110" text-anchor="middle">いいえ</text>
+  <rect x="15" y="268" width="160" height="60" rx="10" fill="#2f6fb0"/>
+  <text x="95" y="293" text-anchor="middle" fill="#fff" font-weight="bold">アプールヴァ</text>
+  <text x="95" y="313" text-anchor="middle" fill="#fff">O(a | G)</text>
+  <line x1="320" y1="158" x2="320" y2="180" stroke="#444" marker-end="url(#arF)"/>
+  <text x="335" y="174">はい</text>
+  <polygon points="420,183 560,218 420,253 280,218" fill="#fff" stroke="#444"/>
+  <text x="420" y="213" text-anchor="middle">他の b と比べて</text>
+  <text x="420" y="231" text-anchor="middle">交互？ 同時？</text>
+  <line x1="320" y1="180" x2="420" y2="180" stroke="#444"/>
+  <line x1="300" y1="228" x2="300" y2="265" stroke="#444" marker-end="url(#arF)"/>
+  <text x="270" y="250" text-anchor="middle">交互</text>
+  <rect x="220" y="268" width="160" height="60" rx="10" fill="#2e8b57"/>
+  <text x="300" y="293" text-anchor="middle" fill="#fff" font-weight="bold">ニヤマ</text>
+  <text x="300" y="313" text-anchor="middle" fill="#fff">O(a | G) ⇒ ¬P(b | G)</text>
+  <line x1="545" y1="222" x2="545" y2="265" stroke="#444" marker-end="url(#arF)"/>
+  <text x="575" y="250" text-anchor="middle">同時</text>
+  <rect x="455" y="268" width="175" height="60" rx="10" fill="#b5452f"/>
+  <text x="542" y="293" text-anchor="middle" fill="#fff" font-weight="bold">パリサンキヤー</text>
+  <text x="542" y="313" text-anchor="middle" fill="#fff">P(a) ∧ F(b)</text>
+</svg>
+<figcaption>図7　三種の規定の判定手順（既得 K の調べ方）</figcaption>
+</figure>
+
+<h3>総合表</h3>
+<table>
+<tr><th></th><th><span class="tag t-a">アプールヴァ</span></th><th><span class="tag t-n">ニヤマ</span></th><th><span class="tag t-p">パリサンキヤー</span></th></tr>
+<tr><th>規定前 K</th><td class="formula" style="font-size:.95rem">¬K(a)</td><td class="formula" style="font-size:.95rem">K(a ∨ b)（交互）</td><td class="formula" style="font-size:.95rem">K(P(a) ∧ P(b))（同時）</td></tr>
+<tr><th>規定後 K′</th><td class="formula" style="font-size:.95rem">O(a | G)</td><td class="formula" style="font-size:.95rem">O(a | G) ∧ ¬P(b | G)</td><td class="formula" style="font-size:.95rem">P(a) ∧ F(b)</td></tr>
+<tr><th>操作</th><td>追加</td><td>固定（絞り込み）</td><td>排除</td></tr>
+<tr><th>a は義務？</th><td>○</td><td>○</td><td>✕（許可のみ）</td></tr>
+<tr><th>b の扱い</th><td>（無関係）</td><td>含意的に排除</td><td>主として禁止</td></tr>
+<tr><th>例</th><td>米に水を振りかける</td><td>米を臼で搗く</td><td>五爪動物は五種のみ</td></tr>
+<tr><th>解釈上の無理</th><td>なし</td><td>小</td><td>大（三つの欠点）</td></tr>
+<tr><th>優先順位</th><td>①まずこう読めるか</td><td>②だめならこう</td><td>③最後の手段</td></tr>
+</table>
+
+<div class="card">
+<strong>『ヴィディ・ラサーヤナ』の問いの形</strong><br>
+この作品が問うているのは、おおまかに言えば次のようなことです。
+<ul>
+<li>「全く未得」「一方の場合に未得」「同時に既得」という定義の言葉は、<strong>あらゆる実例</strong>にきちんと当てはまるか？（定義が広すぎたり狭すぎたりしないか）</li>
+<li>ニヤマとパリサンキヤーの境界線はどこにあるのか？（「交互」と「同時」の区別は常にはっきりしているか）</li>
+<li>ニヤマに伴う「他の排除」は、パリサンキヤーの排除と何が違うのか？</li>
+</ul>
+義務論理の記号で言い直すと、<strong>「規定前の状態 K の記述」と「規定後の状態 K′ への書き換え方」を、どこまで厳密に定式化できるか</strong>という問題だと言えます。各論点の具体的な議論は、対訳本文で確かめてください。
+</div>
+
+<!-- ================================================= -->
+<h2 id="s10">10. ふりかえり・用語集</h2>
+
+<div class="grid3">
+  <div class="card" style="border-top:4px solid var(--apurva)"><span class="tag t-a">アプールヴァ</span><p>何もないところに<br><strong>O(a)</strong> を<strong>足す</strong></p></div>
+  <div class="card" style="border-top:4px solid var(--niyama)"><span class="tag t-n">ニヤマ</span><p>a か b か、を<br><strong>a に決める</strong></p></div>
+  <div class="card" style="border-top:4px solid var(--pari)"><span class="tag t-p">パリサンキヤー</span><p>a も b もある中から<br><strong>b を消す</strong></p></div>
+</div>
+
+<table>
+<tr><th>用語</th><th>読み</th><th>意味</th></tr>
+<tr><td class="skt">vidhi</td><td>ヴィディ</td><td>規定・命令。「〜すべし」というヴェーダの文</td></tr>
+<tr><td class="skt">prāpti / prāpta</td><td>プラープティ</td><td>既得・すでに得られていること（記号 K）</td></tr>
+<tr><td class="skt">aprāpti</td><td>アプラープティ</td><td>未得</td></tr>
+<tr><td class="skt">pakṣa / pākṣika</td><td>パクシャ</td><td>「一方の場合」「選択肢の一つとして」</td></tr>
+<tr><td class="skt">yugapat</td><td>ユガパト</td><td>同時に</td></tr>
+<tr><td class="skt">apūrva-vidhi</td><td>アプールヴァ・ヴィディ</td><td>全く未知のことを教える規定</td></tr>
+<tr><td class="skt">niyama-vidhi</td><td>ニヤマ・ヴィディ</td><td>選択肢を一つに限定する規定</td></tr>
+<tr><td class="skt">parisaṅkhyā-vidhi</td><td>パリサンキヤー・ヴィディ</td><td>列挙によって他を排除する規定</td></tr>
+<tr><td class="skt">rāga</td><td>ラーガ</td><td>欲求。欲求によって既に得られている行為は「rāga-prāpta」</td></tr>
+<tr><td class="skt">adṛṣṭa</td><td>アドリシュタ</td><td>目に見えない効力。ニヤマに従うことで生じるとされる</td></tr>
+<tr><td class="skt">doṣa-traya</td><td>ドーシャ・トラヤ</td><td>パリサンキヤーの三つの欠点</td></tr>
+<tr><td>deontic logic</td><td>義務論理</td><td>O（義務）・P（許可）・F（禁止）を扱う現代論理</td></tr>
+</table>
+
+<p class="small" style="margin-top:2em">※ 義務論理による定式化は、伝統的な理論を理解するための現代的な再構成であり、テキストそのものの用語ではありません。条件つき義務 O(a | G) は、二項義務論理（dyadic deontic logic）の書き方を簡略化して使っています。</p>
+
+</main>
+</body>
+</html>
