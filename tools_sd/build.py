@@ -62,6 +62,7 @@ def flow(caption, lines, fid):
         span = (W - 20 - bw) / (ncol - 1) if ncol > 1 else 0
         cx = 10 + bw / 2 + n['col'] * span if ncol > 1 else W / 2
         cy = 20 + n['row'] * rowh + 36
+        cx = min(max(cx, 4 + nw / 2), W - 4 - nw / 2)
         n.update(x=cx - nw / 2, y=cy - h / 2, w=nw, h=h, cx=cx, cy=cy, lines=lines)
     H_ = int(max(n['y'] + n['h'] for n in nodes.values()) + 16)
     out = [f'<figure><svg viewBox="0 0 {W} {H_}" role="img" aria-label="{esc(caption)}">']
