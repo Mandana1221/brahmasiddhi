@@ -49,7 +49,7 @@ def flow(caption, lines, fid):
     ncol = int(max(n['col'] for n in nodes.values())) + 1
     nrow = max(n['row'] for n in nodes.values()) + 1
     W = 760; gap = 34
-    bw = min(230, (W - 20 - gap * (ncol - 1)) / ncol)
+    bw = min(210, (W - 20 - 64 * (ncol - 1)) / ncol)
     rowh = 112
     def maxlen(s): return len(s)
     for n in nodes.values():
