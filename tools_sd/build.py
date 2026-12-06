@@ -53,7 +53,10 @@ def flow(caption, lines, fid):
     rowh = 112
     def maxlen(s): return len(s)
     for n in nodes.values():
-        nw = n['w'] or bw
+        def _tw(s, fs):
+            return sum(fs if ord(ch) > 0x2000 else fs * 0.55 for ch in s)
+        est = max([_tw(l, 14) for l in n['lab'].split('\\n')] + [_tw(n['sub'], 12)]) + 22
+        nw = n['w'] or max(bw, min(est, bw + 70))
         lines = n['lab'].split('\\n')
         h = 26 + 21 * len(lines) + (18 if n['sub'] else 0)
         span = (W - 20 - bw) / (ncol - 1) if ncol > 1 else 0
