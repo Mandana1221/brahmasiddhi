@@ -83,8 +83,13 @@ def flow(caption, lines, fid):
         if lab:
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             horiz = abs(x2 - x1) > abs(y2 - y1)
-            tx, ty = (mx, my - 7) if horiz else (mx + 8, my + 4)
-            anchor = 'middle' if horiz else 'start'
+            if horiz:
+                tx, ty, anchor = mx, my - 7, 'middle'
+            elif (x2 - x1) * (y2 - y1) < 0:
+                tx, ty, anchor = mx + 8, my + 4, 'start'
+            else:
+                tx, ty, anchor = mx - 8, my + 4, 'end'
+            if abs(x2 - x1) < 2: tx, anchor = mx + 8, 'start'
             tcls = 'acc' if kind == '>>' else 'mut'
             out.append(f'<text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{anchor}" class="{tcls}" font-size="12">{esc(lab)}</text>')
     for n in nodes.values():
