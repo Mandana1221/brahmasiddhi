@@ -250,7 +250,7 @@ SYMS = '''<details class="sym"><summary>▸ 論理記号の読み方</summary><d
 def page_html(meta, toc, body):
     no = int(meta['no'])
     nav_prev = f'<a href="{meta["prev"]}">← 前回</a>' if meta.get('prev') else '<span></span>'
-    nav_next = f'<a href="{meta["next"]}">次回 →</a>' if meta.get('next') and os.path.exists(os.path.join('/home/user/gh', meta['next'])) else '<span class="mut">次回（準備中）</span>'
+    nav_next = f'<a href="{meta["next"]}">次回 →</a>' if meta.get('next') and os.path.exists(os.path.join('/home/user/gh', meta['next'])) else ('<a href="nbh_seidoku_index.html">精読目次へ →</a>' if not meta.get('next') else '<span class="mut">次回（準備中）</span>')
     toc_html = ''.join(f'<li><a href="#{a}">{re.sub(r"<[^>]+>", "", inline(b))}</a></li>' for a, b in toc)
     return f'''<!DOCTYPE html>
 <html lang="ja">
