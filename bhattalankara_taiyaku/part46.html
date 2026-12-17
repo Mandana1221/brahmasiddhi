@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bhāṭṭālaṅkāra 対訳（四十六）第七案の検討と定義の破綻</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+.mula .src.deva{overflow-wrap:anywhere}
+.mula .tr p,.mula .exp p{overflow-wrap:anywhere}
+.ref a.cx{margin-left:.5em;font-size:.85em;color:inherit;opacity:.75;text-decoration:none;border-bottom:1px dotted currentColor}
+.mula .pgref{font-size:.78em;color:var(--muted,#888);margin-left:.6em;font-family:"Zen Kaku Gothic New",sans-serif}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../bhattalankara-kadan.html">注の目次と科段</a>　｜　<a href="../mnp_complete.html">MNP 本文</a>　｜　<a href="../index.html">原典研究の書庫</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>本文 §243（制限規定）と…</a></li><li><a href="#s2"><b>2</b>答え：第七案の「既出」の三つ…</a></li><li><a href="#s3"><b>3</b>第三の読み「ともに既出」と、…</a></li><li><a href="#s4"><b>4</b>「除くことを結果とする」を加…</a></li><li><a href="#s5"><b>5</b>「除くことを結果とする」だけ…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Bhāṭṭālaṅkāra 対訳（四十六）</h1>
+  <p class="deva-title" lang="sa">भाट्टालङ्कारसहितो मीमांसान्यायप्रकाशः — परिसङ्ख्याविधिनिरूपणम् (३)</p>
+  <p class="sub">アーパデーヴァ『ミーマーンサー・ニヤーヤ・プラカーシャ』（MNP）とアナンタデーヴァの注『バーッターランカーラ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊46　後半（31）（MNP §243・注 pp.329–331）</span>
+  <p>排除規定の定義の検討の続きです（本文は引き続き §§242–243 を冒頭に再掲）。前の冊の擁護に対して、注は第七案「取るべきものと除くべきものとに既出のとき」を詰めていきます。「既出」を三通りに読みます。ただの既出なら「米を搗く」に広がりすぎます。常の既出なら「五本指」の例が外れます。ともに既出なら、長期祭の変形の命令や制限規定に広がりすぎます。「除くことを結果とする」を加えても、「潔斎した者は献じない」や五本指の例で破綻します。それだけを定義にすると、ふつうの命令「アグニホートラを献じる」にまで及んでしまいます。こうして「<strong>排除規定の定義は成り立たない</strong>」という結論に至ります。</p>
+  <p>このページでは，本文（大字）と注釈を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Āpadeva（アーパデーヴァ）『ミーマーンサー・ニヤーヤ・プラカーシャ』<br><small>17世紀のバーッタ派の入門書。教材では Āpadevī とも呼ばれる</small></dd></div>
+    <div><dt>注釈</dt><dd>Anantadeva（アナンタデーヴァ）『バーッターランカーラ』<br><small>アーパデーヴァの息子による注。父の本文を新ニヤーヤの術語で精密に解きほぐす</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1921 の刊本の OCR テキスト<br><small>OCR の誤りは文脈によって正した。判読できない箇所は … で示した。刊本のページは各ブロック右上の p. で示す</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>刊本の各ページ下にある編者の注（(१) などで始まる）は訳していない。OCR で本文に割り込んでいる箇所は取り除き，必要なものだけ解説で触れた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>本文（MNP）の訳は，教材『やさしい聖典解釈学』（<a href="../mnp_complete.html">mnp_complete.html</a>）の訳に基づく。［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>6のブロック<br><small>本文の区切りと注釈の見出し語（pratīka）を単位とし，注釈は論の切れ目でまとめた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MNP §3a</span> は本文，<span class="ia">BhA</span> は注釈『バーッターランカーラ』。<span class="pg">p.14</span> は刊本のページ</div>
+    <div><b>原文</b>デーヴァナーガリー。本文（MNP）は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">本文の節（教材の § 番号）にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>§</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">本文 §243（制限規定）と例「米を搗く」</a></td><td class="num">§243</td><td class="num">pp.313–333</td><td class="sm">—</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">答え：第七案の「既出」の三つの読み方</a></td><td class="num">§243 注</td><td class="num">p.329</td><td class="sm">—</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">第三の読み「ともに既出」と、広がりすぎの例</a></td><td class="num">§243 注</td><td class="num">pp.329–330</td><td class="sm">—</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">「除くことを結果とする」を加える案</a></td><td class="num">§243 注</td><td class="num">pp.330–331</td><td class="sm">—</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">「除くことを結果とする」だけを定義とする案、とその破綻</a></td><td class="num">§243 注</td><td class="num">p.331</td><td class="sm">—</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>本文 §243（制限規定）と例「米を搗く」</a><span class="s" lang="sa">पक्षे ऽप्राप्तस्य तु यो विधिः स नियमविधिः</span></li><li class="l1"><a href="#s2"><span class="n">2</span>答え：第七案の「既出」の三つの読み方</a><span class="s" lang="sa">नित्यत्वं समुच्चितत्वं वा</span></li><li class="l1"><a href="#s3"><span class="n">3</span>第三の読み「ともに既出」と、広がりすぎの例</a><span class="s" lang="sa">समुच्चित्य प्राप्तौ अतिव्याप्तिः</span></li><li class="l1"><a href="#s4"><span class="n">4</span>「除くことを結果とする」を加える案</a><span class="s" lang="sa">निवृत्तिफलकत्वमधिकं योज्यते</span></li><li class="l1"><a href="#s5"><span class="n">5</span>「除くことを結果とする」だけを定義とする案、とその破綻</a><span class="s" lang="sa">परिसङ्ख्यालक्षणमयुक्तम्</span></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>本文 §243（制限規定）と例「米を搗く」</h2><span class="sub"><span class="ia" lang="sa">पक्षे ऽप्राप्तस्य तु यो विधिः स नियमविधिः</span> <span class="pg">§243・pp.313–333</span></span></div>
+<div class="mula sutra" id="b1">
+  <span class="ref">MNP §§242–243 <a class="cx" href="../mnp_complete.html#l10-ch2" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.313–333</span></span>
+  <div class="src deva" lang="sa">अस्यायमर्थः: यस्य यदर्थत्वं प्रमाणान्तरेणाप्राप्तं तस्य तदर्थत्वेन यो विधिः सोऽपूर्वविधिः;यथा यजेत स्वर्गकाम इत्यादिः । यागस्य हि स्वर्गार्थत्वं न प्रमाणान्तरेण प्राप्तं किं त्वनेनैव विधिनेतिभवत्ययमपूर्वविधिः ।<br>  पक्षेऽप्राप्तस्य तु यो विधिः स नियमविधिः; यथा व्रीहीनवहन्तीत्यादिः । अनेन हि विधिनावघातस्य न वैतुष्यार्थत्वं बोध्यते, अन्वयव्यतिरेकसिद्धत्वात्; किं तु नियमः । स चाप्राप्तांशपूरणम्; वैतुष्यस्य हि नानोपायसाध्यत्वाद्यस्यां दशायामवघातं परिहृत्योपायान्तरं ग्रहीतुमारभते, तस्यां दशायामवघातस्याप्राप्तत्वेन तद्विधानात्मकमप्राप्तांशपूरणमेवानेन विधिना क्रियते । अतश्च नियमविधावप्राप्तांशपूरणात्मकोनियम एव वाक्यार्थः; पक्षेऽप्राप्ततादशायामवघातविधानमिति यावत्; न त्वपूर्वविधाविवात्यन्ताप्राप्ततया विधानमिति ।</div>
+  <div class="tr"><p>この詩の意味はこうである。あるものがある目的に役立つことが他の根拠によって未出である場合に、それをその目的のために命じるのが新規規定（apūrvavidhi）である。たとえば「天界を望む者は祭るべし」。祭式が天界のためであることは、他の根拠ではなく、この命令によってのみ知られるので、これは新規規定である。</p><p>場合によって未出のものの命令が制限規定である。たとえば「米を搗く」。この命令は、搗くことが籾殻を取るためであることを知らせるのではない。それは共存と非共存（搗けば籾殻が取れ、搗かなければ残る）で既に知られているからである。そうではなく制限であり、未出の部分を補うものである。籾殻を取るにはいろいろな方法があるので、搗くことをやめて別の方法（爪でむくなど）をとろうとする場合には、搗くことは未出である。その場合について搗くことを命じる、という「未出の部分の補充」がこの命令の働きである。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>答え：第七案の「既出」の三つの読み方</h2><span class="sub"><span class="ia" lang="sa">नित्यत्वं समुच्चितत्वं वा</span> <span class="pg">§243 注・p.329</span></span></div>
+<div class="mula" id="b2">
+  <span class="ref">BhA<span class="pgref">p.329</span></span>
+  <div class="src deva" lang="sa">नैवम् । ग्राह्ये व्यावर्तनीये च प्राप्ते सति प्रवृत्तमात्रं लक्षणं विवक्षितम्? उत प्राप्तिविशेषणत्वेन नित्यत्वमपि लक्षणे निवेश्यते? अथ वा समुच्चितत्वं तद्विशेषणत्वेन तत्र निवेश्यते?<br>नाद्यः, ग्राह्यहन्तेर्व्यावर्त्यदलनादेश्च प्राप्तिमपेक्ष्य प्रवृत्ते हन्तिविधावतिव्याप्तेः । न द्वितीयः, ‘पञ्च पञ्चनखा भक्ष्याः’ इत्यत्राव्याप्तेः, शशादीनां श्वादीनां च भक्षणस्य नित्यप्राप्त्यभावात् ।</div>
+  <div class="tr"><p>【答】そうではない。</p><p>［第七案の］定義で意図されているのは、(1) 取るべきものと除くべきものとが既出であるときに働く、というだけのことか。(2) それとも、既出を限定するものとして「常に」ということも定義に入れるのか。(3) あるいは、それを限定するものとして「ともに」ということをそこに入れるのか。</p><p>第一ではない。搗くことの命令は、取るべきもの（搗くこと）と除くべきもの（割ることなど）とが既出であることを前提として働くので、それにも広がりすぎるからである。</p><p>第二でもない。「五本指の動物のうち五種は食べてよい」に当てはまらないからである。兎などを食べることも、犬などを食べることも、常に既出であるわけではない。</p></div><div class="exp"><span class="lbl">解説</span><p>批判する側は前の冊の擁護をいったん受け入れたうえで、第七案そのものを検討する。（1）では、制限規定（米を搗く）も「両方に既出」を満たしてしまう。（2）の「常に既出」は、欲求によって食べたり食べなかったりする五本指の動物の例を外してしまう。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>第三の読み「ともに既出」と、広がりすぎの例</h2><span class="sub"><span class="ia" lang="sa">समुच्चित्य प्राप्तौ अतिव्याप्तिः</span> <span class="pg">§243 注・pp.329–330</span></span></div>
+<div class="mula" id="b3">
+  <span class="ref">BhA<span class="pgref">p.329–330</span></span>
+  <div class="src deva" lang="sa">तृतीये तु यद्यपि नोक्तदोषो हन्तिविधौ, ग्राह्यव्यावर्तनीययोः परस्परविरोधेन समुच्चित्य प्राप्त्यभावात्, शशादिश्वादिभक्षणयोश्च समुच्चित्य प्राप्तिसम्भवात्; तथापि ‘षडहा भवन्ति’ ‘चत्वारो भवन्ति’ ‘शतोक्थ्यं भवति’ ‘सर्वस्त्रिवृत्’ इति विधिष्वतिव्याप्तिः । केषुचिदहःसु षडहविध्यन्तः, परेषु छन्दोमविध्यन्त इत्येवं विध्यन्तद्वये समुच्चित्य प्राप्ते छन्दोमविध्यन्तविषये ऽपि षाडहिकविध्यन्तप्रापणमाद्यवाक्यद्वयेन क्रियते । शतसङ्ख्याहर्गणे प्रतिदशकं प्राद्योत्तमाह्नोरग्निष्टोमसंस्था, मध्यवर्तिष्वष्टसु तूक्थ्यसंस्थेत्येवं संस्थाद्वये समुच्चित्य प्राप्ते ऽग्निष्टोमविषये ऽप्युक्थ्यसंस्थाप्रापणं मध्यमेन क्रियते । अग्निष्टुदाद्येकाहे बहिष्पवमाने त्रिवृत्स्तोमः, स्तोत्रान्तरेषु तु स्तोमान्तराणीत्येवमनेकस्तोमेषु समुच्चित्य प्राप्तेषु स्तोमान्तरविषये ऽपि त्रिवृत्स्तोमप्रापणमन्त्येन क्रियते । अतो ऽप्राप्तप्रापकेष्वपि लक्षणगमनादतिव्याप्तिः ।</div>
+  <div class="tr"><p>第三の読みでは、たしかに搗くことの命令について先の難点は生じない。取るべきもの（搗くこと）と除くべきもの（割ること）とは互いに相容れないので、ともに既出であることはないからである。また、兎などを食べることと犬などを食べることとは、ともに既出でありうる［ので五本指の例にも当てはまる］。</p><p>それでも、「六日祭である」「四つ…である」「百のウクティヤがある」「すべてトリヴリットである」という命令に広がりすぎる。</p><p>［ある長期祭では］いくつかの日には六日祭の結末部、ほかの日にはチャンドーマの結末部がある。このように二つの結末部がともに既出であるところで、はじめの二文は、チャンドーマの結末部の領分にまで六日祭の結末部を得させる。</p><p>百日からなる日の連なりでは、十日ごとに最初と最後の日はアグニシュトーマで終わり、その間の八日はウクティヤで終わる。このように二つの終わり方がともに既出であるところで、真ん中の文は、アグニシュトーマの領分にまでウクティヤの終わり方を得させる。</p><p>アグニシュトゥト祭などの一日祭では、外の浄化讃歌はトリヴリット［九詩節］の数で、ほかの讃歌はほかの数である。このように多くの讃歌の数がともに既出であるところで、最後の文は、ほかの数の領分にまでトリヴリットの数を得させる。</p><p>だから、未出のものを得させる命令にも定義が及んでしまい、広がりすぎる。</p></div><div class="exp"><span class="lbl">解説</span><p>挙げられた四文は、長期祭や一日祭の変形で、もともと一部にしかなかった要素を全体に及ぼす命令。これは未出のものを得させる命令（新規規定の一種）なのに、全体として二つの要素が「ともに既出」なので、第三の読みの定義が当てはまってしまう。「चत्वारो भवन्ति」はOCRのままで、どの要素を言うかは確かめられない（試読）。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">BhA<span class="pgref">p.330</span></span>
+  <div class="src deva" lang="sa">न च विकल्पवत्समुच्चयस्याप्यवान्तरकार्यैक्य एव वक्तुमुचितत्वात्, प्रकृतोदाहरणेषु चाहर्भेदेन स्तोत्रभेदेन चावान्तरकार्यभेदात् कथं समुच्चित्य प्राप्तिर्व्यवहर्तुं शक्येत्यपि शङ्क्यम्; अवान्तरकार्यभेदे ऽपि परमकार्यैक्यमात्रेण समुच्चयोपपत्तेरवश्यवक्तव्यत्वात् । अन्यथाऽऽज्यभागप्रयाजादीनामवान्तरकार्यभेदेन ‘आज्यभागौ यजति’ इति गृहमेधीयस्थपरिसङ्ख्याविधावव्याप्तेः ।<br>एवमनेकशेषाणां समुच्चित्य प्राप्त्यातिव्याप्तिर्दर्शिता । अस्ति चानेकशेषिणामपि तादृशप्राप्त्याऽतिव्याप्तिः — ‘स ब्रह्मणे देयः’ ‘सर्वं ब्रह्मणे परिहरति’ इति, श्यावाश्वसोमचमसहविःशेषेषु ब्रह्मतदितरर्त्विजां समुच्चित्य प्राप्तौ सत्यामृत्विगन्तरविषयस्यापि ब्रह्मसम्बन्धप्रापणार्थत्वादेषाम् ।<br>एवमप्राप्तप्रापकेष्वतिव्याप्तिर्दर्शिता । अस्ति पक्षप्राप्तविषयेष्वपि सा, यथा ‘पत्नीसंयाजान्तान्यहानि सन्तिष्ठन्ते’ इति ‘चतुर्जुह्वां गृह्णाति प्रयाजेभ्यस्तत्’ इति च । आद्यविध्यभावे पत्नीसंयाजान्तानां तदुपरितनानां च कदाचित्समुच्चित्य प्राप्तिसत्त्वात्, द्वितीयविध्यभावे प्रयाजानामितरेषां च जौहवाज्ये कदाचित्सत्त्वात् ।</div>
+  <div class="tr"><p>【問】選択と同じく、組み合わせ（ともにあること）も、中間の働きが一つの場合にだけ言うのが適切である。挙げられた例では、日が違い讃歌が違うので中間の働きが違う。それなのに、どうして「ともに既出」と言えるのか。</p><p>――こう疑うこともできない。中間の働きが違っても、最終の働きが一つでありさえすれば組み合わせは成り立つ、と必ず言わなければならないからである。さもないと、バター分の献供と前供などとは中間の働きが違うので、家長祭にある「二つのバター分を献じる」という排除規定に［定義が］当てはまらなくなる。</p><p>以上、多くの従がともに既出であることによる広がりすぎを示した。多くの主がそのように既出であることによる広がりすぎもある。「それはブラフマン祭官に与えるべきである」「すべてをブラフマン祭官に回す」がそれである。シャーヴァーシュヴァのソーマの盃や供物の残りについて、ブラフマン祭官とそれ以外の祭官がともに既出であるときに、これらの命令は、ほかの祭官の領分にまでブラフマン祭官との結びつきを得させることを目的とするからである。</p><p>以上、未出のものを得させる命令への広がりすぎを示した。場合により既出のものについての命令にも、それはある。たとえば「日々はパトニー・サンヤージャ［の献供］で終わる」と、「ジュフー［匙］に四度汲む。それは前供のためのものである」である。前者の命令がなければ、パトニー・サンヤージャで終わるものと、それより後のものとが、ときにはともに既出だからである。後者の命令がなければ、ジュフー匙のバターに、前供もほかのものも、ときには入るからである。</p></div><div class="exp"><span class="lbl">解説</span><p>「日々はパトニー・サンヤージャで終わる」と「ジュフーに四度汲む」は制限規定の類。それでも「ともに既出」を満たすので、第三の読みの定義はこれらにも広がりすぎる。OCR「गृहमेधीयास्थ」は「गृहमेधीयस्थ」と読んだ。シャーヴァーシュヴァ（Śyāvāśva）はソーマ祭の一種の名と見られるが、確かめられない（試読）。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>「除くことを結果とする」を加える案</h2><span class="sub"><span class="ia" lang="sa">निवृत्तिफलकत्वमधिकं योज्यते</span> <span class="pg">§243 注・pp.330–331</span></span></div>
+<div class="mula" id="b5">
+  <span class="ref">BhA<span class="pgref">p.330–331</span></span>
+  <div class="src deva" lang="sa">अथ निवृत्तिफलकत्वमुक्तलक्षणे ऽधिकं योज्यते । अत उक्तविधिषु केषाञ्चित्प्राप्तिफलकत्वात्, परेषां नियमफलकत्वान्नातिव्याप्तिः । ग्राह्यव्यावर्त्ययोश्चैकजातीयेन सम्बन्धेन प्राप्तत्वं विवक्षणीयम् । तथा सति ‘दीक्षितो न जुहोति’ इत्यत्र सत्यपि निवृत्तिफलत्वे, सत्यामप्यग्निहोत्रहोमस्य क्रत्वर्थहोमैः सहैकसोमप्रयोगान्तर्भावप्राप्तौ नातिव्याप्तिरिति तद्वारणार्थत्वान्न शेषवैयर्थ्यम् । यद्यप्येवमपि ‘न हिंस्यात्सर्वा भूतानि’ इत्यादौ नातिव्याप्तिनिवारणम्, पुरुषार्थहिंसादेः पुरुषार्थभोजनादिभिः सह समुच्चित्य प्राप्तौ सत्यां हिंसादिनिवृत्त्यर्थत्वात्; तथापि ‘निवृत्तावत्यन्ताप्राप्तायाम्’ इति विशेषणात्तन्निवृत्तिः घटते । रागतो हि हिंसाया इव हिंसानिवृत्तेरपि पक्षे प्राप्तिः । ‘न तौ पशौ करोति’ ‘नातिरात्रे षोडशिनं गृह्णाति’ इत्यादेस्तु निवारणासम्भवाल्लक्ष्यान्तर्भाव एव स्वीक्रियत इति चेत् । न । एवमपि पुरुषार्थसन्ध्यावन्दनादिभिः सहाग्निहोत्रस्य समुच्चित्य प्राप्तिसम्भवेन ‘दीक्षितो न जुहोति’ इत्यत्रातिव्याप्तितादवस्थ्यात्, सम्भवत्कादाचित्कप्राप्तिकां श्वादिभक्षणनिवृत्तिं कुर्वति विधावव्याप्तेश्च ।</div>
+  <div class="tr"><p>【問】では、先の定義にさらに「除くことを結果とする」を加えよう。そうすれば、挙げられた命令のうち、あるものは［未出のものを］得させることを結果とし、ほかのものは制限を結果とするので、広がりすぎない。</p><p>また、取るべきものと除くべきものとは、同じ種類の関係で既出であることを意図すべきである。そうすれば「潔斎した者は［アグニホートラを］献じない」には［定義が］広がりすぎない。それは除くことを結果とし、アグニホートラの献供が、祭事のための献供とともに一つのソーマ祭の執行の中に入って既出であるにしても、［関係の種類が違うから］である。だから［「同じ種類の関係」という限定は］それを防ぐためのものなので、残りが無駄になることはない。</p><p>たしかに、そうしても「すべての生き物を害してはならない」などへの広がりすぎは防げない。人のための害などが、人のための食事などとともに既出であるところで、害などを除くことを目的とするからである。それでも、「除くことが全く未出のとき」という限定によって、それは除かれる。欲求によって害することが場合によりあるのと同じく、害するのをやめることも場合によりあるからである。一方、「その二つを動物祭ではしない」「アティラートラ祭ではショーダシン盃を汲まない」などは、防ぎようがないので、定義される対象に含まれると認める。――このように言うなら、</p><p>【答】そうではない。そうしても、アグニホートラは人のための薄明の礼拝などとともに既出でありうるので、「潔斎した者は献じない」への広がりすぎはそのまま残るからである。また、犬などを食べるのをやめることは、ときには既出でありうる。それを除く命令（五本指の例）に当てはまらなくなるからである。</p></div><div class="exp"><span class="lbl">解説</span><p>「潔斎した者は献じない」は排除規定ではなく禁止の例として挙げられる。反論者は「同じ種類の関係で既出」を加えて、祭事のための献供と人のためのアグニホートラとを区別し、これを外そうとする。批判する側は、同じく人のための薄明の礼拝とならアグニホートラは同じ種類の関係でともに既出になる、と切り返す。さらに「除くことが全く未出」という限定は、五本指の例（犬などを食べるのをやめることは、ときに欲求によって起こる）を外してしまう。p.330 末「उक्तविधिषु」と p.331「केषां चित्」をつないだ。</p></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>「除くことを結果とする」だけを定義とする案、とその破綻</h2><span class="sub"><span class="ia" lang="sa">परिसङ्ख्यालक्षणमयुक्तम्</span> <span class="pg">§243 注・p.331</span></span></div>
+<div class="mula" id="b6">
+  <span class="ref">BhA<span class="pgref">p.331</span></span>
+  <div class="src deva" lang="sa">अथ निवृत्तिफलकत्वमेव लक्षणम्? तदुपलक्षणार्थं ‘तत्र चान्यत्र च’ इति वार्त्तिकम्, निषेधास्तु सर्वे परिसङ्ख्या एवेति न तेष्वतिव्याप्तिरिति चेत्? न । अग्निहोत्राद्यकरणनिवृत्तिफलके ‘अग्निहोत्रं जुहोति’ इत्यादिविधावतिव्याप्तेः । न च ‘तत्र चान्यत्र च प्राप्ते’ इति श्रुतांशेनापि तत्परिहारः, ग्रामगमनाद्यकरणेन सहाग्निहोत्राद्यकरणस्य समुच्चित्य प्राप्तिसम्भवात् । अथाभावैकस्वभावनिवृत्तिफलत्वं विवक्ष्यते? तथा सति निषेधमुखप्रवृत्तपरिसङ्ख्याविधावव्याप्तिः, तस्य भावरूपनिवृत्तिफलकत्वात् । इति परिसङ्ख्यालक्षणमयुक्तमिति ।</div>
+  <div class="tr"><p>【問】では、「除くことを結果とする」ことだけが定義なのか。『ヴァールッティカ』の「そこにも他にも」はそれを示すためのものであり、禁止はすべて排除規定にほかならないので、それらに広がりすぎることはない、と言うのか。</p><p>【答】そうではない。「アグニホートラを献じる」などの命令は、アグニホートラなどをしないことを除くことを結果とするので、それに広がりすぎるからである。そして「そこにも他にも既出のとき」という字句の部分によってもそれは避けられない。アグニホートラなどをしないことは、村へ行くことなどをしないこととともに既出でありうるからである。</p><p>【問】では、「ただ無いことだけを本性とする除去」を結果とする、という意味か。</p><p>【答】そうすると、禁止の形で働く排除規定に当てはまらなくなる。それは、有るものとしての除去（やめようとする決意）を結果とするからである。</p><p>だから、排除規定の定義は成り立たない。</p></div><div class="exp"><span class="lbl">解説</span><p>命令は「しないこと」を除くとも言えるので、「除くことを結果とする」だけでは、ふつうの命令にも広がりすぎる。「無いことだけを本性とする除去」に限ると、禁止の形の排除規定が外れる。禁止は、行為をやめようとする決意（有るものとしての除去）を生むとバッタ派は考えるからである。最後の「इति परिसङ्ख्यालक्षणमयुक्तम् इति」で、p.324 から続いた「定義は成り立たない」という議論が締めくくられる。これは注釈者自身の結論ではなく前主張である。p.333 で注は「だから定義はどうしても成り立たない、そこで本文は言う」として、本文 §244 の独自の定義へつなぐ（第47冊）。次の冊は p.331「ननु तत्र चान्यत्रेति」から、取るべきもの・除くべきものを命令に即して捉え直した新たな定義の提案。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Mīmāṃsānyāyaprakāśa of Āpadeva, with the commentary Bhāṭṭālaṅkāra of Anantadeva</i>, Chowkhamba Sanskrit Series, Benares 1921 の OCR テキスト。本文（MNP）の区切りは教材の § 番号による。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本文の訳は教材『やさしい聖典解釈学』（<a href="../mnp_complete.html">mnp_complete.html</a>）の訳に基づく。本冊は刊本 p.331 の途中まで。前の冊は反論者による定義の擁護（pp.326–329）。次の冊は p.331「ननु तत्र चान्यत्रेति」から、新たな定義の提案。p.333 で本文 §243 の残りと §244 が現れる。本文 §242 は p.245 に冒頭だけ見え、続きは注の長い議論のあとに出る。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part45.html">← 第45冊</a><a href="index.html">目次</a><a href="part47.html">第47冊 →</a></p>
+</body>
+</html>
