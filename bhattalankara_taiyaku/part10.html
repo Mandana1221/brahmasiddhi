@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bhāṭṭālaṅkāra 対訳（十）小文脈と、文脈が位置に勝つこと</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+.mula .src.deva{overflow-wrap:anywhere}
+.mula .tr p,.mula .exp p{overflow-wrap:anywhere}
+.ref a.cx{margin-left:.5em;font-size:.85em;color:inherit;opacity:.75;text-decoration:none;border-bottom:1px dotted currentColor}
+.mula .pgref{font-size:.78em;color:var(--muted,#888);margin-left:.6em;font-family:"Zen Kaku Gothic New",sans-serif}
+</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="../bhattalankara-kadan.html">注の目次と科段</a>　｜　<a href="../mnp_complete.html">MNP 本文</a>　｜　<a href="../index.html">原典研究の書庫</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>小文脈（avāntarapr…</a></li><li><a href="#s2"><b>2</b>文脈は位置より強い：Rāja…</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Bhāṭṭālaṅkāra 対訳（十）</h1>
+  <p class="deva-title" lang="sa">भाट्टालङ्कारसहितो मीमांसान्यायप्रकाशः — विधिप्रकरणम् (९)</p>
+  <p class="sub">アーパデーヴァ『ミーマーンサー・ニヤーヤ・プラカーシャ』（MNP）とアナンタデーヴァの注『バーッターランカーラ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊10　規定（9）（MNP §§152–168・刊本 pp.191–199）</span>
+  <p>文脈（prakaraṇa）の最後の部分です。<strong>小文脈</strong>（補助要素の bhāvanā の文脈）と、それを知らせる「挟み込み」（前祭の法の間に読まれた「進むこと」）、補助要素の bhāvanā にも「どのように」の期待があること、そして<strong>文脈が位置より強い</strong>ことを、Rājasūya の賭博（videvana）などの例で論じます。rājasūya の語が語源によらず定動詞語尾に従うことをめぐる長い反論（Bhavadeva 批判を含む）が中心です。教材にはこの部分（§§155–158, 161–167）の和訳がないため、本文もこのページのために訳しました。</p>
+  <p>このページでは，本文（大字）と注釈を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>本文</dt><dd>Āpadeva（アーパデーヴァ）『ミーマーンサー・ニヤーヤ・プラカーシャ』<br><small>17世紀のバーッタ派の入門書。教材では Āpadevī とも呼ばれる</small></dd></div>
+    <div><dt>注釈</dt><dd>Anantadeva（アナンタデーヴァ）『バーッターランカーラ』<br><small>アーパデーヴァの息子による注。父の本文を新ニヤーヤの術語で精密に解きほぐす</small></dd></div>
+    <div><dt>底本</dt><dd>Chowkhamba Sanskrit Series, Benares 1921 の刊本の OCR テキスト<br><small>OCR の誤りは文脈によって正した。判読できない箇所は … で示した。刊本のページは各ブロック右上の p. で示す</small></dd></div>
+    <div><dt>省いたもの</dt><dd>編者の脚注<br><small>刊本の各ページ下にある編者の注（(१) などで始まる）は訳していない。OCR で本文に割り込んでいる箇所は取り除き，必要なものだけ解説で触れた</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>本文（MNP）の訳は，教材『やさしい聖典解釈学』（<a href="../mnp_complete.html">mnp_complete.html</a>）の訳に基づく。［　］は訳者の補い，（　）は言い換え・原語。【問】【答】は対論の話者の区別</small></dd></div>
+    <div><dt>この対訳</dt><dd>10のブロック<br><small>本文の区切りと注釈の見出し語（pratīka）を単位とし，注釈は論の切れ目でまとめた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">MNP §3a</span> は本文，<span class="ia">BhA</span> は注釈『バーッターランカーラ』。<span class="pg">p.14</span> は刊本のページ</div>
+    <div><b>原文</b>デーヴァナーガリー。本文（MNP）は金色の線のブロック。注釈は青緑の線</div>
+    <div><b>和訳</b>サンスクリットからの訳。注釈の中の引用は「　」で示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">本文の節（教材の § 番号）にしたがって分けた。右の列はその節の小見出し</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>§</th><th>刊本</th><th>小見出し</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">小文脈（avāntaraprakaraṇa）</a></td><td class="num">§§152–158</td><td class="num">pp.191–193</td><td class="sm">定義と「挟み込み」（sandaṃśa）・補助要素の bhāvanā にも「どのように」の期待はある</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">文脈は位置より強い：Rājasūya の賭博など</a></td><td class="num">§§159–168</td><td class="num">pp.193–199</td><td class="sm">反論：Rājasūya の語は定動詞に従う・「Rājasūya」は圧搾から名づけられたのではない</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">このページのために立てた見出しを階層順に並べた。項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>小文脈（avāntaraprakaraṇa）</a><span class="s" lang="sa">अवान्तरप्रकरणम्</span><ol><li class="l2"><a href="#h1-1"><span class="n">1.1</span>定義と「挟み込み」（sandaṃśa）</a><span class="s" lang="sa">सन्दंशः</span></li><li class="l2"><a href="#h1-2"><span class="n">1.2</span>補助要素の bhāvanā にも「どのように」の期待はある</a><span class="s" lang="sa">अङ्गभावनाया अपि कथम्भावाकाङ्क्षा</span></li></ol></li><li class="l1"><a href="#s2"><span class="n">2</span>文脈は位置より強い：Rājasūya の賭博など</a><span class="s" lang="sa">प्रकरणस्य स्थानाद्बलीयस्त्वम्</span><ol><li class="l2"><a href="#h2-1"><span class="n">2.1</span>反論：Rājasūya の語は定動詞に従う</a><span class="s" lang="sa">राजसूयपदस्याख्यातपारतन्त्र्यम्</span></li><li class="l2"><a href="#h2-2"><span class="n">2.2</span>「Rājasūya」は圧搾から名づけられたのではない</a><span class="s" lang="sa">राजसूयपदमव्युत्पन्नम्</span></li></ol></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>小文脈（avāntaraprakaraṇa）</h2><span class="sub"><span class="ia" lang="sa">अवान्तरप्रकरणम्</span> <span class="pg">§§152–158・pp.191–193</span></span></div>
+<h3 class="sub-h" id="h1-1"><span class="snum">1.1</span>定義と「挟み込み」（sandaṃśa） <span class="sk" lang="sa">सन्दंशः</span></h3>
+<div class="mula sutra" id="b1">
+  <span class="ref">MNP §§152–154 <a class="cx" href="../mnp_complete.html#l7-ch5" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.191</span></span>
+  <div class="src deva" lang="sa">फलभावनाया अन्तराले यदङ्गभावनायाः प्रकरणं तदवान्तरप्रकरणम् । तच्चाभिक्रमणादीनां प्रयाजादिषु विनियोजकम् । तच्च संदंशेन ज्ञायते, तदभावेऽविशेषात्सर्वेषां फलभावनाकथम्भावेन ग्रहणात् ।<br>  संदंशो नामैकाङ्गानुवादेन विधीयमानयोरङ्गयोरन्तराले विहितत्वम्; यथाभिक्रमणम् । तद्धि समानयत उपभृत इत्यादिना प्रयाजानुवादेन किंचिदङ्गं विधाय विधीयते । पश्चादपि प्रयाजानुवादेन, यो वै प्रयाजानां मिथुनं वेदेत्यादिना किंचिदङ्गं विधीयते । अतः प्रयाजाङ्गमध्ये पठितमभिक्रमणं तदङ्गं भवति, तत्कथम्भावाकाङ्क्षाया अशान्तेः । यथाहुः:<br>  परप्रकरणस्थानामङ्गे श्रुत्यादिभिस्त्रिभिः ।ज्ञाते पुनश्च तैरेव संदंशेन तदिष्यते । इति ।</div>
+  <div class="tr"><p>果報を生じさせる働き（主要行為）の内部にある、従属行為の生じさせる働きの文脈が中間文脈である。それはたとえば「歩み寄ること」などを前祭に配属する。それははさみによって知られる。それがなければ、区別がないので、すべてが主要行為の「どのように」として取り込まれてしまうからである。</p><p>はさみとは、一つの構成要素に言及して命じられる二つの構成要素の間に命じられていることである。たとえば「歩み寄ること」。それは「（柄杓）upabhṛt から（バターオイルを）取る」などで前祭に言及して何かの構成要素を命じた後に命じられる。その後にも「前祭の対を知る者は…」で前祭に言及して何かの構成要素が命じられる。だから前祭の構成要素の間に述べられた「歩み寄ること」は前祭の構成要素である。前祭の「どのように」の期待が止んでいないからである。こう言われている──「他の文脈にあるものの構成要素が、明言など三つによって知られ、さらにその後にも同じ三つによって知られるとき、それが『はさみ』とされる。」</p></div>
+</div>
+<div class="mula" id="b2">
+  <span class="ref">BhA<span class="pgref">p.169–171</span></span>
+  <div class="src deva" lang="sa">अनेकार्थेष्ववान्तरतात्पर्यवतामनेकवाक्यानामेकत्र क्वचिन्महातात्पर्यमपि प्रकरणपदेनोच्यते यद्विषयतया परे ब्रह्मणि प्रकरणित्वव्यवहार औपनिषदानाम् । एतेनाधिकार इत्यस्याप्युच्यते, तथा फलेतिकर्त्तव्यताकाङ्क्षाभ्यामन्ये अप्याकाङ्क्षे स्वाश्रययोः सम्बन्धकारिण्यौ प्रकरणपदेनोच्येते यन्महिम्ना ग्रहणदेवतानां सोमयागसम्बन्धसिद्धिः । मूले त्वनयोः प्रकरणयोरुक्तस्थले एवाविनियोजकत्वाद्विनियोजकप्रस्तावे ऽनर्हतयोपेक्षणमिति बोध्यम् । सन्निधेस्तु स्थानत्वेन निरूपणीयतया नेह प्रकरणत्वोक्तिः । क्वचित्तद्व्यवहारस्तु भाक्तः । तैरेवेत्यनन्तरमङ्गे ज्ञाप्य इति योज्यम् । तद् अवान्तरप्रकरणम् । एवकारो भिन्नक्रमः—अङ्ग एवेति । ततश्च सत्यपि सामिधेन्यङ्गसन्दंशमध्यपाते ऽनङ्गनिविन्मन्त्रैर्व्यवहितस्योपवीतस्य न सामिधेन्यङ्गत्वमिति सूचितं भवति । अथ प्रकरणस्येतिकर्त्तव्यताकाङ्क्षात्मकत्वादितिकर्त्तव्यताभूतप्रयाजादिभावनाया इतिकर्त्तव्यतान्तरसापेक्षत्वे व्यवस्थितेतिकर्त्तव्यतालाभासम्भवेनान्ततः क्वचिदितिकर्त्तव्यताशास्त्रे साकाङ्क्षतया ऽप्रामाण्यं स्यादिति वदन्तं प्रत्याह न चेत्यादिना ।</div>
+  <div class="tr"><p>それぞれ別の意味について中間の意図をもつ多くの文が、ある一つのものに大きな意図をもつことも、「文脈（prakaraṇa）」の語で言われることがある。それを対象として、ウパニシャッド学派は最高のブラフマンを「文脈の主」と呼ぶ。これによって「主題（adhikāra）」と言われるものも言われている。同じように、果報への期待・行い方への期待以外の期待も、自分の二つの拠り所を結びつけるものとして「文脈」の語で言われる。その力によって、［Soma の杯を］取ること（graha）と神格とが Soma 祭に結びつくことが成り立つ。しかし本文では、この二つの文脈は上に述べた場合には配属するものではないので、配属するものを論じる箇所にふさわしくないとして顧みられていない、と知るべきである。近さ（sannidhi）は位置（sthāna）として論じるべきものなので、ここでは文脈とは言わない。ときにそう言われるのは転義である。</p><p>「それらによってこそ」の後に「補助要素が知らされるべきときに」をつなぐべきである。「それが小文脈である」。eva の語は位置をずらして、「補助要素に<strong>こそ</strong>」と読む。これによって、Sāmidhenī の補助要素の挟み込みの間に入っていても、補助要素でない Nivid 祭詞によって隔てられた聖紐の着用は Sāmidhenī の補助要素ではない、ということが示唆される。</p><p>【問】文脈は行い方への期待を本質とするので、行い方である前祭などの bhāvanā が別の行い方を必要とするなら、定まった行い方を得ることができず、結局どこかの行い方の規範が期待を残したまま権威を失ってしまう。──こう言う者に対して「…と言ってはならない」以下で言う。</p></div><div class="exp"><span class="lbl">解説</span><p>p.191 末「ग्रहणदेवतानां」は p.192 冒頭「सोमयागसम्वन्धसिद्धिः」（＝सम्बन्ध-）に続く。</p></div>
+</div>
+<h3 class="sub-h" id="h1-2"><span class="snum">1.2</span>補助要素の bhāvanā にも「どのように」の期待はある <span class="sk" lang="sa">अङ्गभावनाया अपि कथम्भावाकाङ्क्षा</span></h3>
+<div class="mula sutra" id="b3">
+  <span class="ref">MNP §§155–158 <a class="cx" href="../mnp_complete.html#l7-ch5" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.192</span></span>
+  <div class="src deva" lang="sa">न चाङ्गभावनायाः कथम्भावाकाङ्क्षाभावात्कथं प्रयाजभावनाकथम्भावेनाभिक्रमणं गृह्यत इति वाच्यम्; भावनासाम्येन सर्वत्र कथम्भावाकाङ्क्षायाः सत्त्वात् । प्रयाजैरपूर्वं कृत्वा यागोपकारं भावयेदित्युक्ते यो नाम न जानाति प्रयाजैरपूर्वं कर्तुं तस्यास्त्येव कथम्भावाकाङ्क्षा: कथमेभिरपूर्वं कर्तव्यमिति । सा च संदंशपतितैर्वाचनिकैः स्मार्तैश्चाचमनादिभिः शाम्यति ।<br>तदभावे च स्वरूपनिष्पादनेन दर्विहोमन्यायेन निवर्तते । दर्विहोमेषु हि स्वरूपनिष्पादनातिरिक्तस्तथाव्यापारो न श्रूयते, नाप्यतिदेशेन तत्प्राप्तिः; यागीयानां धर्माणां तावन्नातिदेशो यागत्वेन होमत्वेन वैलक्षण्यात्; नापि होमीयानाम्, कस्य होमस्य धर्मः कस्मिन्होमे प्रवर्तत इति विशेषनिर्णये प्रमाणाभावात् । अतो धर्मप्राप्त्यभावाद्दर्विहोमैरिष्टं भावयेत्कथमित्युत्पन्नाप्याकाङ्क्षा स्वरूपनिष्पादनेनैव शाम्यति ।<br>एवं येष्वङ्गेषु संदंशाद्यभावस्तत्रोत्पन्नाप्याकाङ्क्षा तेनैव निवर्तते; न तु सर्वथा तदभावः । तस्माद्युक्तमुक्तमभिक्रमणं प्रयाजाङ्गमिति ।<br>तच्चेदमवान्तरप्रकरणं महाप्रकरणाद्बलीयः; संदंशपतितानां धर्माणां कैमर्थ्याकाङ्क्षायां प्रधानापूर्वात्प्रयाजाद्यपूर्वस्य झटित्युपस्थितेरिति । प्रकृतमनुसरामः । तत्सिद्धमुभयविधस्य प्रकरणस्य विनियोजकत्वम् ।</div>
+  <div class="tr"><p>補助要素の bhāvanā には「どのように」の期待がないのだから、どうして前祭の bhāvanā の「どのように」によって［祭壇に向かって］進むこと（abhikramaṇa）が取られるのか、と言ってはならない。bhāvanā である点で同じなので、どこにでも「どのように」の期待はあるからである。「前祭によって新得力を作り、祭式への助けを生み出すべし」と言われたとき、前祭によって新得力を作るやり方を知らない人には、「これらによってどのように新得力を作るべきか」という「どのように」の期待がたしかにある。それは、挟み込みの中にある明文のもの［補助要素］と、口すすぎなどの伝承によるものとによって静まる。</p><p>それらがない場合には、Darvihoma の道理によって、それ自体を成り立たせることで終わる。Darvihoma では、それ自体を成り立たせること以外に、そのような作用は聞かれないし、転用によってそれが得られることもない。祭式（yāga）の法は転用されない。祭式であることと献供（homa）であることとで異なるからである。献供の法でもない。どの献供の法がどの献供に及ぶのかという特定を決める根拠がないからである。だから法が得られないので、「Darvihoma によって望むものを生み出すべし、どのように」という期待は生じても、それ自体を成り立たせることだけで静まる。</p><p>同じように、挟み込みなどのない補助要素では、生じた期待もそれ（それ自体を成り立たせること）だけで終わる。［期待が］まったくないのではない。だから、進むことは前祭の補助要素である、と言ったのは正しい。</p><p>そしてこの小文脈は大文脈より強い。挟み込みの中にある法について「何のためか」と期待されると、主の新得力よりも前祭などの新得力のほうが速やかに提示されるからである。本題に戻ろう。こうして、二種の文脈がどちらも配属するものであることが確定した。</p></div><div class="exp"><span class="lbl">解説</span><p>教材にはこの §§155–158 の和訳がないので、本文もこのページのために訳した。</p></div>
+</div>
+<div class="mula" id="b4">
+  <span class="ref">BhA<span class="pgref">p.171</span></span>
+  <div class="src deva" lang="sa">विशेषेति । अग्निहोत्रत्रैयम्बकनारिष्ठानां धर्मवत्त्वाविशेषादिति भावः । तेनैव, स्वरूपनिष्पादनेनैव । तदभावः, आकाङ्क्षाभावः ।</div>
+  <div class="tr"><p>「特定［を決める根拠がない］」について。Agnihotra・Traiyambaka・Nāriṣṭha［の献供］は、法をもつ点で違いがないからである、という趣意である。「それだけで」とは、それ自体を成り立たせることだけで。「それがない［のではない］」の「それ」とは、期待のこと。</p></div><div class="exp"><span class="lbl">解説</span><p>p.194 はユーザー提供の OCR で確かめた。p.194 には注釈がなく、p.193 末の「तदभावः,」は p.195 の「आकाङ्क्षाभावः」に続く（手元の OCR では本文 §165 の行に混入）。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>文脈は位置より強い：Rājasūya の賭博など</h2><span class="sub"><span class="ia" lang="sa">प्रकरणस्य स्थानाद्बलीयस्त्वम्</span> <span class="pg">§§159–168・pp.193–199</span></span></div>
+<div class="mula sutra" id="b5">
+  <span class="ref">MNP §§159–160 <a class="cx" href="../mnp_complete.html#l7-ch6" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.193</span></span>
+  <div class="src deva" lang="sa">तदिदं स्थानादिप्रमाणाद्बलवत् । यत्र हि स्थानादङ्गत्वम्, तत्रान्यतरस्य प्रकारान्तरेण निराकाङ्क्षत्वम् । न च साकाङ्क्षं निराकाङ्क्षेण सम्बद्धुं योग्यं विनाकाङ्क्षोत्थापनेन । अतश्चान्यतराकाङ्क्षया यावदुभयाकाङ्क्षारूपप्रकरणकल्पनद्वारा वाक्यादि कल्पयितुमारभ्यते, झटिति तावत्प्रकरणेन वाक्यादिकं कल्पयित्वा विनियोगः क्रियत इति स्थानात्प्रकरणस्य बलीयस्त्वम् ।<br>  अत एव विदेवनादयो धर्मा अभिषेचनीयसंनिधौ पठिता अपि नाभिषेचनीयस्याङ्गम्; तेषां तदङ्गत्वं भवत्स्थानाद्भवेत्, न तु प्रकरणात्, अभिषेचनीयस्याव्यक्तचोदनाचोदितत्वेन ज्योतिष्टोमविकारत्वात्प्राकृतैरेव धर्मैर्निराकाङ्क्षत्वात् । किं तु प्रकरणाद्राजसूयाङ्गम् ।</div>
+  <div class="tr"><p>この（文脈）は位置などの根拠より強い。位置によって構成要素となる場合、一方の期待は別の仕方で満たされている。期待をもつものと、もたないものとを、期待を起こさずに結びつけることはできない。だから片方の期待が、相互の期待（文脈）を想定することを通じて文などを想定し始める間に、文脈はすぐに文などを想定して配属を済ませてしまう。だから文脈は位置より強い。</p><p>だからこそ、さいころ遊びなどの規定は、灌頂祭（Abhiṣecanīya）の近くに述べられていても、その構成要素ではない。もしそうなら位置によってであって、文脈によってではない。灌頂祭は「明示されていない教令」で命じられるので Jyotiṣṭoma の変型であり、原型の規定で期待が満たされているからである。そうではなく、文脈によって Rājasūya（王の即位祭）全体の構成要素である。</p></div>
+</div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>反論：Rājasūya の語は定動詞に従う <span class="sk" lang="sa">राजसूयपदस्याख्यातपारतन्त्र्यम्</span></h3>
+<div class="mula sutra" id="b6">
+  <span class="ref">MNP §§161–164 <a class="cx" href="../mnp_complete.html#l7-ch6" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.194</span></span>
+  <div class="src deva" lang="sa">ननु राजा राजसूयेन स्वाराज्यकामो यजेतेत्यत्र राजसूयशब्दस्तावन्नामधेयत्वादाख्यातपरतन्त्रो यत्राख्यातं तत्रैव प्रवर्तते । न च दर्शपूर्णमासाभ्यां स्वर्गकामो यजेतेत्यत्र यथा दर्शपूर्णमासपदं नामधेयमपि नाख्यातपरतन्त्रम् — तत्र हि यजेतेत्याख्यातमविशेषात्सर्वानेव प्रकृतानाग्नेयादीन्प्रयाजादींश्चाभिधातुं समर्थं दर्शपूर्णमासपदं त्वाग्नेयादीनेव वदति न सर्वान्, अतश्च न तदाख्यातपरतन्त्रम् — तथा राजसूयपदमपि किं न स्यादिति वाच्यम् । प्रसिद्धेन हि पदेनाप्रसिद्धं निर्णीयते । यथाहुः:<br>पदमज्ञातसंदिग्धं प्रसिद्धैरपृथक्श्रुति ।निर्णीयते निरूढं तु न स्वार्थादपनीयते । इति ।<br>दर्शपूर्णमासपदं च कालनिमित्तम्, तद्योगश्चाग्नेयादिषूत्पत्तिवाक्यैरवगतः । अतस्तद्वाचित्वेन दर्शपूर्णमासपदं प्रसिद्धम् । न चाग्नेयादीनां बहुत्वाद्द्विवचनान्तत्वमस्यानुपपन्नमिति वाच्यम्; विद्वद्वाक्यद्वयसिद्धसमुदायद्वयाभिप्रायेण तदुपपत्तेः । एवं च दर्शपूर्णमासपदस्याग्नेयादिवाचित्वे निर्णीते यजेतेत्याख्यातमपि तानेव वदति । न हि तदुक्तौ स्वार्थत्यागो भवति ।<br>राजसूयपदं त्वनिर्णीतार्थम्, अतस्तदाख्यातपरतन्त्रमेव । तच्चाविशेषात्सर्वेष्विष्टिपशुसोमेषु विद्यते; तत्परतन्त्रत्वाद्राजसूयपदमपि तानेव वदति ।</div>
+  <div class="tr"><p>【問】「王は、自らの統治を望むなら、Rājasūya によって祭るべし」で、Rājasūya の語は名称なので定動詞語尾に従い、定動詞語尾が［指す］ところにだけはたらく。「新月祭・満月祭によって、天界を望む者は祭るべし」で、darśapūrṇamāsa の語は名称であっても定動詞語尾に従わないように──そこでは yajeta という定動詞語尾は区別なく原型の Āgneya など・前祭などすべてを表すことができるが、darśapūrṇamāsa の語は Āgneya などだけを言い、すべては言わないので、それは定動詞語尾に従わない──Rājasūya の語もそうであってよいではないか、と言ってはならない。よく知られた語によって、よく知られていない語が決められるのである。こう言われている──「知られていない、あるいは疑わしい語は、同じ所で聞かれるよく知られた語によって決められる。しかし慣用の確立した語は、自分の意味から引き離されることはない」と。</p><p>darśapūrṇamāsa の語は時を根拠とするもので、その［時との］結びつきは Āgneya などについて発生規定の文によって知られている。だから darśapūrṇamāsa の語はそれらを表すものとしてよく知られている。Āgneya などは多数なので、これが両数形で終わるのは成り立たない、と言ってはならない。二つの［発生規定の］文で成り立つ二つのまとまりを意図して、それは成り立つからである。こうして darśapūrṇamāsa の語が Āgneya などを表すと決まると、yajeta という定動詞語尾もそれらだけを言う。それを言っても自分の意味を捨てることにはならないからである。</p><p>他方 rājasūya の語は意味が決まっていないので、定動詞語尾に従うだけである。そしてそれ（定動詞語尾）は区別なく、すべての Iṣṭi・家畜祭・Soma 祭にある。それに従うので、rājasūya の語もそれらすべてを言う。</p></div><div class="exp"><span class="lbl">解説</span><p>教材にはこの §§161–167 の和訳がないので、本文もこのページのために訳した。</p></div>
+</div>
+<div class="mula" id="b7">
+  <span class="ref">BhA<span class="pgref">p.154–155</span></span>
+  <div class="src deva" lang="sa">विद्वदिति । निरूपितमेतदधस्तादस्माभिः । राजसूयपदस्यापि योगेन सोमयागमात्रविषयत्वान्नाख्यातपारतन्त्र्येण सर्वयागवाचित्वमत आह न चेति । क्रियात्मन्यभिषवे यागनिरूपिताधेयत्वस्य मुख्यस्यासम्भवात् तत्प्रयोगमध्ये ऽनुष्ठीयमानत्वेन तदाधेयत्वं वाच्यम्, यश्च सोमयागमध्ये ऽनुष्ठीयते क्रियते एवासाविष्टिपशुसोमयागप्रयोगमध्ये ऽपीति योगसाधारण्यसम्भवेन केषांचित्प्राधान्यत्याग उचित इति सम्भवन्तमपि परिहारं स्पष्टत्वादुपेक्ष्य प्रौढ्या परिहारान्तरमाह न हीति । प्रातिस्विकातिदेशैस्तत्तत्प्रधानापूर्वकथम्भावोपशमे ऽपि फलापूर्वापरपर्यायराजसूयापूर्वकथम्भावानुपशमात्सम्भवति तदात्मना प्रकरणेन विदेवनादिग्रह इति वदन्तं भवदेवं प्रत्याह न चेति । भावना हीतिकर्त्तव्यतामपेक्षते नापूर्वम्, न च तत्तद्यागभावनाभ्यो राजसूयभावना ऽन्याऽस्ति, यत आकाङ्क्षाभेदः स्यात् । उत्पत्तिविध्यवगतानामेव भावनानां प्रधानविधिना फलसम्बन्धबोधनादित्याशयः ।</div>
+  <div class="tr"><p>「二つの文［で成り立つ］…」について。これは前に（第1冊で）われわれが論じた。</p><p>rājasūya の語も語源によって Soma 祭だけを対象とするので、定動詞語尾に従ってすべての祭式を表すのではない──これに答えて「…と言ってはならない」と言う。行為である圧搾には、祭式に規定された「そこに置かれるもの」であることは第一義にはありえないので、その執行の間に行われるという意味で「そこに置かれるもの」と言うべきである。Soma 祭の間に行われるものは、Iṣṭi・家畜祭・Soma 祭の執行の間にも行われるので、語源［の意味］が共通でありうるから、いくつかのものが主であることを捨てるのが適切である──このようにありうる答えも、明らかなので顧みず、さらに踏み込んで別の答えを「…ない」で言う。</p><p>それぞれの転用によってそれぞれの主の新得力の「どのように」は静まっても、果報の新得力の別名である Rājasūya の新得力の「どのように」は静まらないので、それとしての文脈によって賭博などが取られうる──こう言う Bhavadeva に対して「…と言ってはならない」と言う。bhāvanā は行い方を必要とするのであって、新得力を必要とするのではない。そしてそれぞれの祭式の bhāvanā とは別に Rājasūya の bhāvanā があるわけではないので、期待が別になることはない。発生規定によって知られた bhāvanā だけが、主の規定によって果報との関係を知らされるからである、という趣意である。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>「Rājasūya」は圧搾から名づけられたのではない <span class="sk" lang="sa">राजसूयपदमव्युत्पन्नम्</span></h3>
+<div class="mula sutra" id="b8">
+  <span class="ref">MNP §§165–167 <a class="cx" href="../mnp_complete.html#l7-ch6" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.195</span></span>
+  <div class="src deva" lang="sa">न च राजसूयशब्दस्य राजा सूयते यत्रेति व्युत्पत्त्या सोमाभिषवनिमित्तत्वात्, तस्य च सोममभिषुणोतीति वाक्येन सोमयागेऽवगतत्वात्, तद्वाचित्वमेव नेष्टिपशुवाचित्वमिति वाच्यम् । न ह्यभिषेचनीयादिसोमयागेष्वभिषवः प्रत्यक्षेण वाक्येन चोदितोऽस्ति, तद्वाक्यस्य ज्योतिष्टोमे सत्त्वात् । अतिदेशात्तत्सम्बन्धोऽवगत इति चेन्न; अतिदेशस्य फलसम्बन्धोत्तरकालीनत्वेन राजसूयेन स्वाराज्यकामो यजेतेत्येतद्वाक्यार्थावगत्युत्तरकालीनत्वात्; अनेन हि वाक्येन फलसम्बन्धे बोधिते पश्चात्कथम्भावाकाङ्क्षायामतिदेशकल्पनात् । अतस्ततः प्रागेवैतद्वाक्यार्थो वर्णनीयः; तदा चाभिषवस्यानवगतत्वाद्राजसूयपदमप्रसिद्धार्थमेव । अत एव राजसूयपदमव्युत्पन्नमश्वकर्णशब्दवदित्युक्तं साम्प्रदायिकैः ।<br>एवं चाप्रसिद्धार्थत्वेनाख्यातपरतन्त्रत्वाद्राजसूयपदेनेष्टिपशुसोमयागा उच्यन्ते । ते च तैस्तैः प्राकृतैर्धर्मैर्निराकाङ्क्षा इति न प्रकरणं विदेवनादीनां राजसूये विनियोजकम्, उभयाकाङ्क्षाया अभावात् । न च प्रातिस्विकरूपैर्नैराकाङ्क्ष्येऽपि न राजसूयत्वेन रूपेण नैराकाङ्क्ष्यमिति वाच्यम्; आकाङ्क्षाद्वये प्रमाणाभावात् ।<br>किं च प्रातिस्विकरूपैर्या कथम्भावाकाङ्क्षा सापि फलसम्बन्धोत्तरकालम् । स च राजसूयत्वेन न तु प्रातिस्विकरूपैः । राजसूयत्वेन च फलसम्बन्ध उत्पन्नायाः कथम्भावाकाङ्क्षाया विदेवनादिभिः शान्तेरतिदेशकल्पनमेव न स्यात् । यदि हि सामान्यरूपेण प्रातिस्विकरूपेण च फलसम्बन्धविधायि वाक्यद्वयं भवेत्, तदा युज्येताप्याकाङ्क्षाद्वयानुसारेण विदेवनादीनामातिदेशिकानां चाङ्गानां सम्बन्धः । न तु तदस्ति । तस्मात्प्राकृतैर्धर्मैर्नैराकाङ्क्ष्यान्न विदेवनादीनां प्रकरणं विनियोजकमिति चेत् —</div>
+  <div class="tr"><p>rājasūya の語は「そこで王が圧搾される（sūyate）」という語源によって Soma の圧搾を根拠とし、それは「Soma を圧搾する」という文によって Soma 祭について知られているので、それ（Soma 祭）だけを表し、Iṣṭi や家畜祭は表さない、と言ってはならない。Abhiṣecanīya などの Soma 祭で、圧搾が直接の文によって命じられているわけではない。その文は Jyotiṣṭoma にあるからである。転用によってそれとの関係が知られる、と言うならそうではない。転用は果報との関係の後に来るものなので、「Rājasūya によって、自らの統治を望む者は祭るべし」というこの文の意味が知られた後に来るからである。この文によって果報との関係が知らされた後で、「どのように」の期待に対して転用が想定されるのである。だから、それより前にこの文の意味を説明しなければならない。そのときには圧搾はまだ知られていないので、rājasūya の語は意味のよく知られていないものにほかならない。だからこそ伝統の学者たちは、「rājasūya の語は、aśvakarṇa（馬の耳＝木の名）の語と同じく語源によらない」と言った。</p><p>こうして、意味がよく知られていないので定動詞語尾に従うから、rājasūya の語によって Iṣṭi・家畜祭・Soma 祭が言われる。そしてそれらはそれぞれ原型の法によって期待が満たされているので、文脈は Rājasūya で賭博などを配属するものではない。双方の期待がないからである。それぞれの形では期待が満たされていても、「Rājasūya」という形では期待が満たされていない、と言ってはならない。二つの期待があることの根拠がないからである。</p><p>さらに、それぞれの形での「どのように」の期待も、果報との関係の後に来るものである。そしてそれ（果報との関係）は Rājasūya としてであって、それぞれの形としてではない。Rājasūya として果報と関係したときに生じた「どのように」の期待が賭博などによって静まるなら、転用を想定することさえなくなろう。もし一般の形と個別の形とで果報との関係を命じる二つの文があるなら、二つの期待に従って、賭博などと転用による補助要素とが結びつくことも成り立とう。しかしそうではない。だから原型の法によって期待が満たされているので、文脈は賭博などを配属するものではない。──</p></div>
+</div>
+<div class="mula" id="b9">
+  <span class="ref">BhA<span class="pgref">p.155–158</span></span>
+  <div class="src deva" lang="sa">नन्वेकस्या अपि उपनयनभावनाया इतिकर्तव्यतात्वेन तत्तद्गृह्यसूत्रोक्तधर्माणां तत्तच्छाखाध्ययनाङ्गभूतोपनयनव्यक्तिषु व्यवस्थेति न्यायसुधायामभ्यधायि, ततश्चैकाऽपि भावना स्वकरणतावच्छेदकतत्तद्गृह्यसूत्रोक्तत्वरूपभेदेनानेककथम्भावाकाङ्क्षा भवतीत्युपेयम्, अन्यथा व्यवस्थया ऽनेकेतिकर्तव्यतास्वीकारानुपपत्तेः, तद्वत्प्रकृते ऽपि तत्तद्यागत्वराजसूयत्वाख्यकरणतावच्छेदकरूपभेदेनाकाङ्क्षाभेदः स्यादत आह किञ्चेति । प्रातिस्विकरूपैः प्रत्येकसमाप्तैः । कालमित्यनन्तरं वाच्येति शेषः । च एवार्थे । सैव राजसूयत्वावच्छिन्ना फलवाक्ये प्रतीयते न तु प्रातिस्विकरूपावच्छिन्ना, न त्वेतावता प्रातिस्विकरूपावच्छिन्नाकाङ्क्षातो राजसूयत्वावच्छिन्ना ऽन्याऽस्तीत्यर्थः । दृष्टान्ताद्वैषम्यं द्योतयन्व्यतिरेकमुखेनोक्तमर्थमुपपादयति यदि हीति । एकाऽपि ह्युपनयनभावना तत्तद्गृह्यविधिभिर्विधीयमाना तत्तच्छाखाध्ययनरूपाणि विभिन्नभाव्यानि स्वीकृत्य विभिन्नभाव्यनिरूपिता विभिन्नाः करणता उपनयनगता आक्षिपन्ती विभिन्नकरणतानिर्वाहाय च विभिन्नकथम्भावाकाङ्क्षाभिर्युज्यत इत्युक्तम् । न चैवं प्रकृते सामान्यविशेषरूपावच्छिन्नकरणताभेदसाधकस्तन्निरूपकफलभेदो ऽवगम्यते, सान्नाय्यापूर्वभेदः शास्त्रावगतफलकरणतानिर्वाहकव्यापारकोटिनिक्षिप्तः परस्परसापेक्षाश्रयश्च न करणताभेदं कल्पयितुमलम् । अतश्च या एवोत्पत्तिवेलायां प्रत्येकगामिन्यः करणतास्ता एव संगृह्योच्यन्ते राजसूयेनेति, या एव तत्प्रयुक्ता विभिन्नाकाङ्क्षास्ता एव फलसम्बन्धोत्तरं सकृदुल्लिख्यन्ते कथमिति । उक्तं चाहर्गणे क्वचिदहन्युद्गात्रपच्छेदेनाहर्गणावृत्तिरिति सिद्धान्तसिद्ध्यै षष्ठे ‘ईदृशे विषये साधनानां फले समुच्चयो न समुच्चितानां साधनत्वम्’ इति । उक्तं चापूर्वाप्रयुक्तान्यपि सन्निपातितदितराण्यङ्गान्येकेनैव कथम्भावेन गृह्यन्त इति । अतो न राजसूयत्वेनाकाङ्क्षान्तरमवलम्ब्य विदेवनादिविनियोजकप्रकरणसमर्थनं सम्भवतीत्याशयः । विनियोजकप्रकरणोन्नायक इति सन्दंश इत्यस्यादिः । निवृत्तया ऽवगतो ऽपि हि राजसूयकथम्भावः पूर्वोत्तरवाचनिकाङ्गैरेवोन्नीयते । प्रकरणसमाख्याविरोधे तु पौरोडाशिकसमाख्यातब्राह्मणाम्नातानां प्रयाजादीनां समाख्याप्राप्तमपि केवलौषधयागाङ्गत्वं दूरीकृत्य प्रकरणेन सान्नाय्योपांशुयाजार्थत्वसिद्धिः ।</div>
+  <div class="tr"><p>【問】入門式（upanayana）の bhāvanā は一つであっても、行い方として、それぞれの Gṛhyasūtra が述べる法が、それぞれの学派の学習の補助要素である個々の入門式に割り当てられる、と『ニヤーヤスダー』は言う。だから一つの bhāvanā でも、自分の手段性を限定する「それぞれの Gṛhyasūtra が述べること」という形の違いによって、多くの「どのように」の期待をもつと認めるべきである。そうでなければ、割り当てによって多くの行い方を認めることが成り立たないからである。それと同じく、いまの場合も、「それぞれの祭式であること」と「Rājasūya であること」という、手段性を限定する形の違いによって期待が別になるはずだ。──これに答えて「さらに」と言う。</p><p>「それぞれの形で」とは、一つずつで完結する［形で］。「…の後」の後に「言うべきである」を補う。ca は eva（こそ）の意味。それ（期待）は果報の文では Rājasūya であることに限定されて理解されるのであって、それぞれの形に限定されてではない。だからといって、それぞれの形に限定された期待とは別に、Rājasūya であることに限定された期待があるわけではない、という意味である。</p><p>例との違いを示しつつ、述べた意味を否定の形で説明して「もし…なら」と言う。入門式の bhāvanā は一つであっても、それぞれの Gṛhya の規定によって命じられるとき、それぞれの学派の学習という別々の生み出されるべきものを受け入れ、別々の生み出されるべきものに規定された別々の手段性を入門式に含意し、別々の手段性を成り立たせるために別々の「どのように」の期待と結びつく、と言われている。しかしいまの場合、一般の形と特殊の形とに限定された手段性の違いを成り立たせる、それを規定する果報の違いは知られない。Sānnāyya の新得力の違いは、規範から知られる果報の手段性を成り立たせる作用の側に入れられていて、互いに依存しあう拠り所なので、手段性の違いを想定させるには足りない。だから、発生の時にそれぞれに属する手段性が、まとめて「Rājasūya によって」と言われるのであり、それによって生じる別々の期待が、果報との関係の後で「どのように」と一度に言及されるのである。第6課でも、日数祭の中のある日に Udgātṛ が［祭具を］断つと日数祭が繰り返される、という定説を成り立たせるために、「このような場合には、手段が果報に対して集まるのであって、集まったものが手段なのではない」と言われている。また、新得力によって用いさせられない、結合するもの［補助要素］もそれ以外の補助要素も、一つの「どのように」によって取られる、とも言われている。だから、Rājasūya であることによる別の期待に頼って、賭博などを配属する文脈を擁護することはできない、という趣意である。</p><p>「挟み込み」の前には「配属する文脈を推知させるもの」を補う。終わった［期待］として知られていても、Rājasūya の「どのように」は、前後の明文の補助要素によってこそ推知されるからである。文脈と名称が矛盾する場合には、paurodāśika という名称をもつ Brāhmaṇa に読まれた前祭などは、名称からは植物の祭式だけの補助要素になるはずだが、それを退けて、文脈によって Sānnāyya と Upāṃśuyāja のためのものであることが成り立つ。</p></div><div class="exp"><span class="lbl">解説</span><p>p.198 末「प्रकरण-」は p.199 の注の冒頭「समाख्याविरोधे तु」に続き、「प्रकरणसमाख्याविरोधे」（文脈と名称の矛盾）となる。最後の一文は、文脈が名称に勝つ例。</p></div>
+</div>
+<div class="mula sutra" id="b10">
+  <span class="ref">MNP §168 <a class="cx" href="../mnp_complete.html#l7-ch6" target="_blank" rel="noopener">教材↗</a><span class="pgref">p.198</span></span>
+  <div class="src deva" lang="sa">सत्यम् । अत एव साम्प्रदायिकैर्विदेवनादीनां संदंशो दर्शितः । राजसूयत्वपुरस्कारेण ये धर्मा विधीयन्ते, राजसूयाय ह्येना उत्पुनातीत्येवमादयस्तन्मध्ये विदेवनादयः पठ्यन्ते । अतस्ते सर्वे राजसूयाङ्गम्, प्रयाजानुवादेन विधीयमानधर्ममध्ये पठितप्रयाजाङ्गाभिक्रमणवत् । तस्माद्युक्तमुक्तं विदेवनादीनां प्रकरणाद्राजसूयाङ्गत्वमिति । तत्सिद्धं प्रकरणस्य स्थानाद्बलीयस्त्वमिति ।</div>
+  <div class="tr"><p>その通り。だからこそ伝統の学者たちは、さいころ遊びなどにはさみがあることを示した。「Rājasūya のためにこれら（の水）を浄める」など、Rājasūya であることを前面に出して命じられる規定の間に、さいころ遊びなどが述べられている。だからそれらはすべて Rājasūya の構成要素である。前祭に言及して命じられる規定の間に述べられた「歩み寄ること」が前祭の構成要素であるのと同じである。それゆえ、さいころ遊びなどが文脈によって Rājasūya の構成要素だと言ったのは正しい。こうして文脈は位置より強いことが確定した。</p></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Mīmāṃsānyāyaprakāśa of Āpadeva, with the commentary Bhāṭṭālaṅkāra of Anantadeva</i>, Chowkhamba Sanskrit Series, Benares 1921 の OCR テキスト。本文（MNP）の区切りは教材の § 番号による。編者の脚注は省いた。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本文の訳は教材『やさしい聖典解釈学』（<a href="../mnp_complete.html">mnp_complete.html</a>）の訳に基づく。本冊は刊本 p.199（§168）まで。前の冊は §§135–151（pp.180–191）。次の冊は §169「位置（sthāna）」から続く。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part09.html">← 第9冊</a><a href="index.html">目次</a><a href="part11.html">第11冊 →</a></p>
+</body>
+</html>
