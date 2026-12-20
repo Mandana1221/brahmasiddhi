@@ -1,6 +1,6 @@
 import pickle, re, json
 from kh import kh
-L = pickle.load(open('labeled.pkl','rb'))
+L = pickle.load(open('labeled_proof.pkl','rb'))
 src = json.load(open('srcinfo.json'))['srcinfo']
 
 def fix_markers(t):
