@@ -25,7 +25,7 @@ Notes
   last sūtra); occasional mislabelling is possible. Adhikaraṇa numbers misread by OCR
   (e.g. `(१)` for `(९)`) were corrected from the sequence.
 - Quotation marks are rendered `"`; `'` is avagraha only.
-- The Prabhāvalī of Śambhubhaṭṭa is **not** included (not in this edition).
+- The Prabhāvalī of Śambhubhaṭṭa is not in this edition; see `prabhavali_KH.txt` (from GRETIL) below.
 
 Collation with GRETIL (1.2–3.3 only; GRETIL lacks 1.1 and 3.4)
 - GRETIL follows another edition and has its own conversion errors (lost ā, tva, `uJc` for ucc, `Zrc` for śc),
@@ -36,3 +36,15 @@ Collation with GRETIL (1.2–3.3 only; GRETIL lacks 1.1 and 3.4)
   anusvāra…); omitted syllables/words are never taken over.
 - Paragraphs that do not occur in GRETIL were relabelled as Sārabodhinī; gloss paragraphs found in
   GRETIL were relabelled as Dīpikā.
+
+Prabhāvalī (`prabhavali_KH.txt`, 1.2–3.3)
+- Source: the GRETIL e-text "Bhattadipika with Prabhavali" (ed. N.S. Ananta Krishna Sastri, Bombay
+  1921–22; Sansknet input; GRETIL marks it "NOT PROOF-READ"). Not collated with any printed copy.
+- GRETIL mixes Dīpikā and Prabhāvalī without marking them. The Dīpikā (mūla) passages were found by
+  aligning GRETIL with the OCR Dīpikā text above, removed, and replaced by `[BhD]`. Some short
+  pieces of mūla may remain, and a few Prabhāvalī words next to a `[BhD]` may have been cut.
+- Encoding normalized: `Z`→`z`, `Zr`+consonant→`z`, `uJc`→`ucc`, `r'X`→`rX`, `kL`→`klR`.
+  Word division as in GRETIL (largely unsegmented).
+- `# A.P` pāda, `## A.P.n` adhikaraṇa (as numbered in the edition; some are missing),
+  `(....)` topic headings of the edition, `FN:` editor's footnote.
+- Scripts: `scripts/extract.py`, `prab.py`, `pass2.py`, `prab_final.py`.
