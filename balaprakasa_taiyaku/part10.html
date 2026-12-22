@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mīmāṃsābālaprakāśa 対訳（十）未出の取り消しと一括</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap">
+<style>
+
+/* Layout: 読み物の1カラム（約44em）。図と表は同じ幅の白いパネル。節はテキストの頁順に並べ、各節の頭に原典の頁番号を置く。 */
+:root{
+  --paper:#F2F4F6; --card:#FFFFFF; --ink:#17212B; --muted:#56616E; --line:#D3D9E0;
+  --accent:#0E6673; --accent-soft:#DCEEF0;
+  --jati:#B0432B; --jati-soft:#F8E2DB;
+  --ans:#2C7A4B; --ans-soft:#DDF0E3;
+  --gold:#8F6400; --gold-soft:#F6EBCF;
+  --band:#E5EAF0; --tz:#6A4C9C;
+  --f-display:"Gentium Book Plus","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Gentium Book Plus","Zen Kaku Gothic New","Hiragino Sans","Yu Gothic","Noto Sans JP",serif;
+  --f-ia:"Gentium Book Plus","Noto Serif","Times New Roman",serif;
+  --measure:44em;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#10161C; --card:#18212A; --ink:#E3E8EE; --muted:#9DA9B6; --line:#2C3946;
+  --accent:#5CC3CF; --accent-soft:#163A40; --jati:#F08C70; --jati-soft:#3F2018;
+  --ans:#6CCB92; --ans-soft:#173323; --gold:#E3B54F; --gold-soft:#3A2E12; --band:#202B36; --tz:#B9A2EE; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.9;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:var(--measure);margin-inline:auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.35;margin:0}
+h2{font-size:clamp(1.5rem,4.2vw,2rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:800;margin-top:2.2em;margin-bottom:.5em}
+p{margin:0 0 1em}
+a{color:var(--accent)}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+i,.ia{font-family:var(--f-ia)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.muted{color:var(--muted)}
+.cap{font-size:.86rem;color:var(--muted);line-height:1.75}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:auto;white-space:nowrap}
+nav.toc ol{list-style:none;margin:0 auto;padding:0;display:flex;gap:6px;max-width:var(--measure)}
+nav.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.84rem;
+  padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav.toc a b{font-family:var(--f-ia);color:var(--accent);font-weight:700}
+
+/* hero */
+header.hero{padding-block:44px 8px}
+.hero h1{font-size:clamp(2.3rem,8vw,3.6rem);font-weight:800;letter-spacing:.01em;margin-block:.2em .15em;font-family:var(--f-ia)}
+.hero .sub{font-family:var(--f-display);font-size:1.18rem;font-weight:600;margin-bottom:1.1em}
+.sample{display:inline-block;font-size:.8rem;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 10px;margin-bottom:1em}
+
+section{padding-block:48px 8px;border-top:1px solid var(--line);margin-top:36px}
+section.first{border-top:0;margin-top:8px}
+.sec-head{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline;margin-bottom:1em}
+.sec-no{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--accent)}
+.sec-head .sub{grid-column:1 / -1;color:var(--muted);font-size:.92rem;margin-top:6px}
+.pg{font-family:var(--f-ia);font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px;margin-right:6px;white-space:nowrap}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:12px;margin:0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:0}
+.facts dt{font-size:.76rem;letter-spacing:.12em;color:var(--accent);font-weight:700}
+.facts dd{margin:4px 0 0;line-height:1.7}
+.facts small{color:var(--muted);font-size:.84rem}
+
+/* source text */
+.mula{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px 10px 10px 4px;padding:12px 16px;margin-block:1.2em}
+.mula .src{font-family:var(--f-ia);font-size:1.08rem;line-height:1.75}
+.mula .tr{font-size:.95rem;margin-top:6px;color:var(--ink)}
+.mula .ref{font-size:.76rem;letter-spacing:.08em;color:var(--muted);font-weight:700;display:block;margin-bottom:2px}
+.mula.sutra{border-left-color:var(--gold)}
+.mula.sutra .src{font-weight:700}
+
+/* tables */
+.tbl{overflow-x:auto;margin-block:1.2em 1.6em;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;line-height:1.65}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-size:.78rem;letter-spacing:.06em;color:var(--muted);background:var(--band);font-weight:700;white-space:nowrap}
+td.k{font-weight:700}
+td.k i{white-space:nowrap}
+td .sm{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+.tbl.min table{min-width:640px}
+tr.grp td{background:var(--band);font-weight:700;font-size:.8rem;letter-spacing:.04em}
+tr.here td{background:var(--gold-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--f-ia)}
+
+/* pills */
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:0 8px;border-radius:999px;white-space:nowrap;line-height:1.8}
+.pill.j{background:var(--jati-soft);color:var(--jati)}
+.pill.a{background:var(--ans-soft);color:var(--ans)}
+.pill.g{background:var(--gold-soft);color:var(--gold)}
+.pill.c{background:var(--accent-soft);color:var(--accent)}
+
+/* dialogue */
+.talk{display:grid;gap:10px;margin-block:1.2em}
+.talk .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:start}
+.talk .who{font-size:.8rem;font-weight:700;padding-top:10px;text-align:right;line-height:1.4}
+.talk .who i{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+.talk .say{border-radius:10px;padding:10px 14px;font-size:.94rem;line-height:1.7;min-width:0}
+.talk .v .say{background:var(--accent-soft)} .talk .v .who{color:var(--accent)}
+.talk .j .say{background:var(--jati-soft)} .talk .j .who{color:var(--jati)}
+.talk .u .say{background:var(--ans-soft)} .talk .u .who{color:var(--ans)}
+@media (max-width:560px){.talk .row{grid-template-columns:minmax(0,1fr)}.talk .who{text-align:left;padding-top:0}}
+
+/* chart card */
+.karte{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card);margin-block:1.2em}
+.karte div{padding:10px 14px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-width:0}
+.karte dt{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.karte dt i{color:var(--accent);font-weight:700;margin-left:4px}
+.karte dd{margin:2px 0 0;font-size:.94rem;line-height:1.6}
+.karte-h{background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:10px 10px 0 0;font-weight:700;font-size:.9rem;margin-top:1.4em}
+.karte-h + .karte{border-radius:0 0 10px 10px;margin-top:0}
+
+/* figures */
+figure{margin:1.6em 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+figure .scroll{overflow-x:auto}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:10px;line-height:1.75}
+figcaption b{color:var(--ink)}
+svg text{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif}
+svg text.ia{font-family:var(--f-ia)}
+.s-ink{fill:var(--ink)} .s-muted{fill:var(--muted)} .s-acc{fill:var(--accent)} .s-jati{fill:var(--jati)} .s-ans{fill:var(--ans)} .s-gold{fill:var(--gold)}
+.s-card{fill:var(--card)} .s-paper{fill:var(--paper)} .s-accsoft{fill:var(--accent-soft)} .s-jatisoft{fill:var(--jati-soft)} .s-anssoft{fill:var(--ans-soft)} .s-goldsoft{fill:var(--gold-soft)} .s-band{fill:var(--band)}
+.st-line{stroke:var(--line)} .st-ink{stroke:var(--ink)} .st-muted{stroke:var(--muted)} .st-acc{stroke:var(--accent)} .st-jati{stroke:var(--jati)} .st-ans{stroke:var(--ans)} .st-gold{stroke:var(--gold)}
+.nofill{fill:none}
+
+/* callouts */
+.point{background:var(--gold-soft);border-radius:10px;padding:14px 18px;margin-block:1.4em}
+.point .lbl{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--gold);display:block;margin-bottom:2px}
+.point p:last-child{margin:0}
+
+/* quiz */
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6em 0 0;font-size:.94rem}
+
+dl.gloss{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr);gap:0;margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+dl.gloss dt,dl.gloss dd{padding:7px 12px;border-bottom:1px solid var(--line);margin:0}
+dl.gloss dt{font-family:var(--f-ia);font-style:italic;font-weight:700;color:var(--accent)}
+dl.gloss dd{font-size:.93rem}
+@media (max-width:520px){dl.gloss{grid-template-columns:minmax(0,1fr)}dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+footer p{margin-bottom:.6em}
+.vprose{font-weight:400;font-style:normal}
+.vind{display:inline-block;padding-left:2.5em}
+
+
+html,body{margin:0}
+body{overflow-x:clip}
+.mula .src.deva{font-family:"Noto Serif Devanagari","Sanskrit Text","Mangal",serif;font-size:1.12rem;line-height:2.05;overflow-wrap:anywhere}
+.mula.sutra .src.deva{font-weight:600}
+.mula .tr{font-size:.98rem;line-height:1.95;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.mula .exp{margin-top:12px;padding:12px 14px;background:var(--band);border-radius:8px;font-size:.92rem;line-height:1.9}
+.mula .exp .lbl{display:inline-block;font-size:.74rem;letter-spacing:.12em;font-weight:700;color:var(--accent);margin-bottom:4px}
+.mula .exp p{margin:0 0 .7em}
+.mula .exp p:last-child{margin-bottom:0}
+.mula .exp .stk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .stk .lbl{color:var(--gold)}
+.mula .exp .chk{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.mula .exp .chk .lbl{color:var(--accent)}
+.mula .nt{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.7}
+.mula .nt::before{content:"注　";font-weight:700;color:var(--gold)}
+.mula .ref{font-family:var(--f-ia)}
+.hero .deva-title{font-family:"Noto Serif Devanagari",serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--accent);margin:0}
+.tbl td a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:10px;margin-block:1em}
+.howto div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.9rem;line-height:1.7}
+.howto b{display:block;font-size:.76rem;letter-spacing:.1em;color:var(--accent)}
+
+
+.mula.sutra .src.ia.vi,.mula .src.ia.vi{font-weight:400;font-style:italic;font-size:.98rem;color:var(--muted);line-height:1.7;margin-top:4px;overflow-wrap:anywhere}
+.kno{font-family:var(--f-ia);font-size:.72rem;font-style:normal;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:4px;padding:0 6px;margin:0 4px;white-space:nowrap}
+.mula .tr p,.mula .exp p{margin:0 0 .6em}
+.mula .tr p:last-child{margin-bottom:0}
+.sub-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+h5.sub-h{font-family:var(--f-display);font-size:.95rem;font-weight:700;margin:1.5em 0 .35em;color:var(--ink-2,var(--ink))}
+.kada ol{list-style:none;margin:0;padding-left:1.1em;border-left:1px solid var(--line)}
+.kada > ol{padding-left:0;border-left:0}
+.kada li{margin:.15em 0;line-height:1.6}
+.kada a{color:var(--ink);text-decoration:none}
+.kada a:hover{color:var(--accent);text-decoration:underline}
+.kada .n{font-family:var(--f-ia);font-size:.82rem;font-weight:700;color:var(--accent);margin-right:.5em}
+.kada .s{font-family:var(--f-ia);font-size:.8rem;font-style:italic;color:var(--muted);margin-left:.5em}
+.kada li.l1{margin-top:.7em}
+.kada li.l1 > a{font-weight:700}
+.kada details > summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-bottom:.4em}
+h4.sub-h{font-family:var(--f-display);font-size:1.02rem;font-weight:800;margin:1.8em 0 .4em;color:var(--ink)}
+.sub-h .snum{font-family:var(--f-ia);font-size:.85rem;font-weight:700;color:var(--accent)}
+.sub-h .sk{font-family:var(--f-ia);font-size:.85rem;font-weight:400;color:var(--muted)}
+.chapter-band{text-align:center;padding-block:64px 24px}
+.chapter-band .ch-title{font-size:clamp(1.9rem,6vw,2.6rem);margin-top:.2em}
+.mula .exp .stk.first{margin-top:0;padding-top:0;border-top:0}
+.point.stk-pt .lbl{color:var(--accent)}
+.mula .exp .stk.pv3 .lbl{color:var(--ans)}
+.mula .exp .stk.pv3 p{margin:0}
+.mula .exp .stk.tz .lbl,.howto b.tzb{color:var(--tz)}
+.mula .exp .stk.tz p{margin:0 0 .5em}
+.mula .exp .stk.tz p:last-child{margin-bottom:0}
+.mula .exp .stk.tz b{color:var(--tz);font-weight:700}
+.tznote{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--tz);border-radius:10px;padding:12px 16px;margin-top:1.2em;font-size:.92rem;line-height:1.85}
+.tznote h3{margin-top:0;color:var(--tz);font-size:1.05rem}
+.tznote ul{margin:.3em 0 0;padding-left:1.2em}
+.tznote li{margin-bottom:.35em}
+nav.toc a.chp{background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:700}
+
+
+/* additions for the Tattvasaṃgraha page */
+.mula .tr blockquote.q{margin:.5em 0 .6em 1.2em;padding:2px 0 2px 12px;border-left:2px solid var(--line);color:var(--ink)}
+.mula .tr blockquote.q p{margin:0 0 .3em}
+.mula .tr p.cl{margin-top:-.3em}
+.mula .tr ol.lab{list-style:none;margin:.4em 0;padding:0 0 0 2.6em}
+.mula .tr ol.lab li{position:relative;margin:.2em 0}
+.mula .tr ol.lab li>.n{position:absolute;left:-2.6em;width:2.4em;text-align:right;color:var(--muted)}
+.mula .tw{overflow-x:auto;max-width:100%;margin:.5em 0}
+.mula .tr,.mula .exp{min-width:0;overflow-wrap:anywhere}
+.mula table.trt{width:auto;font-size:.86rem;border-collapse:collapse}
+.mula table.trt td{padding:2px 10px;border-bottom:0}
+.mula table.trt td.br{border-right:1px solid var(--line)}
+.mula table.trt td.bt{border-top:1px solid var(--line)}
+.mula table.trt td.bl{border-left:1px solid var(--line)}
+.mula table.trt td.ac{text-align:center} .mula table.trt td.ar{text-align:right}
+.mula .exp p{margin:0 0 .4em;line-height:1.85}
+.mula .exp p:last-child{margin-bottom:0}
+.mula :target{background:var(--gold-soft);border-radius:4px}
+.mula .ref a{color:var(--muted)}
+.mula .tr blockquote.trv,.mula .tr .vn{all:unset}
+
+</style>
+<style>
+.mula .src.deva{overflow-wrap:anywhere}
+.mula .tr p,.mula .exp p{overflow-wrap:anywhere}
+.ref a.cx{margin-left:.5em;font-size:.85em;color:inherit;opacity:.75;text-decoration:none;border-bottom:1px dotted currentColor}
+.mula .pgref{font-size:.78em;color:var(--muted,#888);margin-left:.6em;font-family:"Zen Kaku Gothic New",sans-serif}
+</style>
+<style>.pgm{font-family:"Gentium Book Plus",serif;font-size:.75em;font-weight:400;color:var(--muted)}.mula .tr p.q{margin-left:1.4em;padding-left:.8em;border-left:2px solid var(--gold)}.mula .src sup{font-family:"Gentium Book Plus",serif;font-size:.65em}.mula .nt[lang]{font-family:"Noto Serif Devanagari",serif}.mula .exp .tbl{margin:.8em 0;font-size:.88rem}.mula .src .tbl{margin:.4em 0;font-size:.85em}.mula .src .tbl table{min-width:560px}.sub-h{overflow-wrap:anywhere}.kada li.l2,.kada li.l3{padding-left:1.1em}.toc ol{flex-wrap:nowrap!important;overflow-x:auto}.toc li{flex:none;white-space:nowrap}section[id],.mula[id],.sub-h[id]{scroll-margin-top:72px}.mula .exp .tbl table{min-width:520px}.mula .exp .tbl th,.mula .exp .tbl td:first-child,.mula .exp .tbl td:nth-child(3):nth-last-child(2){white-space:nowrap}</style>
+</head>
+<body>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0"><a href="index.html">対訳の目次</a>　｜　<a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3">目次と詳しい科段</a>　｜　<a href="../vidhirasayanadusana_taiyaku.html">同じ著者の『ヴィディラサーヤナ論駁』対訳</a>　｜　<a href="../index.html">原典研究の書庫</a></p>
+<nav class="toc" aria-label="目次">
+  <ol>
+    <li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li><li><a href="#s1"><b>1</b>未出のものの取り消し：明言・徴証など</a></li><li><a href="#s2"><b>2</b>順序の根拠の間の取り消し</a></li><li><a href="#s3"><b>3</b>天啓・スムリティ・良俗の間の取り消し</a></li><li><a href="#s4"><b>4</b>そのほかの原則による取り消し</a></li><li><a href="#s5"><b>5</b>強弱の逆転と、取り消しの総数</a></li><li><a href="#s6"><b>6</b>第十一課：一括の定義</a></li><li><a href="#s7"><b>7</b>一括の三類八種</a></li>
+  </ol>
+</nav>
+
+<header class="hero wrap">
+  <div class="eyebrow">ミーマーンサーを読む</div>
+  <h1>Mīmāṃsābālaprakāśa 対訳（十）</h1>
+  <p class="deva-title" lang="sa">मीमांसाबालप्रकाशः — अप्राप्तबाधः तन्त्रं च</p>
+  <p class="sub">シャンカラ・バッタの綱要書『ミーマーンサー・バーラプラカーシャ』を，原文・和訳でテキスト順に読む</p>
+  <span class="sample">分冊10　未出の取り消しと一括（刊本 pp.134–149）</span>
+  <p>第十課「取り消し」の後半と、第十一課「一括」です。知が生じること自体を妨げる「未出のものの取り消し」を、明言・徴証などの根拠の強弱、順序の根拠の強弱、天啓・スムリティ・良俗の強弱、語の働きや規定の種類の強弱へと広げ、最後に<strong>五百五十九種</strong>の取り消しを数えます。ミーマーンサーの優先順位の規則を一覧にした、索引のような部分です。続く第十一課では、一度の執行が多くのものに役立つ「一括」を八種に分けます。</p>
+  <p>このページでは，原文を刊本の順に並べ，サンスクリットからの和訳を対照させました。必要に応じて「解説」を付けています。</p>
+</header>
+
+<main>
+<section id="intro" class="first wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">まず30秒で</h2></div>
+  <dl class="facts">
+    <div><dt>著者</dt><dd>Bhaṭṭa Śaṅkara（シャンカラ・バッタ）<br><small>バッタ・ナーラーヤナの子。16世紀ヴァーラーナシーのバーッタ派の学匠</small></dd></div>
+    <div><dt>本文</dt><dd>『ミーマーンサー・バーラプラカーシャ』（MBP）<br><small>ジャイミニの十二課の内容を，初学者のために要約した綱要書。各所に散らばる分類と定説を集めて整理するところに特色がある</small></dd></div>
+    <div><dt>底本</dt><dd>Mukunda Śāstrī 校訂本，Chowkhambā Sanskrit Series 16, Benares 1902 の電子テキスト<br><small>OCR を校正したもの。原文は底本のまま示し，読み替えて訳した箇所は解説に記した。引用の際は刊本を確認してください</small></dd></div>
+    <div><dt>脚注</dt><dd>刊本の編者の脚注も原文で添えた<br><small>各ブロックの原文の下に「注」として示す。<sup>(1)</sup> などがその位置</small></dd></div>
+    <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>訳語は<a href="https://keikataoka1969-boop.github.io/kadambari/mimamsaparibhasa-taiyaku.html">『ミーマーンサー・パリバーシャー』和訳</a>に従う。〔　〕は訳者の補い，（　）は言い換え・原語。「試読」は原文の乱れなどで確かでない訳</small></dd></div>
+    <div><dt>この対訳</dt><dd>62のブロック<br><small>科段ページの項目を単位とし，長い項は論の切れ目で分けた</small></dd></div>
+  </dl>
+
+  <h3>このページの読み方</h3>
+  <div class="howto">
+    <div><b>番号</b>各ブロック左上の <span class="ia">科段</span> の番号から，科段ページの同じ箇所へ移る。<span class="pg">p.4</span> は刊本のページ</div>
+    <div><b>原文</b>デーヴァナーガリー。途中の <span class="ia">[p.3]</span> は刊本のページの変わり目</div>
+    <div><b>和訳</b>サンスクリットからの訳。引用された偈は，左に線を引いて示した</div>
+    <div><b>解説</b>灰色の欄。論の流れ，術語，論敵，典拠を短く説明した</div>
+  </div>
+</section>
+
+<section id="map" class="wrap">
+  <div class="sec-head"><h2 style="grid-column:1/-1">全体の地図</h2><span class="sub">この冊の7節。「科段」の列は，その節の始まりの項目番号</span></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>節</th><th>見出し</th><th>科段</th><th>刊本</th></tr></thead>
+      <tbody><tr><td class="num">1</td><td class="k"><a href="#s1">未出のものの取り消し：明言・徴証など</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3">2.10.3</a></td><td class="num">pp.134–136</td></tr><tr><td class="num">2</td><td class="k"><a href="#s2">順序の根拠の間の取り消し</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-3">2.10.3.3</a></td><td class="num">pp.136–138</td></tr><tr><td class="num">3</td><td class="k"><a href="#s3">天啓・スムリティ・良俗の間の取り消し</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-4">2.10.3.4</a></td><td class="num">pp.138–140</td></tr><tr><td class="num">4</td><td class="k"><a href="#s4">そのほかの原則による取り消し</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5">2.10.3.5</a></td><td class="num">pp.140–145</td></tr><tr><td class="num">5</td><td class="k"><a href="#s5">強弱の逆転と、取り消しの総数</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6">2.10.3.6</a></td><td class="num">pp.145–147</td></tr><tr><td class="num">6</td><td class="k"><a href="#s6">第十一課：一括の定義</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11">2.11</a></td><td class="num">pp.147–148</td></tr><tr><td class="num">7</td><td class="k"><a href="#s7">一括の三類八種</a></td><td class="num"><a href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2">2.11.2</a></td><td class="num">pp.148–149</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="kada" class="wrap kada">
+  <div class="sec-head"><h2 style="grid-column:1/-1">詳しい科段</h2><span class="sub">項目をクリックすると本文のその箇所へ移る</span></div>
+  <details open><summary>科段を開く／閉じる</summary>
+  <ol><li class="l1"><a href="#s1"><span class="n">1</span>未出のものの取り消し：明言・徴証など</a><span class="s" lang="sa">अथा ऽप्राप्तबाधभेदा उच्यन्ते</span></li><li class="l2"><a href="#b1"><span class="n">1.1</span>世俗の二十五種</a></li><li class="l2"><a href="#b2"><span class="n">1.2</span>異種の間の三十種</a></li><li class="l2"><a href="#b3"><span class="n">1.3</span>同種の間の七種</a></li><li class="l2"><a href="#b4"><span class="n">1.4</span>文による文の取り消し</a></li><li class="l2"><a href="#b5"><span class="n">1.5</span>文脈・位置・名称どうしの取り消し</a></li><li class="l1"><a href="#s2"><span class="n">2</span>順序の根拠の間の取り消し</a><span class="s" lang="sa">शब्दान्तरादीनां तु मिथः समवायाभावान्न</span></li><li class="l2"><a href="#b6"><span class="n">2.1</span>強弱の順と十五種</a></li><li class="l2"><a href="#b7"><span class="n">2.2</span>位置・主要素・着手の強弱</a></li><li class="l2"><a href="#b8"><span class="n">2.3</span>各例と、例のないものの説明</a></li><li class="l2"><a href="#b9"><span class="n">2.4</span>用例のある四つ</a></li><li class="l2"><a href="#b10"><span class="n">2.5</span>同じ種類のもの同士と、合計</a></li><li class="l1"><a href="#s3"><span class="n">3</span>天啓・スムリティ・良俗の間の取り消し</a><span class="s" lang="sa">तथा श्रुत्या स्मृतिर्बाध्यते यथा औदुम्बरीं</span></li><li class="l2"><a href="#b11"><span class="n">3.1</span>天啓がスムリティ・良俗を取り消す例</a></li><li class="l2"><a href="#b12"><span class="n">3.2</span>ヴェーダの徴証による取り消し</a></li><li class="l2"><a href="#b13"><span class="n">3.3</span>スムリティどうし・良俗どうし</a></li><li class="l2"><a href="#b14"><span class="n">3.4</span>良俗どうしの取り消し、続き</a></li><li class="l2"><a href="#b15"><span class="n">3.5</span>典拠となる根拠の強弱による三十種</a></li><li class="l1"><a href="#s4"><span class="n">4</span>そのほかの原則による取り消し</a><span class="s" lang="sa">तथा विधिप्रभवया स्मृत्या अर्थवादप्रभवा</span></li><li class="l2"><a href="#b16"><span class="n">4.1</span>典拠・確実さ・導入部・目的・簡潔さによるもの</a></li><li class="l2"><a href="#b17"><span class="n">4.2</span>多さと少なさによる取り消し</a></li><li class="l2"><a href="#b18"><span class="n">4.3</span>ヴェーダ・学派・文脈・類推適用によるもの</a></li><li class="l2"><a href="#b19"><span class="n">4.4</span>類推適用・物体・前後によるもの</a></li><li class="l2"><a href="#b20"><span class="n">4.5</span>語の働きの間：本来の意味・間接表示・派生的意味</a></li><li class="l2"><a href="#b21"><span class="n">4.6</span>間接表示が派生的な働きを取り消す、確立した用例</a></li><li class="l2"><a href="#b22"><span class="n">4.7</span>間接表示どうしの取り消し</a></li><li class="l2"><a href="#b23"><span class="n">4.8</span>語幹と接辞、定着の有無、数の多少</a></li><li class="l2"><a href="#b24"><span class="n">4.9</span>成り立った間接表示、役目の間接表示、派生的な働きどうし</a></li><li class="l2"><a href="#b25"><span class="n">4.10</span>規定の種類の間</a></li><li class="l2"><a href="#b26"><span class="n">4.11</span>意義説明・再許可によるもの</a></li><li class="l2"><a href="#b27"><span class="n">4.12</span>ヴェーダと世俗、神格を示す手段の間</a></li><li class="l2"><a href="#b28"><span class="n">4.13</span>引き継ぎは補充を取り消す（四十八番）</a></li><li class="l2"><a href="#b29"><span class="n">4.14</span>慣用と語源の間：<i>rathakāra</i> と <i>prokṣaṇī</i>、普遍の表示と準備という根拠</a></li><li class="l2"><a href="#b30"><span class="n">4.15</span>名称と従属要素の規定の間</a></li><li class="l2"><a href="#b31"><span class="n">4.16</span>集計：未出の取り消し百七十六種。既出と合わせて「二百四十二種」とするが、数は合わない</a></li><li class="l1"><a href="#s5"><span class="n">5</span>強弱の逆転と、取り消しの総数</a><span class="s" lang="sa">एतेषामपि च सर्वेषां</span></li><li class="l2"><a href="#b32"><span class="n">5.1</span>原則：上位の根拠が無意味になるときは逆に取り消される（四百八十四種）</a></li><li class="l2"><a href="#b33"><span class="n">5.2</span>例：打穀の明言と文脈、Śyena という名称の派生的意味</a></li><li class="l2"><a href="#b34"><span class="n">5.3</span>第二課の根拠にも及ぶ：月の出の贖罪祭における祭祀行為の区別</a></li><li class="l2"><a href="#b35"><span class="n">5.4</span>無意味にならない場合にも、下位の根拠が上位を取り消す</a></li><li class="l2"><a href="#b36"><span class="n">5.5</span>徴証が明言を取り消す：匙と小刀による切り分け</a></li><li class="l2"><a href="#b37"><span class="n">5.6</span>文が徴証を取り消す：「神の汝を」と <i>Hiraṇyagarbha</i> のマントラ</a></li><li class="l2"><a href="#b38"><span class="n">5.7</span>文脈が文を取り消す：Śyena 祭で聖紐を首にかけること</a></li><li class="l2"><a href="#b39"><span class="n">5.8</span>【反論】疑い：他の補助祭に及ばず、敷草と祭壇の論題とも食い違う</a></li><li class="l2"><a href="#b40"><span class="n">5.9</span>【答え】答え：主祭のためのものが便乗によって補助祭にも役立つ</a></li><li class="l2"><a href="#b41"><span class="n">5.10</span>位置が文脈を取り消す：「汝は害するものという名である」のマントラ</a></li><li class="l2"><a href="#b42"><span class="n">5.11</span>名称が位置を取り消す：祭官の役割（合わせて五百十四種）</a></li><li class="l2"><a href="#b43"><span class="n">5.12</span>直接のものが推論されたものを取り消す：葦の敷草</a></li><li class="l2"><a href="#b44"><span class="n">5.13</span>推論されたものどうし：家畜祭の祭餅祭</a></li><li class="l2"><a href="#b45"><span class="n">5.14</span>直接の下位の根拠が推論された上位の根拠を取り消す：金の粒（合わせて五百五十九種）</a></li><li class="l2"><a href="#b46"><span class="n">5.15</span>まとめの偈：その他の取り消しはここに含まれる</a></li><li class="l2"><a href="#b47"><span class="n">5.16</span>道理どうしの取り消しは後で述べるという予告（本書には現れない）と奥書</a></li><li class="l1"><a href="#s6"><span class="n">6</span>第十一課：一括の定義</a><span class="s" lang="sa">अथैकादशाध्यायार्थः</span></li><li class="l2"><a href="#b48"><span class="n">6.1</span>「共通」の語の意味と、便乗・引き起こさないこととの区別</a></li><li class="l2"><a href="#b49"><span class="n">6.2</span>違いを捉える七つの観点：願望・契機・形・数・時・マントラ・行為者</a></li><li class="l2"><a href="#b50"><span class="n">6.3</span>二つの例（<i>Sānnāyya</i> 祭と前祭）には七つの違いがない</a></li><li class="l2"><a href="#b51"><span class="n">6.4</span>願望・契機・形（物体と神格）の違いがない</a></li><li class="l2"><a href="#b52"><span class="n">6.5</span>数・時・マントラ・行為者の違いがない</a></li><li class="l2"><a href="#b53"><span class="n">6.6</span>【答え】まとめ：違いが捉えられなければ一括、捉えられれば便乗</a></li><li class="l1"><a href="#s7"><span class="n">7</span>一括の三類八種</a><span class="s" lang="sa">तच्च तन्त्रं त्रिविधम्</span></li><li class="l2"><a href="#b54"><span class="n">7.1</span>一括の三類八種</a></li><li class="l2"><a href="#b55"><span class="n">7.2</span>天啓の例：<i>Sānnāyya</i> 祭、火災の際の祭式</a></li><li class="l2"><a href="#b56"><span class="n">7.3</span>基本祭と派生祭の例はスムリティから：同じ日に重なる祖霊祭（Hemādri）</a></li><li class="l2"><a href="#b57"><span class="n">7.4</span>定められたものどうし：新月祭の前祭</a></li><li class="l2"><a href="#b58"><span class="n">7.5</span>定められたものと類推適用されたもの：祭柱</a></li><li class="l2"><a href="#b59"><span class="n">7.6</span>類推適用されたものどうし：Varuṇapraghāsa の前祭</a></li><li class="l2"><a href="#b60"><span class="n">7.7</span>主祭と補助祭の一括：二種</a></li><li class="l2"><a href="#b61"><span class="n">7.8</span>基本祭・派生祭の主祭と、贖罪のための補助祭</a></li><li class="l2"><a href="#b62"><span class="n">7.9</span>【答え】これは便乗ではない：物体は異なり神格は同じだから</a></li></ol>
+  </details>
+</section>
+
+<section id="s1" class="wrap first">
+  <div class="sec-head"><span class="sec-no">1</span><h2>未出のものの取り消し：明言・徴証など</h2><span class="sub"><span class="ia" lang="sa">अथा ऽप्राप्तबाधभेदा उच्यन्ते</span> <span class="pg">pp.134–136</span></span></div>
+<h3 class="sub-h" id="h1-1"><span class="snum">1.1</span>世俗の二十五種</h3>
+<div class="mula" id="b1">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-1" target="_blank" rel="noopener">科段 2.10.3.1↗</a><span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">अथा ऽप्राप्तबाधभेदा उच्यन्ते । ते च विभक्तविभागेन पञ्चविंशत्यधिकं शतचतुष्टयं भवन्ति । तथा हि । प्रत्यक्षेणानुमानादीनि पञ्च बाध्यन्त इति ते पञ्चबाधभेदाः । ५ ।<br>प्रत्यक्षव्यतिरिक्तानां तु मध्ये यदेव प्रथमं प्रवृत्तं तेनोत्तरस्योत्पत्तिप्रतिबन्ध एव भवति । तेनानुमानकृताश्चत्वारो बाधभेदाः । ४ । उपमानकृताश्चत्वारः । ४ । शब्दकृताश्चत्वारः । ४ । अर्थापत्तिकृताश्चत्वारः । ४ । अभावकृताश्चत्वारः । ४ । यौगपद्ये तु द्वयोर्द्वयोः प्रमाणयोः सामग्रीविकाशमुपांशत्वं दीक्षणीयादिमातिबन्धात्प्रमाणसंप्लव एव ज्ञानानुत्पत्तिलक्षण इति नैयायिकाः । त इमे लौकिकाः पञ्चविंशतिर्बाधभेदाः ॥ २५ ॥</div>
+  <div class="tr"><p>さて、未出のものの取り消しの区分が述べられる。それらは、区分したものを区分することによって、四百二十五となる。</p><p>すなわち、知覚によって、推理などの五つが取り消される。だから、これらは五つの、取り消しの区分である。〔5〕</p><p>一方、知覚を除くもの同士では、先に働いたもの、まさにそれによって、後のものの発生の妨げがある。だから、推理によってなされる取り消しの区分が四つ、類比によってなされるものが四つ、語によってなされるものが四つ、含意によってなされるものが四つ、欠如によってなされるものが四つである。〔4×5〕</p><p>一方、同時であるときは、二つずつの認識根拠の、〔知を生じさせる〕原因の総体が〔互いに〕妨げられるので、認識根拠が並び立つこと自体が、知が発生しないことを特徴とする〔取り消しである〕、とニヤーヤ学者たちは〔言う〕。</p><p>この二十五が、世間の、〔未出のものの〕取り消しの区分である。25。</p></div><div class="exp"><span class="lbl">解説</span><p>冒頭の「四百二十五」は、以下の集計（百七十六）とは合わない。同時の場合の一文は、底本に「upāṃśatvaṃ dīkṣaṇīyādi-」という、刊本 p.132 の文の一部が紛れ込んでいるらしく、「sāmagrīpratibandhāt」と読んで訳した（試読）。</p></div>
+</div>
+<h3 class="sub-h" id="h1-2"><span class="snum">1.2</span>異種の間の三十種</h3>
+<div class="mula" id="b2">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-2-1" target="_blank" rel="noopener">科段 2.10.3.2.1↗</a><span class="pgref">p.134</span></span>
+  <div class="src deva" lang="sa">अथ शास्त्रीया अप्राप्तबाधभेदा उच्यन्ते । श्रुत्या लिङ्गादीनि पञ्च बाध्यन्ते । लिङ्गेन वाक्यादीनि चत्वारि । वाक्येन प्रकरणादीनि त्रीणि । प्रकरणेन क्रमादिद्वयम् । क्रमेण समाख्येति । त एते पञ्चदश बाधभेदा यत्रैकः शेषो द्वयोः शेषिणोर्द्वाभ्यां प्रमाणाभ्यां विनियुज्येते तत्रापि सम्भवति (यथा । एकैन्द्रीश्रुत्या गार्हपत्ये लिङ्गेनेन्द्रे तथा यत्रैकस्मिन् शेषिणि द्वौ शेषौ द्वाभ्यां प्रमाणाभ्यां विनियुज्येते तत्रापि सम्भवन्ति । यथा एकस्मिन् गार्हपत्ये शेषिणि श्रुत्यैन्द्रीलिङ्गेन यां कां चित्प्रकृताग्नेयीसामान्यसम्बन्धापेक्षत्वादिति<sup>(1)</sup>) त्रिंशत् । ते च पूर्वोक्तैः पञ्चविंशतिसंख्यैर्लौकिकैः प्रत्यक्षादिबाधभेदैः सह पञ्चपञ्चाशद्बाधभेदाः सम्पन्नाः ५५ ॥</div><div class="nt" lang="sa">(1) अयं पा. २ पु. ना. ।</div>
+  <div class="tr"><p>さて、聖典の、未出のものの取り消しの区分が述べられる。明言によって、徴証などの五つが取り消される。徴証によって、文などの四つが。文によって、文脈などの三つが。文脈によって、位置など二つが。位置によって、名称が。</p><p>この十五の、取り消しの区分は、一つの補助要素が、二つの認識根拠によって、二つの主要素に配属されるところにも、ありうる。（たとえば、一つの、インドラへの詩節が、明言によってガールハパティヤの火に、徴証によってインドラに〔配属される〕。同様に、一つの主要素に、二つの補助要素が、二つの認識根拠によって配属されるところにも、ありうる。たとえば、一つの主要素であるガールハパティヤの火に、明言によってインドラへの詩節が、徴証によって、文脈にある、何であれアグニへの詩節が〔配属される〕。一般としての結びつきを必要とするからである。）</p><p>だから、三十である。そしてそれらは、前に述べた二十五の数の、世間の、知覚などによる取り消しの区分とともに、五十五の、取り消しの区分となった。55。</p></div><div class="exp"><span class="lbl">解説</span><p>用例は「インドラへの詩節によって、ガールハパティヤの火を礼拝する」。括弧の部分について、刊本の脚注は「この読みは第二の写本にない」とする。</p></div>
+</div>
+<h3 class="sub-h" id="h1-3"><span class="snum">1.3</span>同種の間の七種</h3>
+<div class="mula" id="b3">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-2-2" target="_blank" rel="noopener">科段 2.10.3.2.2↗</a><span class="pgref">pp.134–135</span></span>
+  <div class="src deva" lang="sa">श्रुत्यादिषु च यथा विजातीयैर्विजातीयानां बाध एवं सजातीयैः सजातीयानामपि बाधः ।<br>तद्यथा श्रुत्या तावच्छ्रुतिर्बाध्यते । तदुक्तम् ।<br> <span class="pgm">[p.135]</span> तथा पश्वङ्गमेकत्वं पदश्रुत्या प्रतीयते ।<br>समानप्रत्ययश्रुत्या बलीयस्या क्रियाङ्गतेति । १ ।<br>तथा ऽसन्दिग्धश्रुत्या सन्दिग्धश्रुतिबाधो यथा । आमिक्षायागे वैश्वदेवीत्यसन्दिग्धतद्धितश्रुत्या वाजिभ्य इति चतुर्थी पञ्चमीत्वेन सन्दिग्धायाः श्रुतेर्बाधो गुणाधिकरणे उक्तः । २ । लिङ्गेनापि लिङ्गं बाध्यते । यथा “स्योनं ते सदनं कृणोमी”त्यत्र मन्त्रे उभयोरर्धयोः कर्मसमवेतस्वस्वार्थप्रकाशनसामर्थ्येन तस्मिन्नित्येकवाक्यतोपगमनसामर्थ्यात्मकं लिङ्गं बाध्यते । ३ ।</div>
+  <div class="tr"><p>そして、明言などにおいて、異なる種類のものによって、異なる種類のものの取り消しがあるのと同じように、同じ種類のものによる、同じ種類のものの取り消しもある。</p><p>〔一〕すなわち、まず、明言によって明言が取り消される。そのことは、</p><p class=q>同様に、一であることは、語による明言によって、獣の補助要素と理解されるが、より強い、同じ接辞による明言によって、行為の補助要素である。</p><p>と言われている。</p><p>〔二〕同様に、疑わしくない明言によって、疑わしい明言の取り消しがある。たとえば、アーミクシャーの祭式では、「ヴィシュヴェーデーヴァたちへの」という、疑わしくないタッディタ接辞の明言によって、「駿馬たちに」という、第五格かもしれないので疑わしい第四格の明言の取り消しが、「性質の論題」に述べられている。</p><p>〔三〕徴証によっても、徴証が取り消される。たとえば、「お前に心地よい座を私は作る」というここでのマントラでは、両方の半分が、行為に属する、それぞれ自らの意味を照らし出す能力によって、「そこに」という、一つの文となる能力を本質とする徴証が取り消される。</p></div><div class="exp"><span class="lbl">解説</span><p>〔一〕は「獣によって祭るべし」の単数。「獣」という語からは獣の数と理解され、格語尾という同じ接辞に表される行為要素からは、祭式の数と理解される。〔三〕のマントラは、祭餅の座を作る前半と、祭餅を座に置く後半からなり、それぞれの行為に分けて用いられる。</p></div>
+</div>
+<h3 class="sub-h" id="h1-4"><span class="snum">1.4</span>文による文の取り消し</h3>
+<div class="mula" id="b4">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-2-2" target="_blank" rel="noopener">科段 2.10.3.2.2↗</a><span class="pgref">p.135</span></span>
+  <div class="src deva" lang="sa">वाक्येनापि वाक्यं बाध्यते । यथा । “प्रोक्षिताभ्यामुलूखलमुमलाभ्यामवहन्ती”त्यत्र प्रोक्षिताभ्यामिति तृतीयायाः क्तप्रत्ययोक्तोलूखलमुसलगतकरणकारकानुवादित्वाच्छ्रौतविनियोगाभावेन वाक्यीयविनियोगे सत्यसौ वैयाधिकरण्यान्नावघाते किंतूलूखलमुसलयोरेवेति नवमे उत्पत्तिसंयोगादित्यधिकरणे वक्ष्यते । यत्त्वत्र वार्त्तिकमुदाहरणमुक्तम् “पञ्चदश सामिधेनीरनुब्रूयात्सप्तदश सामिधेनीरनुब्रूयाद्वैश्यस्येति । उभयत्रापि हि सामानाधिकरण्यादेकवाक्यत्वकृते विनियोगे सति निमित्तविशेषसंयोगात्साप्तदश्यं बलीयो भवतीति । तदयुक्तम् ।<br>निमित्तनैमित्तिकन्यायेनैव तत्र बाधसिद्धेः । किं च नैमित्तिदिष्योर्भावयोर्यथा “खादिरो यूपान्तरत्वे ऽपूर्वं नित्यपाञ्चदश्यज्ञानोत्पत्तेः स एव युक्तः । यत्पाञ्चदश्यन्योन्यं बाधो प्राप्तबाधः स वाक्यैकत्व एव युक्तः अवघातसमभिव्याहारनिमित्तबोधानुत्पत्तेरिति । ४ ।</div>
+  <div class="tr"><p>〔四〕文によっても、文が取り消される。たとえば、「〔水を〕振りかけた臼と杵とによって搗く」というここでは、「振りかけた」という第三格は、過去分詞の接辞によって述べられ、臼と杵とに属する、手段という行為要素を再言するものなので、明言による配属はない。だから、文による配属であるとき、これは、拠り所が異なるので、搗くことについてではなく、臼と杵とについてだけである、と第九〔課〕の「発生との結びつきから」という論題に述べられるであろう。</p><p>一方、ここで『ヴァールッティカ』が用例として述べたのは、〔次のものである〕。「十五の点火の詩節を唱えるべし。ヴァイシャには十七の点火の詩節を唱えるべし、と。どちらにおいても、同じ拠り所をもつことから、一つの文であることによって作られる配属があるとき、特定の契機と結びつくので、十七という数のほうが強い」と。</p><p>それは妥当でない。そこでは、「契機と、契機によるもの」の原則だけによって、取り消しが成り立つからである。さらに、契機によるもの〔の知〕より前に、常なる十五という数の知が発生するので、それ（既出のものの取り消し）だけが妥当である。……未出のものの〔文による文の〕取り消しは、一つの文であるときにだけ妥当である。搗くことと一緒に述べられることを契機とする理解が、発生しないからである。</p></div><div class="exp"><span class="lbl">解説</span><p>底本のこの箇所には「khādiro yūpa-」など刊本 p.133 の文の一部が紛れ込んでおり、「……」の前後は文意によって補った（試読）。</p></div>
+</div>
+<h3 class="sub-h" id="h1-5"><span class="snum">1.5</span>文脈・位置・名称どうしの取り消し</h3>
+<div class="mula" id="b5">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-2-2" target="_blank" rel="noopener">科段 2.10.3.2.2↗</a><span class="pgref">pp.135–136</span></span>
+  <div class="src deva" lang="sa">प्रकरणेनापि प्रकरणं बाध्यते । यथा “ऽभिक्रामं जुहोतीत्यवान्तरप्रकरणेन महाप्रकरणम् । महाप्रकरणमपि महाप्रकरणेन बाध्यते । यथा ज्योतिष्टोमप्रकरणेन नित्यानित्यसंयोगविरोधसहकृतेन संख्याप्रकरणम् । ५ । क्रमेणापि क्रमो बाध्यते । ऐन्द्राग्नयोः कर्मणोरैन्द्राग्नयोश्च याज्यानुवाक्यायुगलयोर्यथासंख्यक्रमेणात्यन्तदेशसामान्यलक्षणेन पौर्वापर्यप्रत्यासत्तिक्रमो युगलयोरनियमेन कर्मद्वये प्रापको बाध्यते । ६ ।<br>समाख्ययापि समाख्या बाध्यते । यथा विशेषसमाख्यया सामान्यसमाख्या । यथोक्तं तृतीयं (पा. ७ । अ. २१) तस्योपदेशसमाख्यानेन निर्देश इत्यधिकरणं । ७ ।<br>त एते सप्त बाधभेदाः शेषशेषिभेदेन द्विगुणा द्वादश पूर्वोक्तैः पञ्चपञ्चाशत्संख्यैरप्राप्तबाधभेदैः सह द्विषष्टिरप्राप्तबाधभेदाः <span class="pgm">[p.136]</span> सिद्धाः । ६२ ।</div>
+  <div class="tr"><p>〔五〕文脈によっても、文脈が取り消される。たとえば、「歩み寄って献供する」という中間の文脈によって、大きな文脈が。大きな文脈も、大きな文脈によって取り消される。たとえば、常なるものと常ならぬものとの結びつきの矛盾に伴われた、ジョーティシュトーマの文脈によって、〔ジョーティシュトーマの〕終わり方の文脈が。</p><p>〔六〕位置によっても、位置が取り消される。インドラとアグニへの二つの行為と、インドラとアグニへの、献供の詩節と招きの詩節の二つの組とについて、場所の完全な共通性を特徴とする、数どおりの順序によって、前後の近さという順序、すなわち二つの組を、定まりなく二つの行為に得させるものが、取り消される。</p><p>〔七〕名称によっても、名称が取り消される。たとえば、特殊の名称によって、一般の名称が。第三〔課〕（第七章第二十一論題）の「それは、教示の名称によって示される」という論題に述べられているとおりである。</p><p>この七つの、取り消しの区分は、補助要素と主要素との違いによって、二倍となって十二〔ともなるが〕、前に述べた五十五の数の、未出のものの取り消しの区分とともに、六十二の、未出のものの取り消しの区分として成り立つ。62。</p></div><div class="exp"><span class="lbl">解説</span><p>七の二倍は十四なので、「十二」（dvādaśa）は「十四」（caturdaśa）の誤りか、別の数え方か定めがたい。合計の六十二は、二倍しない七を五十五に加えた数に合う。底本「saṃkhyāprakaraṇam」は「saṃsthāprakaraṇam」と読んだ（試読）。</p></div>
+</div>
+</section>
+<section id="s2" class="wrap">
+  <div class="sec-head"><span class="sec-no">2</span><h2>順序の根拠の間の取り消し</h2><span class="sub"><span class="ia" lang="sa">शब्दान्तरादीनां तु मिथः समवायाभावान्न</span> <span class="pg">pp.136–138</span></span></div>
+<h3 class="sub-h" id="h2-1"><span class="snum">2.1</span>強弱の順と十五種</h3>
+<div class="mula" id="b6">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-3-1" target="_blank" rel="noopener">科段 2.10.3.3.1↗</a><span class="pgref">p.136</span></span>
+  <div class="src deva" lang="sa">शब्दान्तरादीनां तु मिथः समवायाभावान्न बाधभेदाः सम्भवन्ति । क्रमप्रमाणानामपि श्रुतिलिङ्गादिवत्षण्णां पञ्चदशबाधभेदाः । तत्र तु तार्तीयवन्न सूत्रक्रमेण बलाबलं किं त्वन्यथा । तथा च निरालम्बनवादे श्रुत्यर्थपठनस्थानमुख्यासत्तिप्रवृत्तिभिरित्ययथासूत्रमनुक्रम्य विरोधे सति दौर्बल्यमेतेषामपि पूर्ववदित्युक्तं पूर्ववच्छ्रुतिलिङ्गादिवदित्यर्थः । सूत्रक्रमेण बलाबले सति अवदानाभिघारणासादनेषु प्रवृत्तिक्रमान्मुख्यक्रमस्य बलीयस्त्वं पञ्चमोक्तं विरुध्येतेति । ते च श्रुत्यर्थादीनां षण्णां पञ्चदशबाधभेदा एवम् । श्रुतिः पञ्चभ्यो ऽपि बलीयसीति स्पष्टमेव । तेन श्रुत्यर्थादीनां पञ्चानां पञ्चबाधाः । ५ । अर्थाख्यप्रयोजनविरोधे हि यागादीनामप्रसरात्तैः क्रमकल्पनासम्भवादर्थेन पाठादीनां चतुर्णां चत्वारो बाधाः ४ ।<br>पाठः स्थानादित्रिभ्यो बलवानित्यपि स्फुटमेव । स हि श्रुतिवदाम्नातेन प्रत्यक्ष एव स्थानादिषु तु न तदस्ति । श्रुतिस्तु साक्षात्क्रमविषयैव न पाठ इति श्रुतितो भेदः । तेन ते त्रयो बाधाः ३ ।</div>
+  <div class="tr"><p>一方、〔行為の区別の根拠である〕別の語などは、互いに出会うことがないので、取り消しの区分はありえない。</p><p>順序の認識根拠についても、明言・徴証などと同じように、六つのものに、十五の、取り消しの区分がある。しかしそこでは、第三〔課〕と同じように経の順序によって強弱があるのではなく、別様である。</p><p>すなわち、『ニラーランバナ・ヴァーダ』に、「明言・目的・唱え・位置・主要素の近さ・着手によって」と、経の順序によらずに列挙したうえで、「矛盾があるとき、これらについても、前と同じく弱さがある」と述べられている。「前と同じく」とは、「明言・徴証などと同じように」という意味である。</p><p>もし、経の順序によって強弱があるなら、「切り分けること・〔油を〕注ぎかけること・置くこと」において、着手の順序よりも、主要素の順序がより強いという、第五〔課〕に述べられていることが、矛盾するであろう。</p><p>そして、明言・目的などの六つの、十五の取り消しの区分は、次のとおりである。明言が、五つのものよりも強いことは、まさに明らかである。だから、明言によって、目的などの五つの取り消しが五つある。〔5〕</p><p>「目的」と呼ばれる目当てとの矛盾があるなら、祭式などが進まないので、それら（唱えなど）によって順序を想定することはありえない。だから、目的によって、唱えなどの四つの取り消しが四つある。〔4〕</p><p>唱えが、位置などの三つよりも強いことも、まさに明らかである。それは、明言と同じように、伝えられたとおりに、まさに直接知覚されるが、位置などには、それがない。一方、明言は、直接に順序を対象とするものにほかならないが、唱えはそうでない。これが、明言との違いである。だから、これらの取り消しが三つある。〔3〕</p></div><div class="exp"><span class="lbl">解説</span><p>『ニラーランバナ・ヴァーダ』はクマーリラ『シュローカ・ヴァールッティカ』の一章。順序の六つの根拠は、明言（言葉で順序を述べる）、目的（役に立つ順）、唱え（ヴェーダに並ぶ順）、位置（基本祭での場所）、主要素（主要な祭式の順）、着手（初めの補助要素を行った順）である。</p></div>
+</div>
+<h3 class="sub-h" id="h2-2"><span class="snum">2.2</span>位置・主要素・着手の強弱</h3>
+<div class="mula" id="b7">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-3-1" target="_blank" rel="noopener">科段 2.10.3.3.1↗</a><span class="pgref">p.136</span></span>
+  <div class="src deva" lang="sa">स्थानमपि मुख्यप्रवृत्तिभ्यां प्रबलमित्यसन्दिग्धम् । पाठे हि क्रमवतोर्ज्ञाने प्रत्यक्षक्रमेण जाते ऽनुभवक्रमेण स्मृतिस्तत्क्रमेण चानुष्ठानक्रमः स्थाने तु आश्विनग्रहणेन सवनीयमात्रज्ञानं पश्वन्तरस्य तु चोदकादवश्यकर्तव्यत्वात् सह पशूनिति साहित्यसम्पत्त्यै सवनीयाऽऽनन्तर्याक्षेपमात्रं परिशेषात्प्रयोगविधिना न तु पश्वन्तरस्य सवनीयानन्तरं ज्ञानं पाठेनेवास्ति । मुख्यक्रमे तु मुख्यस्यैव ज्ञानमस्ति न तु क्रमवतोरन्यतरस्यापि पाठेनेव ज्ञाने स्तः । एवं प्रवृत्तावपि क्रमवद्भ्यां पूर्वयोरेव ज्ञाने सिद्धे न तु क्रमवतोरन्यतरस्यापि पाठेनेव तेन तौ द्वौ बाधौ २ । मुख्यक्रमो ऽपि प्रवृत्तेः सबलः । पूर्वो हि प्रधानानामङ्गासत्त्यर्थः उत्तरस्त्वङ्गानामेव परस्परप्रत्यासत्त्यर्थ इत्यङ्गगुणविरोधन्यायादेवायं बाधः सिद्ध इति पञ्चदशैते बाधाः । तदेते पञ्चदशापि बाधा विप्रतिपत्तौ वा प्रकृत्यन्वयाद्यथा प्रकृतीति सूत्रे तन्त्ररत्ने उक्ताः । श्रुत्यादिचतुष्टयं मुख्यप्रवृत्तिभ्यां सर्वत्र बलीयः षण्णामपि हि श्रुत्यादीनां पूर्वपूर्वबलीयस्त्वं तत्र तत्र साधयिष्यत इति ।</div>
+  <div class="tr"><p>位置も、主要素と着手とよりも強いことに、疑いはない。</p><p>すなわち、唱えでは、順序をもつ二つのものの知が、直接知覚される順序によって生じたとき、経験の順序によって想起があり、またそれの順序によって執行の順序がある。一方、位置では、アシュヴィン双神への杯を汲むことによって、搾りの日の〔獣祭〕だけの知がある。しかし、ほかの獣祭は、類推適用によって必ずなされるべきなので、「獣たちをともに」という、ともに行うことがそろうように、搾りの日の〔獣祭〕の直後であることの含意だけが、残りのものとして、執行規定によってある。しかし、唱えの場合のように、「搾りの日の〔獣祭〕の直後に、ほかの獣祭の」知が〔直接に〕あるのではない。</p><p>一方、主要素の順序では、主要素だけの知があるのであって、順序をもつ二つのもののどちらについても、唱えの場合のように知があるのではない。同様に、着手でも、順序をもつ二つのものより前の、二つのものだけの知が成り立っているのであって、順序をもつ二つのもののどちらについても、唱えの場合のようではない。だから、この二つの取り消しがある。〔2〕</p><p>主要素の順序も、着手よりも強い。前者は、主要素と補助要素との近さのためのものであり、一方、後者は、補助要素だけの、互いの近さのためのものである。だから、「補助要素の性質の矛盾」の原則だけによって、この取り消しは成り立つ。だから、これらの十五の取り消しがある。</p><p>この十五の取り消しは、すべて、「あるいは、矛盾があるとき、基本との連関のゆえに、基本のとおりに」という経について、『タントラ・ラトナ』に述べられている。「明言などの四つは、主要素と着手とよりも、どこでも強い。明言などの六つについても、前のものほど強いことが、それぞれのところで証明されるであろう」と。</p></div>
+</div>
+<h3 class="sub-h" id="h2-3"><span class="snum">2.3</span>各例と、例のないものの説明</h3>
+<div class="mula" id="b8">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-3-2" target="_blank" rel="noopener">科段 2.10.3.3.2↗</a><span class="pgref">pp.136–137</span></span>
+  <div class="src deva" lang="sa">अत्रोदाहरणानि । तत्र श्रुत्यर्थबाधे स्थितोदाहरणाभावात्कृत्वाचिन्तान्यायेनोदाहरणमुक्तं तन्त्ररत्ने क्रमकोपो ऽर्थशब्दाभ्यामित्यधिकरणे (अ. ५ पा. ४ अ. १) ।<br> <span class="pgm">[p.137]</span> श्रुत्यर्थयोर्विरोधस्तु नैव क्व चन सम्भवी ।<br>यथाश्रुत्येव हि न्याय्यमर्थस्य परिकल्पनम् ॥<br>कृत्वाग्निहोत्रं पक्तव्या यवागूरिति हि श्रुते ।<br>पाको ऽदृष्टार्थ एव स्यादनुष्ठानं च पश्चिमम् ॥<br>इति । अनुष्ठानं च पश्चिमं होमोत्तरं स्यादित्यनुषङ्गः । अर्थेन तु पाठबाधः क्रमकोपाधिकरणे (अ. ५ पा. ४ अ. १) एवाग्निहोत्रं जुहोति यवागूं पचतीत्युदाहृत्य सिद्धान्तित इत्यर्थतो दुर्बलस्य पाठस्य श्रुतितो दौर्बल्यं कैमुतिकन्यायेनार्थादेव सिद्धामिति तदुदाहरणानुक्तिः । एवमस्मदुक्तबलाबलरीत्या पाठाद् दुर्बलस्य स्थानस्य श्रुत्यर्थाभ्यां सुतरां दौर्बल्यं कैमुतिकन्यायसिद्धम् । तत्र तु श्रुतिस्थानयोरर्थस्थानयोश्च बाधोदाहरणे पञ्चमे ऽनुक्तत्वान्न स्त इति गम्यते ।</div>
+  <div class="tr"><p>ここで、用例である。そのうち、明言による目的の取り消しについては、確立した用例がないので、「仮にそうであるとしたうえでの考察」の原則によって、用例が、『タントラ・ラトナ』の、「目的と語とによる、順序の乱れ」という論題（第五課第四章第一論題）に述べられている。</p><p class=q>しかし、明言と目的との矛盾は、どこにも決してありえない。明言のとおりにこそ、目的を想定することが正しいからである。</p><p class=q>すなわち、「アグニホートラを行って、粥を煮るべし」と聞かれるなら、煮ることは、まさに未見の目的のものとなり、執行も後となるであろう。</p><p>と。「執行も後」とは、「献供より後となるであろう」と続く。</p><p>一方、目的による唱えの取り消しは、同じ「順序の乱れの論題」で、「アグニホートラを献供する。粥を煮る」を挙げて、定説とされている。だから、目的よりも弱い唱えが、明言よりも弱いことは、「ましてや」の原則によって、意味からおのずと成り立つ。だから、それの用例は述べられていない。</p><p>同様に、我々の述べた強弱の仕方によって、唱えよりも弱い位置が、明言と目的とよりもなおさら弱いことは、「ましてや」の原則によって成り立つ。しかしそこでは、明言と位置、目的と位置との取り消しの用例は、第五〔課〕に述べられていないので、ない、と理解される。</p></div><div class="exp"><span class="lbl">解説</span><p>粥はアグニホートラの供物なので、唱えの順では「献供」が先でも、目的の上から先に煮る。</p></div>
+</div>
+<h3 class="sub-h" id="h2-4"><span class="snum">2.4</span>用例のある四つ</h3>
+<div class="mula" id="b9">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-3-2" target="_blank" rel="noopener">科段 2.10.3.3.2↗</a><span class="pgref">p.137</span></span>
+  <div class="src deva" lang="sa">पाठेन स्थानबाधे तूदाहरणं प्राकृताच्च पुरस्ताद्यदित्यधिकरणे (अ. ५ । पा. २ अ. ११) उक्तम् । सावित्रहोमोखासम्भरणाद्यपूर्वपदार्थान्विधाय दीक्षणीयादयः प्राकृताः सगुणाः श्रुताः । तत्र प्राकृतेन दीक्षणीयाप्राचीनेन पदार्थेनोपस्थितानां दीक्षणीयादीनां स्थानेन प्रागनुष्ठाने ततः प्राक् पाठः सावित्रहोमादेर्न स्यादिति पाठक्रमेण स्थानात्क्रमो बाध्यत इति । पाठेन मुख्यक्रमबाधे तूदाहरणं प्रकृतौ तु स्वशब्दत्वादित्यधिकरण उक्तम् । (अ. ५ पा. १ अ. ८) अग्नीषोमीयनिर्वाप आज्यनिर्वापोत्तरं मुख्यक्रमात्प्राप्त औषधनिर्वापत्वेनाज्यनिर्वापात्प्राक् । पाठात्तथैव कार्य इति । मुख्यक्रमेण प्रवृत्तिक्रमबाधे तूदाहरणमवदानाभिघारणासादनेष्वानुपूर्व्यं प्रवृत्त्या स्यादित्यधिकरण उक्तम् । (अ. ५ पा. ४ अ. २) सान्नाय्यधर्मा हि पूर्वं प्रवृत्ताः पश्चादाग्नेयधर्माः प्रधानं त्वाग्नेयस्य प्रथमं पश्चात्सान्नाय्यस्य । ततः स्विष्टकृदवदानं प्रयाजशेषाभिघारणं वेद्यामासादनं तत्सान्नाय्यस्य पूर्वं प्रवृत्तिक्रमात्प्राप्तं मुख्यक्रमात्त्वाग्नेयस्य पूर्वं कार्यमिति । एवं पञ्चदशानां बाधानां मध्ये ऽर्थेन पाठबाधः पाठेन स्थानबाधः पाठेन मुख्यबाधो मुख्येन प्रवृत्तिबाध इत्येतेषां चतुर्णां बाधभेदानामुदाहरणानि चत्वारि चतुर्ष्वधिकरणेषु विशेषत उदाहृतान्युक्तानि । आद्यबाधभेदोदाहरणं च क्रमको यो ऽर्थशब्दाभ्यामिति जैमिनिनैव कृत्वाचिन्तयोपनिबद्धमुक्तम् । इतरेषां तु दशानां बाधभेदानामुदाहरणान्यनुपलम्भात्पञ्चमे नोक्तान्यस्माभिश्चेति ।</div>
+  <div class="tr"><p>一方、唱えによる位置の取り消しについての用例は、「また、基本祭のものより前にあるもの」という論題（第五課第二章第十一論題）に述べられている。サヴィトリへの献供や火鉢を整えることなどの、新規のものを命じてから、潜斎祭などの、基本祭のものが、性質をもつものとして聞かれている。そこで、潜斎祭などより前の、基本祭のものによって思い起こされた潜斎祭などが、位置によって先に執行されるなら、サヴィトリへの献供などが、それより前に唱えられていることは〔無意味になるであろう〕。だから、唱えの順序によって、位置からの順序が取り消される、と。</p><p>一方、唱えによる、主要素の順序の取り消しについての用例は、「しかし、基本祭では、自らの語があるから」という論題（第五課第一章第八論題）に述べられている。アグニとソーマへの〔祭餅〕の取り出しは、主要素の順序からは、アージヤの取り出しの後に得られるが、薬草の取り出しであることによって、アージヤの取り出しより前である。唱えのゆえに、まさにそのようになすべきである、と。</p><p>一方、主要素の順序による、着手の順序の取り消しについての用例は、「切り分けること・注ぎかけること・置くことにおける順序は、着手によってあるであろう」という論題（第五課第四章第二論題）に述べられている。</p><p>すなわち、サーンナーイヤの性質が先に着手され、後にアグニへの〔祭餅〕の性質が〔着手される〕。しかし主要素は、アグニへの〔祭餅〕のものが先で、後にサーンナーイヤのものである。したがって、スヴィシュタクリットのための切り分け、前祭の残りを注ぎかけること、祭壇に置くこと、それらは、着手の順序からは、サーンナーイヤについて先に得られるが、主要素の順序からは、アグニへの〔祭餅〕について先になすべきである、と。</p><p>このように、十五の取り消しのうち、目的による唱えの取り消し、唱えによる位置の取り消し、唱えによる主要素の取り消し、主要素による着手の取り消しという、この四つの、取り消しの区分の用例は、四つ、四つの論題に、特に挙げて述べられている。また、第一の取り消しの区分の用例は、「目的と語とによる、順序の乱れ」と、まさにジャイミニによって、「仮にそうであるとしたうえでの考察」として編まれて述べられている。</p><p>一方、ほかの十の、取り消しの区分の用例は、見いだされないので、第五〔課〕にも述べられず、我々によっても〔述べられ〕ない、と。</p></div><div class="exp"><span class="lbl">解説</span><div class="tbl"><table><tr><th>種</th><th>取り消し</th><th>例</th></tr><tr><td>一</td><td>目的が唱えを</td><td>粥を煮ることはアグニホートラの献供より先</td></tr><tr><td>二</td><td>唱えが位置を</td><td>サヴィトリへの献供は潜斎祭より先</td></tr><tr><td>三</td><td>唱えが主要素の順序を</td><td>アグニとソーマへの祭餅の取り出しはアージヤの取り出しより先</td></tr><tr><td>四</td><td>主要素の順序が着手の順序を</td><td>切り分けなどはアグニへの祭餅が先</td></tr><tr><td>五</td><td>マントラの唱えが規定の唱えを</td><td>アグニへの祭餅が、アグニとソーマへの祭餅より先</td></tr></table></div></div>
+</div>
+<h3 class="sub-h" id="h2-5"><span class="snum">2.5</span>同じ種類のもの同士と、合計</h3>
+<div class="mula" id="b10">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-3-2" target="_blank" rel="noopener">科段 2.10.3.3.2↗</a><span class="pgref">pp.137–138</span></span>
+  <div class="src deva" lang="sa">श्रुत्यर्थादिषु च श्रुतिलिङ्गादिवत्सजातीयानामप्यन्योन्यबाधाः श्रुत्योरर्थयोः स्थानयोर्मुख्ययोः प्रवृत्त्योश्चेत्येवं विधा उदाहरणासम्भवात्पञ्चमे न चिन्तिताः । पाठयोस्तु विधिमन्त्रगतयोर्मन्त्रगतो <span class="pgm">[p.138]</span> बलवानित्युक्तं मन्त्रतस्तु विरोधे स्यादित्यधिकरणे (अ. ५ पा. १ अ. ९) अग्नीषोमीयब्राह्मणं प्राक्पठितं पश्चात्त्वाग्नेयब्राह्मणं मन्त्रकाण्डे तु प्रागाग्नेयस्य याज्यानुवाक्यायुगलं ततो ऽग्नीषोमीयस्य तत्र मन्त्रपाठक्रमेण विधिपाठक्रमबाधादाग्नेयः पूर्वमनुष्ठेयः पश्चादग्नीषोमीय इति । त एते षोडशबाधभेदाः पूर्वोक्तैर्द्विषष्ठिसंख्यैर्बाधभेदैः सहाष्टसप्ततिरप्राप्तबाधभेदाः सिद्धाः ॥ ७८ ॥</div>
+  <div class="tr"><p>そして、明言・目的などにおいても、明言・徴証などと同じように、同じ種類のもの同士の、互いの取り消しがある。二つの明言、二つの目的、二つの位置、二つの主要素〔の順序〕、二つの着手、という、このような類いのものは、用例がありえないので、第五〔課〕では考察されていない。</p><p>一方、規定とマントラとに属する二つの唱えのうち、マントラに属するもののほうが強い、と「しかし、矛盾があるとき、マントラによってあるであろう」という論題（第五課第一章第九論題）に述べられている。アグニとソーマへの〔祭餅〕のブラーフマナは前に唱えられ、アグニへの〔祭餅〕のブラーフマナは後である。しかし、マントラの巻では、前に、アグニへの〔祭餅〕の、献供の詩節と招きの詩節の組があり、それから、アグニとソーマへの〔祭餅〕のものがある。そこでは、マントラの唱えの順序によって、規定の唱えの順序が取り消されるので、アグニへの〔祭餅〕が先に執行されるべきであり、後にアグニとソーマへの〔祭餅〕である、と。</p><p>この十六の、取り消しの区分は、前に述べた、六十二の数の、取り消しの区分とともに、七十八の、未出のものの取り消しの区分として成り立つ。78。</p></div>
+</div>
+</section>
+<section id="s3" class="wrap">
+  <div class="sec-head"><span class="sec-no">3</span><h2>天啓・スムリティ・良俗の間の取り消し</h2><span class="sub"><span class="ia" lang="sa">तथा श्रुत्या स्मृतिर्बाध्यते यथा औदुम्बरीं</span> <span class="pg">pp.138–140</span></span></div>
+<h3 class="sub-h" id="h3-1"><span class="snum">3.1</span>天啓がスムリティ・良俗を取り消す例</h3>
+<div class="mula" id="b11">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-4-1" target="_blank" rel="noopener">科段 2.10.3.4.1↗</a><span class="pgref">p.138</span></span>
+  <div class="src deva" lang="sa">तथा श्रुत्या स्मृतिर्बाध्यते यथा “औदुम्बरीं स्पृष्ट्वोद्गायेदि”ति श्रुत्या “औदुम्बरी सर्वा वेष्टयितव्ये”ति स्मृतिः । १ ।<br>तथा श्रुत्या ऽऽचारो बाध्यते । यथा ऽपशब्दप्रयोगरूप आचारस्तस्माद् ब्राह्मणेन न म्लेच्छितवै इति निषेधरूपया श्रुत्या । २ ।<br>तथा स्मृत्याप्याचारो बाध्यते । यथा ।<br>मातुलस्य सुतामूढ्वा मातृगोत्रां तथैव च ।<br>समानप्रवरां चैव त्यक्त्वा चान्द्रायणं चरेत् ॥<br>इति स्मृत्या मातुलकन्यापरिणयनाचारो दाक्षिणात्यानां । ३ ।</div>
+  <div class="tr"><p>〔一〕同様に、天啓によって、スムリティが取り消される。たとえば、「ウドゥンバラの柱に触れて歌うべし」という天啓によって、「ウドゥンバラの柱は、全体が覆われるべきである」というスムリティが。</p><p>〔二〕同様に、天啓によって、良俗が取り消される。たとえば、くずれた語を使うという形の良俗が、「だから、婆羅門は、野蛮な言葉を話すべきでない」という禁令の形の天啓によって。</p><p>〔三〕同様に、スムリティによっても、良俗が取り消される。たとえば、</p><p class=q>母方の叔父の娘を娶り、また同じく、母の氏族の者を、また同じ系譜の者を〔娶ったなら〕、彼女を離れて、月の苦行（cāndrāyaṇa）を行うべし。</p><p>というスムリティによって、母方の叔父の娘と結婚するという、南方の人々の良俗が。</p></div>
+</div>
+<h3 class="sub-h" id="h3-2"><span class="snum">3.2</span>ヴェーダの徴証による取り消し</h3>
+<div class="mula" id="b12">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-4-1" target="_blank" rel="noopener">科段 2.10.3.4.1↗</a><span class="pgref">pp.138–139</span></span>
+  <div class="src deva" lang="sa">तथा प्रत्यक्षवैदिकलिङ्गेन स्मृतिर्बाध्यते । अत्रोदाहरणं सोमेश्वरेणोक्तम् । मातुलकन्योद्वाहनिषेधस्मृतिः पूर्वोक्ता श्रौतलिङ्गेन बाध्यते । श्रौतलिङ्गत्रयं च तत्रोक्तम् । “गर्भे नु नौ जनिता दम्पती कर्देवस्त्वष्टा सविता विश्वरूप” इत्येकम् ।<br>“आयाहीन्द्र पथिभिरीलितेभिरित्यपरं” मन्त्ररूपम् । वाजसनेयके “स्रुचौ व्यूहति प्राचीं जुहूं प्रतीचीमुपभृतमि”ति स्रुग्व्यूहनविधिवाक्यशेषरूपं तस्मात् समाना देवपुरुषा दत्ता चाद्यश्च जायते उत तृतीये सङ्गच्छामहै चतुर्थे सङ्गच्छामहै इति तृतीयम् । तदर्थस्तन्निरासश्च शास्त्रदीपिकाप्रकाशे ऽस्मत्कृतो विस्तरभयान्नेहोक्तः ।<br>इदं तु तत्रोदाहरणम् ।<br>आशसनं विशसनमथो अधिविकर्त्तनम् ।<br>सूर्यायाः पश्य रूपाणि तानि ब्रह्मानुशुन्धतीति ॥<br>सूर्याख्याया नववध्वा आशसनविशसनविकर्तनाख्यवस्त्रत्रयधारणविषयश्रौतमन्त्रलिङ्गेन सूर्याविदेवधूवस्त्रं दद्यादिति स्मृतेरेकवस्त्रधारणार्थाया बाधः । ४ ।<br>तथा प्रत्यक्षवैदिकलिङ्गेनाचारो बाध्यते । यथा यववराहाधिकरणे (अ. १ पा. ३ अ. ५) “यदा वा अन्या ओषधयो म्लायन्ते <span class="pgm">[p.139]</span> अथैते मोदमाना इवोत्तिष्ठन्ती"त्यर्थवादलिङ्गेन प्रियङ्गुषु यवशब्दप्रयोगरूप आचारो बाध्यते ५ ।<br>एवं श्रुतिस्मृत्याचारसम्बद्धाः पञ्च बाधभेदाः पूर्वोक्तैरष्टसप्ततिसंख्यैर्बाधभेदैः सह त्रयशीतिरप्राप्तबाधभेदाः सिद्धाः ॥ ८३ ॥</div>
+  <div class="tr"><p>〔四〕同様に、直接に聞かれるヴェーダの徴証によって、スムリティが取り消される。ここでの用例を、ソーメーシュヴァラが述べている。「母方の叔父の娘を娶ることを禁じる、先に述べたスムリティは、天啓の徴証によって取り消される」と。</p><p>そしてそこには、三つの天啓の徴証が述べられている。「生みの神は、胎内において、すでに我ら二人を夫婦とした。トヴァシュトリ、サヴィトリ、すべての形をもつ者は」というのが一つ。「インドラよ、称えられた道によって来たれ」というマントラの形のものがもう一つ。ヴァージャサネーイン派に、「二つの杓を引き離す。ジュフー杓を東へ、ウパブリット杓を西へ」という、杓を引き離す規定の文の補足の形で、「だから、まさに同じ人から、食べる者と食べられる者とが生まれる。『三代目で結ばれよう、四代目で結ばれよう』と〔言う〕」というのが第三である。</p><p>それの意味と、それの退けとは、『シャーストラ・ディーピカー・プラカーシャ』に、我々によってなされているので、長くなる恐れから、ここでは述べない。</p><p>一方、そこでの用例は、次のものである。</p><p class=q>裂き取るもの、切り開くもの、また切り込むもの。スーリヤーの衣の姿を見よ。それらを、婆羅門こそが清める。</p><p>という、「スーリヤー」と呼ばれる新婦が、「裂き取るもの・切り開くもの・切り込むもの」と名づけられる三つの衣を着ることを対象とする、天啓のマントラの徴証によって、「スーリヤーの歌を知る者に、花嫁の衣を与えるべし」という、一つの衣を着ることを意味するスムリティの取り消しがある。</p><p>〔五〕同様に、直接に聞かれるヴェーダの徴証によって、良俗が取り消される。たとえば、「大麦と猪の論題」（第一課第三章第五論題）で、「まことに、ほかの草が枯れるとき、そのときこれらは、喜ぶかのように立っている」という、意義説明の徴証によって、プリヤング（粟の類）について「ヤヴァ」の語を使うという形の良俗が取り消される。</p><p>このように、天啓・スムリティ・良俗と結びついた、五つの、取り消しの区分は、前に述べた、七十八の数の、取り消しの区分とともに、八十三の、未出のものの取り消しの区分として成り立つ。83。</p></div><div class="exp"><span class="lbl">解説</span><p>ヴェーダの引用は、順に『リグ・ヴェーダ』10.10.5、キラ（Khila、補遺）の詩節、『シャタパタ・ブラーフマナ』の杓の章、『リグ・ヴェーダ』10.85.35 と見られる。底本「samānā devapuruṣā dattā」は「samānād eva puruṣād attā」と読んだ。著者は、ソーメーシュヴァラの挙げた例（叔父の娘との結婚の容認）を認めず、別の例に差し替えている。</p></div>
+</div>
+<h3 class="sub-h" id="h3-3"><span class="snum">3.3</span>スムリティどうし・良俗どうし</h3>
+<div class="mula" id="b13">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-4-2" target="_blank" rel="noopener">科段 2.10.3.4.2↗</a><span class="pgref">p.139</span></span>
+  <div class="src deva" lang="sa">तथा आप्तस्मृत्या अनाप्तस्मृतिर्बाध्यते । यथा । नात्मानं घातयेदिति मन्वादिस्मृत्या केदारं पातयेद्देहमिति पाखण्ड्यादिस्मृतिः १ । तथा अविगीतस्मृत्या विगीतस्मृतिर्बाध्यते यथा न स्तेनः स्यादित्यनया ।<br>तथैव सप्तमे भक्ते भक्तानि षडनश्नता ।<br>अश्वस्तनविधानेन हर्तव्यं हीनकर्मणः ॥<br>इत्याप्तस्मृतिरपि दण्डाभावमात्रपरा अल्पदोषपरा च २ । अदृष्टार्थस्मृत्या दृष्टार्था स्मृतिर्बाध्यते । यथा । न जातु ब्राह्मणं हन्यादित्यनया जिघांसन्तं जिघांसीयादित्यात्मरक्षणादिदृष्टार्था । ३ ।<br>एवं आप्ताचारेणानाप्ताचारो बाध्यते । यथा पिल्वधिकरण उक्तं (अ. १ पा. ३ अ. ५) वृक्षविषयपीलुशब्दप्रयोगरूपाचारेण हस्तिविषयम्लेच्छरूपानाप्तप्रयोगरूपा ऽचारबाध इति । ४ । तथा ।</div>
+  <div class="tr"><p>〔一〕同様に、信頼できる者のスムリティによって、信頼できない者のスムリティが取り消される。たとえば、「自らを殺すべきでない」という、マヌなどのスムリティによって、「ケーダーラに身を投げるべし」という、異端者などのスムリティが。</p><p>〔二〕同様に、非難されないスムリティによって、非難されるスムリティが取り消される。たとえば、「盗む者となるべきでない」というこれによって、</p><p class=q>また同じく、六度の食事をとらなかった者は、七度目の食事のときに、明日の分を残さないという決まりによって、卑しい行いの者から奪ってよい。</p><p>という、信頼できる者のスムリティも。〔これは〕罰のないことだけを趣旨とし、また過失の少ないことを趣旨とする。</p><p>〔三〕未見の目的をもつスムリティによって、既見の目的をもつスムリティが取り消される。たとえば、「決して婆羅門を殺すべきでない」というこれによって、「殺そうとする者を殺してよい」という、自らを守ることなどの、既見の目的をもつものが。</p><p>〔四〕同様に、信頼できる者の良俗によって、信頼できない者の良俗が取り消される。たとえば、「ピールの論題」（第一課第三章第五論題）に述べられている。木について「ピール」の語を使うという形の良俗によって、象について〔使う〕、野蛮人の形の、信頼できない者の使用という形の良俗の取り消しがある、と。</p></div>
+</div>
+<h3 class="sub-h" id="h3-4"><span class="snum">3.4</span>良俗どうしの取り消し、続き</h3>
+<div class="mula" id="b14">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-4-2" target="_blank" rel="noopener">科段 2.10.3.4.2↗</a><span class="pgref">p.139</span></span>
+  <div class="src deva" lang="sa">अविगीताचारेण विगीताचारो बाध्यते । यथा दाक्षिणात्यानां मांसभक्षणवर्जनाचारः प्राच्यादीनां च मांसभक्षणाचारः । तत्रोभाभ्यामाचाराभ्यां श्रुत्यनुमानं सामान्यत एव स्यात् दाक्षिणात्यप्राच्याद्युपपदकल्पनाया होलाकाधिकरणन्यायेन (अ. १ पा. ३ अ. ८) निरस्तत्वात् । ततश्च किं विकल्प उतान्यतरेणान्यतरबाधः । बाधे ऽपि केन कस्येति वीक्षायां लोभादिमूलकत्वेन भक्षणाचारस्य विगीतस्यासम्भवल्लोभादिमूलकेनाविगीतेन वर्जनाचारेण बाधः । ५ ।<br>तथा अदृष्टार्थेनाचारेण दृष्टार्थ आचारो बाध्यते ।<br>यथा वसन्तोत्सवाद्याचारेण अपि वा कारणाग्रहणे प्रयुक्तानि प्रतीयेरन्निति वर्णके (अ. १ पा. ३ अ. ४) श्रुतिकल्पनोक्तेरदृष्टार्थेन तत्समानकालीनस्य यस्य कस्य चिद् दृष्टार्थस्याचारस्य बाधः ६ । तदेते षट् स्मृत्याचारसम्बद्धा बाधभेदाः पूर्वोक्तैस्त्रयशीतिसंख्यैर्बाधभेदैः सह एकोननवतिर्बाधभेदाः सिद्धाः ॥ ८९ ॥</div>
+  <div class="tr"><p>〔五〕同様に、非難されない良俗によって、非難される良俗が取り消される。たとえば、南方の人々の、肉を食べるのを避ける良俗と、東方の人々などの、肉を食べる良俗とである。</p><p>そこでは、両方の良俗によって、天啓の推理は、一般としてだけあるであろう。「南方の人々は」「東方の人々は」などの付随する語を想定することは、「ホーラーカーの論題」の原則（第一課第三章第八論題）によって退けられているからである。</p><p>したがって、任意選択か、それとも、一方による他方の取り消しか。取り消しであっても、どちらによってどちらが、と考察されるとき、食べる良俗は、貪りなどを根とするので、非難されるものであるから、貪りなどを根とすることのありえない、非難されない、避ける良俗によって、取り消される。</p><p>〔六〕同様に、未見の目的をもつ良俗によって、既見の目的をもつ良俗が取り消される。たとえば、「あるいは、理由が把握されないとき、行われているものは、〔権威あるものと〕理解されるであろう」という解釈の節（第一課第三章第四論題）に、天啓の想定が述べられているので、未見の目的をもつ、春祭りなどの良俗によって、それと同じ時の、何であれ既見の目的をもつ良俗の取り消しがある。</p><p>この六つの、スムリティと良俗とに結びついた、取り消しの区分は、前に述べた、八十三の数の、取り消しの区分とともに、八十九の、取り消しの区分として成り立つ。89。</p></div><div class="exp"><span class="lbl">解説</span><p>ホーラーカーの論題では、特定の地方だけに行われる祭り（ホーラーカーは春の祭り）でも、根拠となる天啓は地方を限らないものと推理される、と定められる。</p></div>
+</div>
+<h3 class="sub-h" id="h3-5"><span class="snum">3.5</span>典拠となる根拠の強弱による三十種</h3>
+<div class="mula" id="b15">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-4-3" target="_blank" rel="noopener">科段 2.10.3.4.3↗</a><span class="pgref">pp.139–140</span></span>
+  <div class="src deva" lang="sa">तथा ऐन्द्र्येतिवत्तृतीयादिश्रुतिप्रभवया स्मृत्या लिङ्गादिसमाख्यान्तप्रभवा बाध्यते । यथा पुत्रं प्रतिग्रहीष्यन्निवेशनस्य मध्ये व्याहृतिभिर्हुत्वेत्याद्यया होमादीतिकर्तव्यतायुक्तपुत्रप्रतिग्रहादिविषयत्वाद्विधिश्रुतितृतीयाश्रुतिप्रभवया <span class="pgm">[p.140]</span> स्मृत्या न शेषो अग्ने अन्यजातमस्तीत्यादेः शेषो ऽपत्यमन्योत्पादितं नास्तीत्यर्थत्वेन दत्तकपुत्रनिषेधलिङ्गत्वात्तत्प्रभवा यस्य ये वीजिनो जातास्तस्य ते नेतरस्य त्वित्याद्येति । तेनैते ऽपि पञ्चदशभेदाः शेषसमवाये, पञ्चदश च शेषिसमवाये इति त्रिंशत् । ततश्चैते पूर्वोक्तैरेकोननवतिबाधभेदैः सह एकोनविंशत्यधिकं शतमप्राप्तबाधभेदाः सिद्धाः ॥ ११९ ॥</div>
+  <div class="tr"><p>同様に、「インドラへの詩節によって」というのと同じように、第三格などの明言から生じたスムリティによって、徴証から名称までのものから生じた〔スムリティ〕が取り消される。</p><p>たとえば、「息子を受け取ろうとする者は、住まいの中央で、聖句（vyāhṛti）をもって献供して」などの〔スムリティ〕は、献供などのやり方と結びついた、息子を受け取ることなどを対象とするので、規定の明言と第三格の明言とから生じたものである。それによって、「アグニよ、他から生まれた者は、子ではない」などの〔マントラ〕は、「他人によって生まれさせられた子は、子ではない」という意味をもつので、養子を禁じる徴証であるから、それから生じた、「誰の種から生まれた者であれ、彼らはその者のものであって、ほかの者のものではない」などの〔スムリティ〕が〔取り消される〕。</p><p>それによって、これらも、補助要素が出会うところに十五の区分、また主要素が出会うところに十五である。だから、三十である。したがって、これらは、前に述べた、八十九の、取り消しの区分とともに、百十九の、未出のものの取り消しの区分として成り立つ。119。</p></div><div class="exp"><span class="lbl">解説</span><p>スムリティは天啓を根とするので、どの種類の天啓の根拠から生じたかによって、スムリティ同士にも強弱がつく。引用は養子縁組をめぐる規定と、『リグ・ヴェーダ』7.4.7、『マヌ法典』第九課と見られる。</p></div>
+</div>
+</section>
+<section id="s4" class="wrap">
+  <div class="sec-head"><span class="sec-no">4</span><h2>そのほかの原則による取り消し</h2><span class="sub"><span class="ia" lang="sa">तथा विधिप्रभवया स्मृत्या अर्थवादप्रभवा</span> <span class="pg">pp.140–145</span></span></div>
+<h3 class="sub-h" id="h4-1"><span class="snum">4.1</span>典拠・確実さ・導入部・目的・簡潔さによるもの</h3>
+<div class="mula" id="b16">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-1" target="_blank" rel="noopener">科段 2.10.3.5.1↗</a><span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">तथा विधिप्रभवया स्मृत्या अर्थवादप्रभवा सा बाध्यते । यथा मागामनागामदितिं वधिष्टेति विधिप्रभवया गां न हन्यादित्यनया तद्यदेवादो मनुष्यराज आगते अन्यस्मिन्वार्हत्युक्षाणं वा वेहतं वा क्षदन्त इत्यर्थवादप्रभवा महोक्षं वा महाजं वा श्रोत्रियायोपकल्पयेदिति । १ ।<br>तथा सन्दिग्धमसन्दिग्धेन । यथा शर्कराञ्जनं केनेति सन्दिग्धं घृतस्तुत्या । २ ।<br>तथा दुर्बलाश्रयं बलवदाश्रयेण बाध्यते । यथा दुर्बलक्रमाश्रयं “वेदं कृत्वा वेदिं करोती”ति वेदवाक्यं बलवत्पदार्थाश्रयेण “क्षुते आचामेदि”ति स्मृतिवाक्येन । ३ । तथा उपसंहारस्थमुपक्रमस्थेन । यथा उच्चैरृचेत्याद्युपसंहारस्थमृगादिपदं वेदोपक्रमेण । ४ ।<br>तथा अत्यन्तादृष्टार्थं नियमादृष्टार्थेन यथा ऽवघाते आज्यसान्नाय्यार्थत्वमौषधार्थत्वेन । ५ ।<br>आरादुपकारित्वं सन्निपातित्वेन यथा पशुपुरोडाशादौ । ६ । अनेकार्थविधानमल्पार्थविधानेन बाध्यते । यथा । दध्ना जुहोतीत्यादौ विशिष्टविधिर्गुणविधिना । ७ ।</div>
+  <div class="tr"><p>〔一〕同様に、規定から生じたスムリティによって、意義説明から生じたものが取り消される。たとえば、「罪のない牛、アディティを殺してはならない」という規定から生じた、「牛を殺すべきでない」というこれによって、「それはちょうど、人間の王が来たとき、またはほかの尊い者が来たとき、牡牛または不妊の牝牛を裂くようなものである」という意義説明から生じた、「大きな牡牛、または大きな牡山羊を、学識ある婆羅門のために供すべし」が。</p><p>〔二〕同様に、疑わしいものが、疑わしくないものによって。たとえば、「小石を塗ることは、何によってか」という疑わしいものが、バター油の称讃によって。</p><p>〔三〕同様に、弱い拠り所をもつものが、強い拠り所をもつものによって取り消される。たとえば、弱い、順序を拠り所とする「草束（veda）を作って、祭壇を作る」というヴェーダの文が、強い、ものそれ自体を拠り所とする、「くしゃみをしたら、口をすすぐべし」というスムリティの文によって。</p><p>〔四〕同様に、結びにあるものが、始まりにあるものによって。たとえば、「声高にリグによって」などの、結びにある「リグ」などの語が、「ヴェーダ」という始まりによって。</p><p>〔五〕同様に、まったくの未見の目的をもつものが、制限による未見の目的をもつものによって。たとえば、搗くことについて、アージヤとサーンナーイヤのためであることが、薬草のためであることによって。</p><p>〔六〕遠隔補助者であることが、近接補助者であることによって。たとえば、獣の祭餅祭などにおいて。</p><p>〔七〕多くの意味の規定が、少ない意味の規定によって取り消される。たとえば、「凝乳によって献供する」などにおいて、限定されたものの規定が、性質の規定によって。</p></div><div class="exp"><span class="lbl">解説</span><p>〔三〕は、祭壇を作る途中でくしゃみをしたとき、「作って、すぐに」というヴェーダの順序より、口をすすぐという行いそのものを命じるスムリティが優先する、という論題（JS 1.3.5–7）。</p></div>
+</div>
+<h3 class="sub-h" id="h4-2"><span class="snum">4.2</span>多さと少なさによる取り消し</h3>
+<div class="mula" id="b17">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-1" target="_blank" rel="noopener">科段 2.10.3.5.1↗</a><span class="pgref">p.140</span></span>
+  <div class="src deva" lang="sa">तथा अनेकार्थत्वमेकार्थत्वेन बाध्यते । यथा । आकृत्यधिकरणे (अ. १ पा. ३ अ. १० द्वि. वर्णके) । ८ । तथानेकशब्दत्वमेकशब्दत्वेन बाध्यते । यथा व्याकरणाधिकरणे (अ. १ पा. ३ अ. ९) बहुबाधो ऽल्पबाधेन बाध्यते । यथाश्वप्रतिग्रहेष्टेः । प्रतिग्रहीतृविषयत्वे वरुणायेति चतुर्थ्याः पञ्चम्यर्थत्वमनयदित्यस्य च प्रतिग्रहार्थत्वं स स्वां देवतामिति च तच्छब्दस्याप्राधान्यनिर्दिष्टवरुणपरामर्शित्वं दातृत्वे च वरुणस्यादेवतात्वाद्देवताशब्दायोग इति बहुबाधः । दातुरिष्टिपक्षे प्रतिगृह्णातिमात्रस्य स्वार्थत्यागः । १० ।</div>
+  <div class="tr"><p>〔八〕同様に、多くの意味をもつことが、一つの意味をもつことによって取り消される。たとえば、「形相の論題」（第一課第三章第十論題第二の解釈の節）において。</p><p>〔九〕同様に、〔一つの意味に〕多くの語があることが、一つの語があることによって取り消される。たとえば、「文法学の論題」（第一課第三章第九論題）において。</p><p>〔十〕多くのものの取り消しが、少ないものの取り消しによって取り消される。たとえば、馬を受け取ることのイシュティについてである。</p><p>もし、受け取る者を対象とするなら、「ヴァルナに」という第四格が第五格の意味をもつこと、「導いた」というこれが受け取ることを意味すること、「彼は自らの神格を」という、その「彼」の語が、主要なものとして示されていないヴァルナを指すこと、また、与える者であるなら、ヴァルナは神格でないので「神格」の語が妥当でないこと、という多くのものの取り消しがある。</p><p>与える者のイシュティであるとする説では、「受け取る」だけについて、自らの意味を捨てることがある。</p></div><div class="exp"><span class="lbl">解説</span><p>文は「プラジャーパティは、ヴァルナに馬を導いた。彼は自らの神格に〔苦しめられた〕…。馬を受け取るたびに、ヴァルナへの〔祭餅〕を供えるべし」（JS 3.4 の論題）。「受け取る」を「受け取らせる＝与える」と取るほうが、ほかの語をすべて生かせる。</p></div>
+</div>
+<h3 class="sub-h" id="h4-3"><span class="snum">4.3</span>ヴェーダ・学派・文脈・類推適用によるもの</h3>
+<div class="mula" id="b18">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-2" target="_blank" rel="noopener">科段 2.10.3.5.2↗</a><span class="pgref">pp.140–141</span></span>
+  <div class="src deva" lang="sa">तथा वेदान्तरोत्पन्नं वेदान्तरविहितत्वेन बाध्यते । यथाधाने सामवेदोत्पन्नं वारवन्तयादि उच्चैस्त्वेन प्राप्तं यजुर्वेदविहितत्वेनोपांशुत्वप्राप्त्या <span class="pgm">[p.141]</span> । ११ ।<br>तथा परशाखाविहितं स्वशाखाविहितेन बाध्यते । यथोदितहोमाद्यनुदितहोमादिना । १२ ।<br>अनारभ्याधीतं प्राकरणिकेन बाध्यते । यथा ऽनारभ्याधीतं साप्तदश्यं पाञ्चदश्येन । १३ ।<br>नन्विह मित्रविन्दादावुपसंहारेणैव प्रकृतावनारभ्याधीतसाप्तदश्यबाधः सिद्धः न प्रकरणाधीतपाञ्चदश्येनेत्यसङ्कीर्णमुदाहरणं बाच्यं यत्र प्रकरणाधीतेनैवानारभ्यवादो बाध्यत इति । तदुच्यते । अग्नौ श्रुतं “यद्वेदिसंमितां मिनुयादि”ति यूपैकादशिनीमानं तत्राप्राप्तत्वाद्यच्छब्दत्यागेन विधिरङ्गीकृतो वार्तिकमते । तेन ज्योतिष्टोमे ऽग्निविधिना प्रकरणाधीतेन बाधितो रथाक्षमात्राणि यूपान्तरालानि भवन्तीत्यनारभ्यवादाविकृतीरग्नि इहितागच्छतीति । तदिदं शाखान्तराधिकरणे उक्तम्<sup>(1)</sup>) ।</div><div class="nt" lang="sa">(1) षयं पा. २ पु. ना. ।</div>
+  <div class="tr"><p>〔十一〕同様に、ある別のヴェーダに発生したものが、別のヴェーダに命じられたものであることによって取り消される。たとえば、〔火の〕設置で、『サーマ・ヴェーダ』に発生したヴァーラヴァンティーヤなどは、「声高に」が得られるが、『ヤジュル・ヴェーダ』に命じられたものであるから、「低声に」が得られることによって。</p><p>〔十二〕同様に、他の学派に命じられたものが、自らの学派に命じられたものによって取り消される。たとえば、日の出後の献供などが、日の出前の献供などによって。</p><p>〔十三〕触れずに唱えられたものが、文脈にあるものによって取り消される。たとえば、触れずに唱えられた十七という数が、十五という数によって。</p><p>〔反論。〕しかしここでは、ミトラヴィンダー祭などへの限定適用だけによって、基本祭における、触れずに唱えられた十七という数の取り消しが成り立つのであって、文脈の中で唱えられた十五という数によってではない。だから、文脈の中で唱えられたものだけによって、触れずに説かれたものが取り消されるような、混じりけのない用例を述べるべきである。</p><p>〔答え。〕それが述べられる。祭火壇について聞かれる、「もし祭壇と等しい長さに立てるなら」という、祭柱の十一の列の測り方は、そこでは既出でないので、「もし」の語を捨てることによって、規定であると、『ヴァールッティカ』の説では認められている。それによって、ジョーティシュトーマにおいて、文脈の中で唱えられた祭火壇の規定によって取り消された、「祭柱の間は、車軸の長さである」という、触れずに説かれたものは、祭火壇のない派生祭に行く、と。（このことは、「別の学派の論題」に述べられている。）</p></div><div class="exp"><span class="lbl">解説</span><p>底本の末尾は「vikṛtīragni ihitāgacchati」と乱れており、「vikṛtīr agnirahitā gacchati」と読んだ（試読）。刊本の脚注は「この読みは第二の写本にない」とするが、括弧の始まりが底本になく、どこからが欠けるのかは定めがたい。訳では最後の一文だけを括弧に入れた。</p></div>
+</div>
+<h3 class="sub-h" id="h4-4"><span class="snum">4.4</span>類推適用・物体・前後によるもの</h3>
+<div class="mula" id="b19">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-2" target="_blank" rel="noopener">科段 2.10.3.5.2↗</a><span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">तथा प्रयोगवचनाश्रयं चोदकाश्रयेण बाध्यते । यथा श्येने प्राकृताङ्गेषूद्गातुः कर्तृत्वं चोदकप्राप्तेन नानर्त्विककर्तृकत्वेन ॥ १४ ॥ तथा देवताश्रयं द्रव्याश्रयेण बाध्यते । यथा ऐन्द्रपुरोडाशे देवतासामान्यात्सान्नाय्यविध्यन्तः स्यात्स तु द्रव्यसामान्यात्प्रवृत्तेनाग्नेयविध्यन्तेन बाध्यते । १५ ।<br>पश्चादाम्नातं पूर्वाम्नातेन यथाध्वरकल्पायामाग्नावैष्णवं द्वादशकपालस्यैन्द्राग्नविकारत्वादामावास्यतन्त्रेण सरस्वत्यामाज्यभागायां प्राप्तं पौर्णमासतन्त्रम् । १६ ।</div>
+  <div class="tr"><p>〔十四〕同様に、執行の言明を拠り所とするものが、類推適用を拠り所とするものによって取り消される。たとえば、鷹〔祭〕において、基本祭の補助要素について、ウドガートリが行為者であることが、類推適用によって得られた、種々の祭官が行為者であることによって。</p><p>〔十五〕同様に、神格を拠り所とするものが、物体を拠り所とするものによって取り消される。たとえば、インドラへの祭餅で、神格が共通であることから、サーンナーイヤのやり方があるであろう。しかしそれは、物体が共通であることから働く、アグニへの〔祭餅〕のやり方によって取り消される。</p><p>〔十六〕後に伝えられたものが、先に伝えられたものによって。たとえば、アドヴァラカルパー祭において、アグニとヴィシュヌへの、十二のかけらに載せた〔祭餅〕は、インドラとアグニへの〔祭餅〕の変化形なので、新月祭の仕方によって、サラスヴァティーの、アージヤを分け前とするものについて得られた、満月祭の仕方が〔取り消される〕。</p></div><div class="exp"><span class="lbl">解説</span><p>鷹祭は『サーマ・ヴェーダ』に説かれるので、その執行の言明からは、サーマの祭官ウドガートリがすべてを行うことになりかねない。</p></div>
+</div>
+<h3 class="sub-h" id="h4-5"><span class="snum">4.5</span>語の働きの間：本来の意味・間接表示・派生的意味</h3>
+<div class="mula" id="b20">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-3" target="_blank" rel="noopener">科段 2.10.3.5.3↗</a><span class="pgref">p.141</span></span>
+  <div class="src deva" lang="sa">श्रुत्या लक्षणा बाध्यते । यथा उद्भिदादौ नामत्वे श्रुत्या यजिसामानाधिकरण्याद् गुणविधौ प्रसक्ता मत्वर्थलक्षणा निषादस्थपत्यादौ च ॥ १७ ॥<br>श्रुत्यैव गौण्यपि बाध्यते । यथा । बर्हिर्मन्त्रप्रकाश्यं गौणं कुशसदृशमुलपादिमुख्यकुशरूपार्थेन । १८ ।<br>लक्षणयापि गौणी बाध्यते । यथोक्तं तद्व्यपदेशाधिकरणे (अ. १ पा. ४ अ. ४) पूर्वपक्षे । वत्यर्थोपादानेन कर्मणि प्रवृत्तावत्यन्तविप्रकृष्टा गौणता स्यादिति । न चैतत्पूर्वपक्षोक्तिमात्रं सिद्धान्ते कॢप्तत्वेन गौण्यङ्गीकरणादकॢप्तत्वे दौर्बल्यस्य संमतत्वात् । दौर्बल्यबीजं तु लक्षणायां शक्यसम्बन्धमात्रापेक्षणात् । गौण्यां शक्यसम्बन्धिगुणसम्बन्धापेक्षणात् ।</div>
+  <div class="tr"><p>〔十七〕直接の明言によって、間接表示が取り消される。たとえば、「ウドビッド」などにおいて、名称であるなら、直接の明言によって「祭る」と同じ拠り所をもつので、性質の規定であるときに及ぶ、所有の意味の間接表示が。また、「ニシャーダの長」などにおいて。</p><p>〔十八〕まさに直接の明言によって、派生的なものも取り消される。たとえば、敷き草のマントラによって照らし出される、派生的な、クシャ草に似たウラパ草などが、主な、クシャ草という形の意味によって。</p><p>〔十九〕間接表示によっても、派生的なものが取り消される。「それに喩えられることの論題」（第一課第四章第四論題）の前主張に、「『〜のように』の意味を取り入れることによって行為について働くなら、極めて遠い、派生的な意味となるであろう」と述べられているとおりである。</p><p>そしてこれは、前主張の言明にすぎないのではない。定説でも、すでに成り立っているものとして派生的な働きが認められているので、成り立っていないときに弱いことは、承認されているからである。</p><p>そして、弱いことの根拠は、間接表示では、直接に表示されるものとの結びつきだけが必要とされ、派生的な働きでは、直接に表示されるものと結びつく性質との結びつきが必要とされることである。</p></div>
+</div>
+<h3 class="sub-h" id="h4-6"><span class="snum">4.6</span>間接表示が派生的な働きを取り消す、確立した用例</h3>
+<div class="mula" id="b21">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-3" target="_blank" rel="noopener">科段 2.10.3.5.3↗</a><span class="pgref">pp.141–142</span></span>
+  <div class="src deva" lang="sa">अत्र स्थितोदाहरणम् । सप्तमे । पृष्ठैरुपतिष्ठत इत्यत्र चित्राधिकरणन्यायेन स्तोत्रवचनः पृष्ठशब्द <span class="pgm">[p.142]</span> इति निर्विवादम् । स मासमग्निहोत्रमितिवद् गौण्या हिङ्कारादिपृष्ठधर्मातिदेशार्थ इत्याशङ्क्य गौणीतो बलीयस्या लक्षणया मन्त्रा एव करणतया विधीयन्ते इति सिद्धान्तितम् । ननु उपान्मन्त्रकरण इति मन्त्रकरणके ऽभिधाने ऽर्थे प्रयोजने विवक्षिते उपपूर्वात्तिष्ठतेरात्मनेपदस्मरणादभिधानार्थमग्निसमीपे तिष्ठेदित्याख्यातपदार्थावगमात्समीपस्थितौ च पृष्ठधर्माणां हिङ्कारादीनामप्राकृतकार्यतापत्तेरनतिदेश इति न्यायान्तरेणैव सिद्धान्ते उक्तो न लक्षणा प्राबल्यादिति चेत् । सत्यम् । तथापि न्यायद्वयेन सिद्धान्तसाधनं न विरुध्यते । यथा नैमित्तिकेन साप्तदश्यादिना नित्यपाञ्चदश्यादिबाधे यथा वा काम्येन एकविंशतिमनुब्रूयात्प्रतिष्ठाकामस्येत्यादिना नित्यनैमित्तिकयोर्बाधे तार्तीये इति । १९ ।</div>
+  <div class="tr"><p>ここで、確立した用例は、第七〔課〕にある。「プリシュタによって礼拝する」というところで、「チトラーの論題」の原則によって、「プリシュタ」の語が讃歌を述べることに、異論はない。それは、「一か月アグニホートラを」と同じように、派生的な働きによって、ヒンカーラなどの、プリシュタの性質の類推適用のためのものである、と疑ったうえで、「派生的な働きよりも強い間接表示によって、マントラだけが、手段として規定される」と定説が立てられている。</p><p>〔反論。〕しかし、「マントラを手段とするとき、upa に続く〔sthā〕」という〔文法の規則により〕、マントラを手段とする表示という意味、すなわち目的が意図されるとき、upa の付いた tiṣṭhati に反射態が教えられているので、「表示するために、火の近くに立つべし」と動詞の語の意味が理解される。そして、近くに立つことについては、ヒンカーラなどのプリシュタの性質が、基本祭にない役目のものになってしまうので、類推適用はない、と、別の原則だけによって定説が述べられているのであって、間接表示がより強いことによってではない。</p><p>〔答え。〕まことに。それでも、二つの原則によって定説を証明することは、矛盾しない。たとえば、契機による十七という数などによって、常なる十五という数などが取り消されるとき、あるいは、願望による、「確固とした拠り所を望む者には、二十一を唱えるべし」などによって、常なるものと契機によるものとが取り消されるときの、第三〔課〕〔の場合〕のように。</p></div><div class="exp"><span class="lbl">解説</span><p>文法の規則は、パーニニ 1.3.25（upān mantrakaraṇe）。</p></div>
+</div>
+<h3 class="sub-h" id="h4-7"><span class="snum">4.7</span>間接表示どうしの取り消し</h3>
+<div class="mula" id="b22">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-3" target="_blank" rel="noopener">科段 2.10.3.5.3↗</a><span class="pgref">p.142</span></span>
+  <div class="src deva" lang="sa">तथा लक्षणानामपि मध्ये लक्षणया लक्षितलक्षणा बाध्यते । यथोक्तं नवमे “यावत्या वाचा कामयीत तावत्या दीक्षणीयायामनुब्रूयादित्यादिः स्वरयोर्नियमो न लक्षितलक्षणया ज्योतिष्टोमापूर्वार्थः किं तु लक्षणया दीक्षाया ऽपूर्वार्थ एवेति । २० । तथा लक्षणानां मध्ये अजहत्स्वार्थया जहत्स्वार्था बाध्यते । पूर्वस्याम्मुख्यार्थस्य वाक्यार्थान्वयात् उत्तरस्यां तदभावात् । एतद्बीजं गौणीतो मत्वर्थलक्षणाया बलीयस्त्वाय तद्व्यपदेशाधिकरणपूर्वपक्षे वार्त्तिककृतोक्तम् । गुणविधिपक्षे हि स्वार्थापरित्यागेनैव श्येनपदं तद्वन्तमुत्तरकाले लक्षयति । आत्मोच्चारणकाले तु स्वार्थमेव विनियुङ्क्ते भवतस्तु श्येनार्थानुपयोगादादित एव सादृश्यविवक्षया पदं प्रवृत्तमित्यभ्युपगमात् श्रुतिबाधप्रसङ्ग इति । एतच्च बीजं जहत्स्वार्थाजहत्स्वार्थलक्षणयारपि बलाबले तुल्यम् । तत्रोदाहरणं सूक्तवाकेन प्रस्तरं प्रहरतीति । अत्र हि श्रुतिविनियुक्तस्य सूक्तवाकस्य करणत्वात्तत्प्रकाश्यानां देवतानां संयोगे कल्पिते तदुपपत्त्यर्थं कल्पितो यागः प्रहरतिना लक्ष्यते तत्र यागमात्रं न लक्ष्यते किं तु प्रक्षेपविशेष्यक इति । गौतमीयास्तु यत्र शक्यलक्ष्ययोरुभयोरपि प्राधान्यं काकेभ्यो दधि रक्ष्यतामित्यादौ तत्रैवाजहत्स्वार्थालक्षणेत्याहुः तत्परिभाषामात्रम् । २१ ।</div>
+  <div class="tr"><p>〔二十〕同様に、間接表示のうちでも、間接表示によって、間接表示されたものによる間接表示が取り消される。第九〔課〕に述べられているとおりである。「『望むだけの声によって、それだけの声によって、潜斎祭では唱えるべし』などの、二つの声調の制限は、間接表示されたものによる間接表示によって、ジョーティシュトーマの新得力のためのものであるのではなく、間接表示によって、まさに潜斎〔祭〕の新得力のためのものである」と。</p><p>〔二十一〕同様に、間接表示のうち、自らの意味を捨てないものによって、自らの意味を捨てるものが取り消される。前者では、主な意味が文の意味に連関するが、後者では、それがないからである。</p><p>これの根拠は、派生的な働きよりも、所有の意味の間接表示のほうが強いことのために、「それに喩えられることの論題」の前主張において、『ヴァールッティカ』の作者によって述べられている。「すなわち、性質の規定の説では、自らの意味を捨てないままに、『鷹』の語は、後の時に、それをもつものを間接表示する。しかし、自らを唱える時には、まさに自らの意味を配属する。一方、あなたの説では、鷹の意味は役に立たないので、まさに初めから、似ていることを意図して語が働いている、と認めるので、直接の明言の取り消しに陥る」と。そしてこの根拠は、自らの意味を捨てる間接表示と、捨てない間接表示との強弱においても、等しい。</p><p>そこでの用例は、「スークタヴァーカによって、プラスタラ草を投じる」である。すなわちここでは、直接の明言によって配属されたスークタヴァーカは、手段であるから、それによって照らし出されるべき神格との結びつきが想定されたとき、それが成り立つために想定された祭式が、「投じる」によって間接表示される。そこでは、祭式だけが間接表示されるのではなく、投じることを限定されるものとする〔祭式〕が〔間接表示される〕。</p><p>一方、ガウタミーヤ（ニヤーヤ学派）の者たちは、「直接に表示されるものと間接表示されるものとの、両方ともが主要なものであるところ、すなわち『カラスから凝乳を守れ』などにおいてだけ、自らの意味を捨てない間接表示がある」と言う。それは、用語の決め方にすぎない。</p></div>
+</div>
+<h3 class="sub-h" id="h4-8"><span class="snum">4.8</span>語幹と接辞、定着の有無、数の多少</h3>
+<div class="mula" id="b23">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-3" target="_blank" rel="noopener">科段 2.10.3.5.3↗</a><span class="pgref">pp.142–143</span></span>
+  <div class="src deva" lang="sa">तदिदमुदाहरणं प्रकृतिरूपैकशब्दविषयं प्रकृतिप्रत्ययरूपशब्दभेदविषयं तूदाहरणं यथा । प्रोद्गातृणामित्यत्र उद्गातृप्रातिपदिकं उद्गीथाख्याद्वितीयसामभक्तेर्गातुरेकस्यैव मुख्यस्य पुरुषस्याभिधायकं तत्रोद्गात्रादिपुरुषत्रयलक्षणा अजहत्स्वार्थाबहुवचने त्वेकत्वलक्षणा जहत्स्वार्था सा पूर्वया बाध्यत इत्युक्तं तृतीये । २२ । <span class="pgm">[p.143]</span> तथा निरूढलक्षणया अनिरूढलक्षणा बाध्यते । उदाहरणं मृग्यम् । २३ । तथैकलक्षणया ऽनेकलक्षणा बाध्यते । यथा दशमे रथघोषेणेत्यत्र समाहारद्वन्द्व इति पूर्वपक्षे पदद्वयलक्षणा स्यात्तत्पुरुषे तु पूर्वपद एवेति स एव युक्त इति सिद्धान्तितम् । २४ । तथाल्पलक्षणया बहुलक्षणाबाधः बहुबाधो ऽल्पबाधेनेत्यत्रोदाहृतः । २५ ।</div>
+  <div class="tr"><p>〔二十二〕この用例は、語幹という形の、一つの語を対象とするものである。一方、語幹と接辞という形の、別々の語を対象とする用例は、たとえば〔次のとおりである〕。「ウドガートリたち（複数）の」というここでは、「ウドガートリ」という名詞語幹は、「ウドギータ」と呼ばれる、サーマンの第二の部分を歌う、ただ一人の主な人を表示する。そこで、ウドガートリなどの三人の間接表示は、自らの意味を捨てないものである。一方、複数〔の語尾〕における、一であることの間接表示は、自らの意味を捨てるものである。それは、前者によって取り消される、と第三〔課〕に述べられている。</p><p>〔二十三〕同様に、定着した間接表示によって、定着していない間接表示が取り消される。用例は、探すべきである。</p><p>〔二十四〕同様に、一つの間接表示によって、多くの間接表示が取り消される。たとえば、第十〔課〕で、「車の響きによって」というところについて、「集合の並列複合語である」という前主張では、二つの語の間接表示があるであろうが、限定複合語であるなら、前の語だけにある。だから、それだけが妥当である、と定説が立てられている。</p><p>〔二十五〕同様に、少ないものの間接表示による、多くのものの間接表示の取り消しは、「多くのものの取り消しが、少ないものの取り消しによって」というところに、用例を挙げた。</p></div>
+</div>
+<h3 class="sub-h" id="h4-9"><span class="snum">4.9</span>成り立った間接表示、役目の間接表示、派生的な働きどうし</h3>
+<div class="mula" id="b24">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-3" target="_blank" rel="noopener">科段 2.10.3.5.3↗</a><span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">तथा कॢप्तया लक्षणया अकॢप्ता लक्षणा बाध्यते । यथा “ऋग्भिः प्रातर्दिवि देव ईयते यजुर्वेदे तिष्ठति मध्ये अह्नः । सामवेदेनास्तमये महीयते वेदैरशून्यस्त्रिभिरेति सूर्य” इत्यत्र ऋगादिशब्दानां वेदपरा लक्षणा कॢप्तेत्युच्चैरृचा क्रियत इत्यत्र ऋगादिशब्दा एव वेदपरा न वेदपदं ऋगादिलक्षकं तल्लक्षणया अकॢप्तत्वादिति । २६ । तथा लक्षणयोरपि कार्यलक्षणया धर्मलक्षणा बाध्यते । यथा त्रैधातव्या दीक्षणीयेति । २७ ।<br>तथा गौणीनामपि मध्ये भूमलिङ्गसमवायाभ्यां या गौणी तयेतरा गौणी बाध्यते । पूर्वस्यां मत्वर्थलक्षणायामिव शक्यस्यापि वाक्यार्थान्वयादुत्तरस्यां तदभावात् । २८ । तथा भूमलिङ्गसमवाययोरपि पूर्वयोत्तरा बाध्यते । पूर्वस्यां बहूनां शक्यानां वाक्यार्थान्वयात् उत्तरस्यां तदभावात् । २९ ॥</div>
+  <div class="tr"><p>〔二十六〕同様に、すでに成り立った間接表示によって、成り立っていない間接表示が取り消される。たとえば、「朝、神はリグ（複数）とともに天を行く。昼の中頃には『ヤジュル・ヴェーダ』にとどまる。日没には『サーマ・ヴェーダ』によって讃えられる。太陽は、三つのヴェーダを欠くことなく行く」というところで、「リグ」などの語の、「ヴェーダ」を趣旨とする間接表示が成り立っている。だから、「声高にリグによって行われる」というここでは、「リグ」などの語だけがヴェーダを趣旨とするのであって、「ヴェーダ」の語がリグなどを間接表示するのではない。それの間接表示は成り立っていないからである。</p><p>〔二十七〕同様に、二つの間接表示のうちでも、役目の間接表示によって、性質の間接表示が取り消される。たとえば、「トライダータヴィーヤーが潜斎祭である」。</p><p>〔二十八〕同様に、派生的な働きのうちでも、多数であることと徴証が属することとによる派生的な働き、それによって、ほかの派生的な働きが取り消される。前者では、所有の意味の間接表示の場合と同じように、直接に表示されるものも文の意味に連関するが、後者では、それがないからである。</p><p>〔二十九〕同様に、多数であることと徴証が属することとの二つのうちでも、前者によって後者が取り消される。前者では、直接に表示される多くのものが文の意味に連関するが、後者では、それがないからである。</p></div><div class="exp"><span class="lbl">解説</span><p>〔二十六〕の引用は『タイッティリーヤ・ブラーフマナ』3.12.9 と見られる。〔二十八・二十九〕は、「スリシュティの煉瓦」（多数であること）と「プラーナブリットの煉瓦」（徴証が属すること）の例（第4冊の意義説明の章を参照）。</p></div>
+</div>
+<h3 class="sub-h" id="h4-10"><span class="snum">4.10</span>規定の種類の間</h3>
+<div class="mula" id="b25">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-4" target="_blank" rel="noopener">科段 2.10.3.5.4↗</a><span class="pgref">p.143</span></span>
+  <div class="src deva" lang="sa">तथा नियमविधिना अपूर्वविधिर्बाध्यते । यथोपांशु यजुषेति निगदेष्वपूर्वविधित्वापत्तेर्यजुरन्तरेषु नियमविधिरेवाङ्गीकृतः । ३० । तथा नियमविधिनैव परिसंख्याविधिर्बाध्यते । यथा ऋतौ भार्यामुपगच्छेदिति । ३१ ।<br>तथा मन्त्रक्रमेण ब्राह्मणक्रमो बाध्यते । यथोक्तं मन्त्रतस्तु विरोधे स्यादिति । ३२ ।<br>तथोत्पत्तिशिष्टेनोत्पन्नशिष्टं बाध्यते । यथाऽऽमिक्षया वाजिनम् । ३३ ।<br>तथा ऽनुवादेन विधित्वं विध्यन्तर्गतिः । यथा ऽवभृथेऽग्नीवरुणौ स्विष्टकृतौ यजतीति स्विष्टकृच्छब्दलक्षिते स्विष्टकृत्वविशिष्टाग्निकार्ये ऽग्निवरुणयोर्विधौ विशिष्टस्थानापत्तेरस्विष्टकृच्छब्दकं वचनं कार्यमिति पूर्वपक्षिते यजिना प्राकृतस्विष्टकृद्यागमेवोद्दिश्याग्नीवरुणयोर्विधावेकविशेष्यस्थानापत्तिरेव द्वयांरिति विशेषणं प्राप्तमेवानूद्यते स्विष्टकृतावितीत्युक्तं दशमे । ईदृगसङ्कीर्णोदाहरणादेवानेकार्थविधिरल्पार्थविधानेनेत्यनेनागतार्थता । ३४ ।<br> <span class="pgm">[p.144]</span> </div>
+  <div class="tr"><p>〔三十〕同様に、制限規定によって、新規規定が取り消される。たとえば、「低声に、ヤジュスによって」というのは、ニガダについては新規規定になってしまうので、ほかのヤジュスについて、制限規定だけが認められている。</p><p>〔三十一〕同様に、まさに制限規定によって、除外規定が取り消される。たとえば、「時期に妻に近づくべし」。</p><p>〔三十二〕同様に、マントラの順序によって、ブラーフマナの順序が取り消される。「しかし、矛盾があるとき、マントラによってあるであろう」と述べられているとおりである。</p><p>〔三十三〕同様に、発生〔の規定〕で教えられたものによって、発生した〔行為〕に教えられたものが取り消される。たとえば、アーミクシャーによって、ホエーが。</p><p>〔三十四〕同様に、再言によって、規定であることが〔取り消される〕。</p><p>たとえば、終わりの沐浴で、「スヴィシュタクリットであるアグニとヴァルナとを祭る」とある。「『スヴィシュタクリット』の語によって間接表示された、スヴィシュタクリットであることに限定されたアグニの役目について、アグニとヴァルナとを規定するなら、限定されたものの場所に入るので、『スヴィシュタクリット』の語のない言葉を〔マントラに〕用いるべきである」と前主張が立てられたとき、〔定説が述べられる〕。「祭る」によって、基本祭のスヴィシュタクリットの祭式だけを主題として、アグニとヴァルナとを規定するとき、二神が、限定されるもの一つだけの場所に入る。だから、「スヴィシュタクリットである二神」という限定要素は、すでに得られたものとして、再言されるだけである、と第十〔課〕に述べられている。</p><p>このような混じりけのない用例があるからこそ、「多くの意味の規定が、少ない意味の規定によって」というこれで、すでに済んだことにはならない。</p></div><div class="exp"><span class="lbl">解説</span><p>底本「vidhitvaṃ vidhyantargatiḥ」は意味が取りにくく、前後の形式に合わせて「vidhitvaṃ bādhyate」と解した（試読）。</p></div>
+</div>
+<h3 class="sub-h" id="h4-11"><span class="snum">4.11</span>意義説明・再許可によるもの</h3>
+<div class="mula" id="b26">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-4" target="_blank" rel="noopener">科段 2.10.3.5.4↗</a><span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">तथार्थवादत्वेन विधित्वं बाध्यते । अर्थवादायोगाद्धि विधिरुक्त उपरि हि देवेभ्यो धारयतीति । यथा “विष्णुरुपांशु यष्टव्य” इत्यादौ । ३५ ।<br>तथा प्रतिप्रसवविधिना नियमविधिर्बाध्यते । यथा घृते श्रपयतीति श्रपणप्रतिप्रसवस्य घृतनियमस्य चैकत्र वाक्ये कर्तुमशक्यत्वात्पूर्वेणोत्तरबाधे उत्पत्तिवाक्यप्राप्तघृतानुवाद इत्युक्तं दशमद्वितीयपादाद्ये । ३६ ।<br>तथा प्रतिप्रसवविधिना अपूर्वविधिरपि बाध्यते । यथा “पूषा प्रपिष्टभाग” इति पेषणस्य चरौ प्रतिप्रसवेन पशौ पुरोडाशे चापूर्वविधिः । ३७ ।</div>
+  <div class="tr"><p>〔三十五〕同様に、意義説明であることによって、規定であることが取り消される。意義説明であることが妥当でないからこそ、「上には、神々のために保つ」というのは、規定であると述べられているのである。たとえば、「ヴィシュヌは低声に祭られるべきである」などにおいて。</p><p>〔三十六〕同様に、再許可の規定によって、制限規定が取り消される。たとえば、「バター油で煮る」において、煮ることの再許可と、バター油の制限とを、一つの文でなすことはできないので、前者によって後者が取り消されるとき、発生の文によって得られたバター油の再言である、と第十〔課〕の第二章の初めに述べられている。</p><p>〔三十七〕同様に、再許可の規定によって、新規規定も取り消される。たとえば、「プーシャンは、挽かれた分け前をもつ」において、粥については挽くことの再許可であるから、獣と祭餅とについての新規規定が〔取り消される〕。</p></div>
+</div>
+<h3 class="sub-h" id="h4-12"><span class="snum">4.12</span>ヴェーダと世俗、神格を示す手段の間</h3>
+<div class="mula" id="b27">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-5" target="_blank" rel="noopener">科段 2.10.3.5.5↗</a><span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">तथा वैदिकत्वसामान्योपस्थितेनावैदिकं बाध्यते । यथा ऽऽश्वप्रतिग्रहेष्टेर्निमित्तं वैदिकं दानं न लौकिकम् । ३८ । तथा ऽनपेक्षितविधिरपेक्षितविधिना बाध्यते । यथा सोमवमनेष्टिर्वैदिकसोमस्य वमने न तु लौकिकस्य । ३९ । तथा देवताविधौ तद्धितेन चतुर्थी बाध्यते । यथा वैश्वदेवीति तद्धितेनामिक्षाया विश्वैर्देवैः सम्बन्धं बोधयता वाजिभ्य इति चतुर्थी वाजिनस्य विश्वैर्देवैः सम्बन्धं बोधयन्ती । ४० । तथा तद्धितेनैव मन्त्रवर्णो बाध्यते । यथा पात्नीवतं गृह्णातीति तद्धितेन निरपेक्षस्य पत्नीवतो देवतात्वं बोधयता अग्ना इ पत्नीवन्नित्याध्वर्यवमन्त्रवर्णस्त्वष्टुर्देवतात्वप्रापकः । ४१ । तथा तद्धितेन द्वितीया बाध्यते मृग्यमुदाहरणम् । ४२ । तथा चतुर्थ्या मन्त्रवर्णो बाध्यते । यथा सोमेश्वरमते ऽग्निहोत्रे “यदग्नये च प्रजापतये च सायं जुहोती”ति चतुर्थ्या केवलस्याग्नेर्देवतात्वप्रापिकया ऽग्निर्ज्योतिरिति मन्त्रवर्णो ज्योतिष्ट्वविशिष्टस्याग्नेर्देवतात्वप्रापकः । ४३ ।<br>तथा चतुर्थ्यैव द्वितीयापि बाध्यते । मृग्यमुदाहरणम् । ४४ । तथा मन्त्रवर्णेन द्वितीया बाध्यते । यथोपांशुयाजे ऽग्नीषोमीययाज्यामन्त्रवर्णेन तावब्रूतामाज्यस्यैव नाविति द्वितीयया । ४५ । तथा प्रतिनिधिनियमेन द्रव्यनियमविधिर्बाध्यते । यथा प्रतीकेषु । ४६ ।<br>तथा प्रतिनिधिनियमेनैवाभावे विधिरपि बाध्यते । यथा पूतीकेष्वेव । ४७ ।</div>
+  <div class="tr"><p>〔三十八〕同様に、ヴェーダのものであることの共通性によって思い起こされたものによって、ヴェーダのものでないものが取り消される。たとえば、馬を受け取ることのイシュティの契機は、ヴェーダの布施であって、世間の布施ではない。</p><p>〔三十九〕同様に、期待されないものの規定が、期待されるものの規定によって取り消される。たとえば、ソーマを吐いたときのイシュティは、ヴェーダのソーマを吐いたときのものであって、世間の〔ソーマ〕を吐いたときのものではない。</p><p>〔四十〕同様に、神格の規定について、タッディタ接辞によって、第四格が取り消される。たとえば、「ヴィシュヴェーデーヴァたちへの」という、アーミクシャーとヴィシュヴェーデーヴァたちとの結びつきを知らせるタッディタ接辞によって、「駿馬たちに」という、ホエーとヴィシュヴェーデーヴァたちとの結びつきを知らせる第四格が。</p><p>〔四十一〕同様に、まさにタッディタ接辞によって、マントラの語が取り消される。たとえば、「妻をもつ者への〔杯〕を汲む」という、ほかに依らない「妻をもつ者」が神格であることを知らせるタッディタ接辞によって、「アグニよ、妻をもつ者よ」という、トヴァシュトリが神格であることを得させる、アドヴァリユのマントラの語が。</p><p>〔四十二〕同様に、タッディタ接辞によって、第二格が取り消される。用例は探すべきである。</p><p>〔四十三〕同様に、第四格によって、マントラの語が取り消される。たとえば、ソーメーシュヴァラの説では、アグニホートラにおいて、「アグニのために、またプラジャーパティのために、夕に献供する」という、単なるアグニが神格であることを得させる第四格によって、「アグニは光である」という、光であることに限定されたアグニが神格であることを得させるマントラの語が。</p><p>〔四十四〕同様に、まさに第四格によって、第二格も取り消される。用例は探すべきである。</p><p>〔四十五〕同様に、マントラの語によって、第二格が取り消される。たとえば、低声祭において、アグニとソーマへの献供の詩節のマントラの語によって、「その二神は言った。『まさにアージヤを、我ら二人に』」という第二格によって〔示されるもの〕が。</p><p>〔四十六〕同様に、代用物の制限によって、物体の制限の規定が取り消される。たとえば、プーティーカ草において。</p><p>〔四十七〕同様に、まさに代用物の制限によって、欠如のときの規定も取り消される。たとえば、まさにプーティーカ草において。</p></div><div class="exp"><span class="lbl">解説</span><p>プーティーカは「ソーマが得られないなら、プーティーカを搾るべし」とされる草。〔四十五〕の「第二格」は底本のままでは「第二格によって」とあり、例の構成は試読である。底本「pratīkeṣu」は「pūtīkeṣu」と読んだ。</p></div>
+</div>
+<h3 class="sub-h" id="h4-13"><span class="snum">4.13</span>引き継ぎは補充を取り消す（四十八番）</h3>
+<div class="mula" id="b28">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-6" target="_blank" rel="noopener">科段 2.10.3.5.6↗</a><span class="pgref">p.144</span></span>
+  <div class="src deva" lang="sa">तथा ऽनुषङ्गेणाध्याहारो बाध्यते । यथा “याते अग्ने रजाशये”त्यादौ । ४८ ।<br> <span class="pgm">[p.145]</span> </div>
+  <div class="tr"><p>〔四十八〕同様に、引き継ぎ（anuṣaṅga）によって、補充（adhyāhāra）が取り消される。たとえば、「アグニよ、汝の、銀に宿る〔身〕は」などにおいて。</p></div><div class="exp"><span class="lbl">解説</span><p>「アグニよ、汝の、鉄に宿る身は…」に続く「銀に宿る」「金に宿る」には述部がない。新しい語を補うのではなく、初めの文にある語を引き継いで読む（JS 2.1.48）。</p></div>
+</div>
+<h3 class="sub-h" id="h4-14"><span class="snum">4.14</span>慣用と語源の間：<i>rathakāra</i> と <i>prokṣaṇī</i>、普遍の表示と準備という根拠</h3>
+<div class="mula" id="b29">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-7" target="_blank" rel="noopener">科段 2.10.3.5.7↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">तथा कॢप्तया रूढ्या योगो बाध्यते । यथा रथकार इति । ४९ । तथा अन्यत्र योगेन रूढिर्बाध्यते यथा प्रोक्षणीशब्दे । ५० । तथा कॢप्तजातिवाचित्वेन संस्कारनिमित्तत्वं बाध्यते । यथा बर्हिराज्यपुरोडाशादौ । ५१ । तथा कॢप्तयोगेन संस्कारनिमित्तत्वं बाध्यते यथा प्रोक्षणीशब्द एव । ५२ ।</div>
+  <div class="tr"><p>〔四十九〕同様に、すでに成り立った慣用によって、語源が取り消される。たとえば、「ラタカーラ」（車作り）である。</p><p>〔五十〕同様に、ほかのところでは、語源によって、慣用が取り消される。たとえば、「プロークシャニー」（振りかけ水）の語において。</p><p>〔五十一〕同様に、普遍を述べることが成り立っていることによって、浄化を〔語の使用の〕契機とすることが取り消される。たとえば、「敷き草」「アージヤ」「祭餅」などにおいて。</p><p>〔五十二〕同様に、成り立った語源によって、浄化を契機とすることが取り消される。たとえば、同じ「プロークシャニー」の語において。</p></div><div class="exp"><span class="lbl">解説</span><p>「ラタカーラ」は、車を作る人すべてではなく、特定の生まれの人々を指す慣用の語とされる（JS 6.1）。敷き草などは、マントラで浄められたものだけでなく、その種類の草一般を指す（JS 1.4）。</p></div>
+</div>
+<h3 class="sub-h" id="h4-15"><span class="snum">4.15</span>名称と従属要素の規定の間</h3>
+<div class="mula" id="b30">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-8" target="_blank" rel="noopener">科段 2.10.3.5.8↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">तथा यौगिकप्रसजद्वाक्यभेदतत्प्रख्यतद्व्यपदेशेषु नामधेयत्वेन गुणविधित्वं बाध्यते । निरूढेषु तु गुणविधित्वेनैव नामधेयत्वं बाध्यते सोमादिषु ।</div>
+  <div class="tr"><p>同様に、語源どおりの意味の語、文分裂に陥るもの、それを告げる別の教えのあるもの、それに喩えられるものにおいて、名称であることによって、性質の規定であることが取り消される。〔五十三〜五十六〕一方、定着した語においては、まさに性質の規定であることによって、名称であることが取り消される。「ソーマ」などにおいて。〔五十七〕</p></div><div class="exp"><span class="lbl">解説</span><p>名称であることを決める四つの根拠（JS 1.4）は、ウドビッド（所有の意味の間接表示を避ける）、チトラー（文分裂を避ける）、アグニホートラ（別の教えがある）、シュエーナ＝鷹（喩え）で示される。</p></div>
+</div>
+<h3 class="sub-h" id="h4-16"><span class="snum">4.16</span>集計：未出の取り消し百七十六種。既出と合わせて「二百四十二種」とするが、数は合わない</h3>
+<div class="mula" id="b31">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-5-9" target="_blank" rel="noopener">科段 2.10.3.5.9↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">एते पञ्च बाधभेदा द्विपञ्चाशद्भिः सह सप्तपञ्चाशदप्राप्तबाधभेदाः पूर्वोक्तैरेकोनविंशत्यधिकशतसंख्यैरप्राप्तबाधभेदैः सह षट्सप्तत्यधिकं शतमप्राप्तबाधभेदाः सिद्धाः ॥ १७६ ॥ तथा पूर्वोक्ताः षट्षष्ट्यधिकं शतं प्राप्तबाधभेदा, एते च षट्सप्तत्यधिकं शतमप्राप्तबाधभेदा मिलित्वा शतद्वयं द्विचत्वारिंशच्च बाधभेदा भवन्ति ॥ २४२ ॥</div>
+  <div class="tr"><p>この五つの、取り消しの区分は、五十二とともに、五十七の、未出のものの取り消しの区分である。前に述べた、百十九の数の、未出のものの取り消しの区分とともに、百七十六の、未出のものの取り消しの区分として成り立つ。176。</p><p>同様に、前に述べた、百六十六の、既出のものの取り消しの区分と、この、百七十六の、未出のものの取り消しの区分とを合わせて、二百四十二の、取り消しの区分となる。242。</p></div><div class="exp"><span class="lbl">解説</span><p>合計は合わない。底本の「百六十六」を足せば 342、前に出た「七十六」（第9冊）なら 252 になる。二百四十二に合うのは、既出のものを「六十六」としたときだけである。後の「四百八十四」（242の二倍）はこの数を受けているので、著者または写本は 242 を正しい数として計算を続けている。</p><div class="tbl"><table><tr><th>種</th><th>未出のものの取り消し</th><th>数（累計）</th></tr><tr><td>一</td><td>世間の認識根拠</td><td>25（25）</td></tr><tr><td>二</td><td>明言・徴証など、異なる種類の間</td><td>30（55）</td></tr><tr><td>三</td><td>明言・徴証など、同じ種類の間</td><td>7（62）</td></tr><tr><td>四</td><td>順序の根拠の間</td><td>16（78）</td></tr><tr><td>五</td><td>天啓・スムリティ・良俗の間</td><td>5（83）</td></tr><tr><td>六</td><td>スムリティどうし・良俗どうし</td><td>6（89）</td></tr><tr><td>七</td><td>スムリティの根となる根拠による</td><td>30（119）</td></tr><tr><td>八</td><td>そのほかの原則による</td><td>57（176）</td></tr></table></div></div>
+</div>
+</section>
+<section id="s5" class="wrap">
+  <div class="sec-head"><span class="sec-no">5</span><h2>強弱の逆転と、取り消しの総数</h2><span class="sub"><span class="ia" lang="sa">एतेषामपि च सर्वेषां</span> <span class="pg">pp.145–147</span></span></div>
+<h3 class="sub-h" id="h5-1"><span class="snum">5.1</span>原則：上位の根拠が無意味になるときは逆に取り消される（四百八十四種）</h3>
+<div class="mula" id="b32">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-1" target="_blank" rel="noopener">科段 2.10.3.6.1↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">एतेषामपि च सर्वेषां बाधभेदानामानर्थक्यप्रतीघाते विपरीतो बाधो भवति । तेन सर्वे ऽपि द्वैगुण्यमापन्नाः सन्तश्चत्वारि शतानि चतुरशीतिश्च सम्भाव्यन्ते ।</div>
+  <div class="tr"><p>そして、これらすべての、取り消しの区分についても、無意味であることに打ち負かされるときには、逆の取り消しがある。だから、すべてが二倍になって、四百八十四がありうる。</p></div>
+</div>
+<h3 class="sub-h" id="h5-2"><span class="snum">5.2</span>例：打穀の明言と文脈、Śyena という名称の派生的意味</h3>
+<div class="mula" id="b33">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-2" target="_blank" rel="noopener">科段 2.10.3.6.2↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">तद्यथा “व्रीहीनवहन्ती”त्यत्र व्रीहिमात्रावघातप्रापिका श्रुतिः, प्रकरणेन बाध्यते । एवं तत्रैव लक्षणया मुख्यवृत्तिरपि । श्येनादौ चोपमानानर्थक्याद् गौण्या मत्वर्थलक्षणा बाध्यते ।</div>
+  <div class="tr"><p>すなわち、「米を搗く」というここでは、米だけの搗くことを得させる明言が、文脈によって取り消される。同様に、まさにそこで、間接表示によって、主な働きも。また、「鷹」などにおいて、比喩が無意味になるので、派生的な働きによって、所有の意味の間接表示が取り消される。</p></div><div class="exp"><span class="lbl">解説</span><p>「米」を文字どおりに取れば、すべての米を搗くことになって無意味なので、文脈によって「いまの祭式の新得力の手段となる米」に限られる。</p></div>
+</div>
+<h3 class="sub-h" id="h5-3"><span class="snum">5.3</span>第二課の根拠にも及ぶ：月の出の贖罪祭における祭祀行為の区別</h3>
+<div class="mula" id="b34">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-3" target="_blank" rel="noopener">科段 2.10.3.6.3↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">न केवलं तार्तीयप्रमाणमेवानर्थक्यप्रतीघातेन बाध्यते । किं तु द्वैतीयकमपि यथा ऽभ्युदितेष्टौ ये स्थविष्ठा ये ऽणिष्ठा इत्यनयोर्वाक्ययोरनेकार्थोपादानाद्वाक्यभेदापत्तेर्गुणेन कर्मभेदस्य प्रसक्तस्य सह श्रपयतीति विध्यानर्थक्याद् बाधः</div>
+  <div class="tr"><p>第三〔課〕の認識根拠だけが、無意味であることに打ち負かされて取り消されるのではない。そうではなく、第二〔課〕のものも。たとえば、昇月祭において、「最も粗いもの」「最も細かいもの」という、この二つの文では、多くの意味を取り入れるので、文分裂に陥るから、性質による行為の区別が及ぶが、「ともに煮る」という規定が無意味になるので、取り消される。</p></div><div class="exp"><span class="lbl">解説</span><p>第8冊の昇月祭の論題を参照。</p></div>
+</div>
+<h3 class="sub-h" id="h5-4"><span class="snum">5.4</span>無意味にならない場合にも、下位の根拠が上位を取り消す</h3>
+<div class="mula" id="b35">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4" target="_blank" rel="noopener">科段 2.10.3.6.4↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">श्रुत्यादीनां चानर्थक्याभावे ऽप्युत्तरोत्तरेणान्यथानुपपत्त्यादिसहकृतेन पूर्वस्य पूर्वस्य बाधो भवति । तत्सोदाहरणं प्रपञ्चयामः ।</div>
+  <div class="tr"><p>また、明言などについては、無意味であることがなくても、ほかの仕方では成り立たないことなどに伴われた、後のもの、後のものによって、前のもの、前のものの取り消しがある。それを、用例とともに展開しよう。</p></div>
+</div>
+<h3 class="sub-h" id="h5-5"><span class="snum">5.5</span>徴証が明言を取り消す：匙と小刀による切り分け</h3>
+<div class="mula" id="b36">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-1" target="_blank" rel="noopener">科段 2.10.3.6.4.1↗</a><span class="pgref">p.145</span></span>
+  <div class="src deva" lang="sa">तद्यथा लिङ्गेन श्रुतिबाधे तावत्स्रुवेणावद्यति स्वधितिना ऽवद्यतीति स्रुवादिरेकः शेषः श्रुत्या द्रवावदाने इतरावदाने वानेकत्र शेषिणि प्राप्तो लिङ्गेन द्रवावदान एव नियमनात् शेष्यन्तरे बाध्यते । तथैकस्मिन्शेषिणि द्रवावदानादौ श्रुत्यैव स्रुवः करणान्तरं चानेकशेषः प्राप्तस्तत्र लिङ्गेन स्रुवमेव नियच्छता करणान्तरं श्रौतमपि बाध्यते</div>
+  <div class="tr"><p>すなわち、まず、徴証による明言の取り消しでは、「スルヴァ杓によって切り取る」「小刀によって切り取る」と、スルヴァ杓などの一つの補助要素が、明言によって、液体の切り取りと、ほかのものの切り取りという、多くの主要素に得られるとき、徴証によって、液体の切り取りだけに制限されるので、ほかの主要素については取り消される。</p><p>同様に、液体の切り取りなどの、一つの主要素に、まさに明言によって、スルヴァ杓と、ほかの手段という、多くの補助要素が得られるとき、そこでは、スルヴァ杓だけに制限する徴証によって、ほかの手段は、明言によるものであっても、取り消される。</p></div>
+</div>
+<h3 class="sub-h" id="h5-6"><span class="snum">5.6</span>文が徴証を取り消す：「神の汝を」と <i>Hiraṇyagarbha</i> のマントラ</h3>
+<div class="mula" id="b37">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-2" target="_blank" rel="noopener">科段 2.10.3.6.4.2↗</a><span class="pgref">pp.145–146</span></span>
+  <div class="src deva" lang="sa">वाक्येन लिङ्गबाधे “देवस्य त्वे”ति मन्त्रे सवित्रादिदेवताप्रकाशनसामर्थ्यं तमंशं सवित्रादौ विनियुञ्जानं वाक्येन प्रकृताग्निदेवत्यनिर्वापे विनियुञ्जानेन बाध्यते ।<br> <span class="pgm">[p.146]</span> पशौ च “हिरण्यगर्भः समवर्त्तताग्र” इत्याघारमाघारयतीत्याघारयतेः पूर्वाघारविषयता हिरण्यगर्भमन्त्रलिङ्गादाशङ्क्योत्ताराघारे “इन्द्र ऊर्ध्वो ऽध्वर” इति मन्त्रजन्यनियमादृष्टस्य कॢप्तत्वात्तद्विषयतानिश्चये तत्समभिव्याहारात्मकाद्वाक्याल्लिङ्गं बाध्यत इति दशमे स्थितम् ।</div>
+  <div class="tr"><p>文による徴証の取り消しでは、「神〔サヴィトリ〕の〔促しによって〕、汝を」というマントラで、サヴィトリなどの神格を照らし出す能力は、その部分をサヴィトリなどに配属するが、いま行われている、アグニを神格とする取り出しに配属する文によって、取り消される。</p><p>また、獣祭で、「『黄金の胎児が初めに現れた』と〔唱えて〕アーガーラを注ぐ」というところでは、「黄金の胎児」のマントラの徴証から、「アーガーラを注ぐ」が、前のアーガーラを対象とすると疑ったうえで、後のアーガーラについて、「インドラよ、高き祭式は」というマントラから生じる、制限による未見の〔力〕がすでに成り立っているので、それを対象とすることが確定されるとき、それと一緒に述べられることを本質とする文によって、徴証が取り消される、と第十〔課〕に確立している。</p></div>
+</div>
+<h3 class="sub-h" id="h5-7"><span class="snum">5.7</span>文脈が文を取り消す：Śyena 祭で聖紐を首にかけること</h3>
+<div class="mula" id="b38">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-3" target="_blank" rel="noopener">科段 2.10.3.6.4.3↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">प्रकरणेन वाक्यबाधे श्येने “निवीता ऋत्विजः प्रचरन्ती”ति विहितं निवीतं तार्तीयवेदिबर्हिस्तद्धर्मन्यायेन वाक्यादङ्गप्रधानार्थं प्रसक्तं श्येनप्रकरणात्प्रधानमात्रार्थं भवति । अत एव दशमे तदङ्गेष्वैष्टिकेषु चोदकप्राप्तमुपवीतं भिन्नविषयमिति नारिष्टीयहोमबाधसमुच्चयचिन्ताविषय इति वक्ष्यते ।</div>
+  <div class="tr"><p>文脈による文の取り消しでは、鷹〔祭〕で、「聖紐を首にかけた祭官たちが行う」と命じられた、聖紐を首にかけることは、第三〔課〕の、祭壇と敷き草と、それらの性質との原則によって、文から、補助要素と主要素とのためのものであることが及ぶが、鷹〔祭〕の文脈から、主要素だけのためのものとなる。</p><p>だからこそ、第十〔課〕に、「それの補助要素である、イシュティのものについては、類推適用によって得られた、聖紐を左肩にかけることがあり、対象が異なる。だから、ナーリシュタ献供の、取り消しか併合かの考察の対象ではない」と述べられるであろう。</p></div>
+</div>
+<h3 class="sub-h" id="h5-8"><span class="snum">5.8</span>【反論】疑い：他の補助祭に及ばず、敷草と祭壇の論題とも食い違う</h3>
+<div class="mula" id="b39">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-4" target="_blank" rel="noopener">科段 2.10.3.6.4.4↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">नन्वेवं निवीतमङ्गान्तरे ऽपि न स्यात् किं च तार्त्तीयबर्हिर्वेदिन्यायवैषम्यम् ।</div>
+  <div class="tr"><p>〔反論。〕しかし、そうであれば、聖紐を首にかけることは、ほかの補助要素についても、ないであろう。さらに、第三〔課〕の、敷き草と祭壇の原則と等しくない。</p></div>
+</div>
+<h3 class="sub-h" id="h5-9"><span class="snum">5.9</span>【答え】答え：主祭のためのものが便乗によって補助祭にも役立つ</h3>
+<div class="mula" id="b40">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-5" target="_blank" rel="noopener">科段 2.10.3.6.4.5↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">उच्यते । सौमिकदीक्षादक्षिणवत्प्रधानार्थमेव सत्कर्तृद्वारा प्रयोगाङ्गत्वात्प्रसङ्गादङ्गान्तरेषूपकरिष्यतीति न तदर्थमपि वाक्यमायासनीयम् । प्रधानहविषि तु वेदिबर्हिषोरासादितेनाङ्गहविरासादितं भवतीति तदर्थमपि वाक्यस्य पृथगायासेन भाव्यमिति तार्तीयन्यायवैषम्यमिति ।</div>
+  <div class="tr"><p>〔答えを〕言おう。ソーマ祭の潜斎と布施との場合と同じように、〔聖紐を首にかけることは〕主要素だけのためのものでありながら、行為者を通じて、執行の補助要素であるから、便乗によって、ほかの補助要素をも助けるであろう。だから、文を、そのためのものでもあるとして苦労させるべきではない。</p><p>一方、主要な供物では、それが祭壇と敷き草とに置かれることによって、補助要素の供物が置かれたことにはならない。だから、文は、そのためのものでもあるとして、別に労をとるべきである。だから、第三〔課〕の原則と等しくない、と。</p></div>
+</div>
+<h3 class="sub-h" id="h5-10"><span class="snum">5.10</span>位置が文脈を取り消す：「汝は害するものという名である」のマントラ</h3>
+<div class="mula" id="b41">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-6" target="_blank" rel="noopener">科段 2.10.3.6.4.6↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">क्रमेण प्रकरणबाधे दर्विनामासीति मन्त्रमाग्नेयादिष्वपि विनियुञ्जानं प्रकरणमुपांशुयाजमात्रे विनियुञ्जानेन यथासंख्याम्नानक्रमेण बाध्यते । न चाक्रियात्मको मन्त्रो ऽर्थाभिधानक्रियावेशेन ग्राह्यः । अयं चास्पष्टलिङ्गो ऽस्यार्थस्याभिधायक इत्यज्ञानात्कथं प्रकरणविषय इति बाच्यम् । मिश्रमते उच्चारणावेशेनैव ग्रहणसम्भवात् । अन्यत्प्रकाशे ज्ञेयम् ।</div>
+  <div class="tr"><p>位置による文脈の取り消しでは、「汝は、害するものという名である」というマントラを、アグニへの〔祭餅〕などにも配属する文脈が、低声祭だけに配属する、数どおりに伝えられた順序によって、取り消される。</p><p>そして、「マントラは、行為を本質としないので、意味を表示する行為を伴うものとして取り入れられるべきである。しかし、これは徴証が明らかでないので、『この意味を表示するものである』と知られないから、どうして文脈の対象であろうか」と言うべきではない。ミシュラの説では、唱えること〔という行為〕を伴うことだけによって、取り入れることがありうるからである。ほかのことは、『プラカーシャ』で知るべきである。</p></div><div class="exp"><span class="lbl">解説</span><p>底本「darvināmāsi」は、低声祭の後に唱えるマントラ「dabdhir nāmāsi」（汝は害するものという名である）と読んだ。シャバラの注釈が、同じ「位置」の論題（JS 3.3.12）で「低声祭の位置に dabdhir nāmāsi と伝えられている」と同じ形を引く。マーダヴァ『ジャイミニーヤ・ニヤーヤマーラー・ヴィスタラ』（3.3）も同じマントラを例とし、「dabdhi とは殺傷する武器（ghātakam āyudham）である」と説明する。もとのマントラは『タイッティリーヤ・サンヒター』1.6.2.4 の「dabdhir asy adabdho bhūyāsam amuṃ dabheyam」（汝は害するものである。私は害されず、かの者を害したい）で、1.6.11.6 に「この dabdhi によって神々は阿修羅たちを害した」という説明がある。『プラカーシャ』は著者の『シャーストラ・ディーピカー・プラカーシャ』。</p></div>
+</div>
+<h3 class="sub-h" id="h5-11"><span class="snum">5.11</span>名称が位置を取り消す：祭官の役割（合わせて五百十四種）</h3>
+<div class="mula" id="b42">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-6-4-7" target="_blank" rel="noopener">科段 2.10.3.6.4.7↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">समाख्यया क्रमबाधे ज्योतिष्टोमे वरणोपात्तानामृत्विजां सन्निधानात्सर्वत्राव्यवस्थया कर्तृत्वे प्राप्ते समाख्यया व्यवस्था । एवमेकान्तरितादावपीति पञ्चदशैते ऽपि बाधाः ते ऽपि शेषशेषिभेदाद्द्विगुणास्त्रिंशत्पूर्वैश्चतुरशीत्यधिकशतचतुष्टयसंख्यैः सह चतुर्दशाधिकानि पञ्चशतानि बाधभेदा भवन्ति ॥ ५१४ ॥</div>
+  <div class="tr"><p>名称による位置の取り消しでは、ジョーティシュトーマで、選任によって取り入れられた祭官たちが、近接しているので、どこにおいても割り振りなしに行為者であることが得られるとき、名称によって割り振りがある。</p><p>一つを隔てたものなどについても、同様である。だから、これらも十五の取り消しである。それらも、補助要素と主要素との違いによって二倍となって三十であり、前の、四百八十四の数とともに、五百十四の、取り消しの区分となる。514。</p></div>
+</div>
+<h3 class="sub-h" id="h5-12"><span class="snum">5.12</span>直接のものが推論されたものを取り消す：葦の敷草</h3>
+<div class="mula" id="b43">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-7-1" target="_blank" rel="noopener">科段 2.10.3.7.1↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">तथा प्रत्यक्षैः श्रुत्यादिभिरानुमानिकानां श्रुत्यादीनां बाधः । यथा श्येनादौ “शरमयं बर्हिरि”ति प्रत्यक्षश्रुत्या “बर्हिषि हवींष्यासादयती”त्यानुमानिकश्रुतेः । त इमे पञ्चदश बाधाः । १५ ।</div>
+  <div class="tr"><p>同様に、直接に聞かれる明言などによって、推理された明言などの取り消しがある。たとえば、鷹〔祭〕などにおいて、「敷き草は葦でできている」という、直接に聞かれる明言によって、「敷き草の上に供物を置く」という、推理された明言が。この取り消しは十五である。15。</p></div>
+</div>
+<h3 class="sub-h" id="h5-13"><span class="snum">5.13</span>推論されたものどうし：家畜祭の祭餅祭</h3>
+<div class="mula" id="b44">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-7-2" target="_blank" rel="noopener">科段 2.10.3.7.2↗</a><span class="pgref">p.146</span></span>
+  <div class="src deva" lang="sa">तथा ऽऽनुमानिकैः श्रुत्यादिभिरानुमानिकानां तेषां बाधः । यथा पशावनुमेयैः प्रयाजादिविनियोजकैः श्रुत्यादिभिः पशुपुरोडाशे तद्विनियोजकानामानुमानिकानां श्रुत्यादीनाम् । ते ऽपि पञ्चदश बाधाः ।</div>
+  <div class="tr"><p>同様に、推理された明言などによって、推理されたそれらの取り消しがある。たとえば、獣祭において、推理されるべき、前祭などを配属する明言などによって、獣の祭餅祭において、それらを配属する、推理された明言などが。それらも、十五の取り消しである。</p></div>
+</div>
+<h3 class="sub-h" id="h5-14"><span class="snum">5.14</span>直接の下位の根拠が推論された上位の根拠を取り消す：金の粒（合わせて五百五十九種）</h3>
+<div class="mula" id="b45">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-7-3" target="_blank" rel="noopener">科段 2.10.3.7.3↗</a><span class="pgref">pp.146–147</span></span>
+  <div class="src deva" lang="sa">तथा ऽऽनुमानिकानां श्रुत्यादीनां प्रत्यक्षैर्लिङ्गादिभिर्बाधः । यथा कृष्णलेषु सामर्थ्येन व्रीहीनवहन्तीत्यतिदेशानुमितश्रुतेः । ते <span class="pgm">[p.147]</span> ऽपि पञ्चदश । एवं पञ्चचत्वारिंशद्बाधभेदाः पूर्वोक्तैश्चतुर्दशाधिकपञ्चशतमितैर्बाधभेदैः सह एकोनषष्ट्यधिकं शतपञ्चकं बाधभेदा भवन्ति । ५५९ ।</div>
+  <div class="tr"><p>同様に、推理された明言などが、直接に聞かれる徴証などによって取り消される。たとえば、〔黄金の〕粒において、「米を搗く」という、類推適用によって推理された明言が、能力によって。それらも、十五である。</p><p>このように、四十五の、取り消しの区分は、前に述べた、五百十四の数の、取り消しの区分とともに、五百五十九の、取り消しの区分となる。559。</p></div><div class="exp"><span class="lbl">解説</span><div class="tbl"><table><tr><th>種</th><th>取り消しの全体</th><th>数（累計）</th></tr><tr><td>一</td><td>既出と未出の合計（著者の数）</td><td>242（242）</td></tr><tr><td>二</td><td>無意味になるときの逆転</td><td>242（484）</td></tr><tr><td>三</td><td>後の根拠が前の根拠を取り消すもの</td><td>30（514）</td></tr><tr><td>四</td><td>直接のものが推理されたものを</td><td>15（529）</td></tr><tr><td>五</td><td>推理されたものが推理されたものを</td><td>15（544）</td></tr><tr><td>六</td><td>直接の下位のものが推理された上位のものを</td><td>15（559）</td></tr></table></div></div>
+</div>
+<h3 class="sub-h" id="h5-15"><span class="snum">5.15</span>まとめの偈：その他の取り消しはここに含まれる</h3>
+<div class="mula" id="b46">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-8" target="_blank" rel="noopener">科段 2.10.3.8↗</a><span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">ये के ऽपि तत्र तत्र स्युर्बाधा न्यायसहस्रगाः । तत्रैवान्तर्भवन्तीति न भेदान्तरसम्भवः ॥</div>
+  <div class="tr"><p class=q>あちらこちらに、千もの原則の中に、どのような取り消しがあるとしても、それらはまさにここに含まれる。だから、ほかの区分はありえない。</p></div>
+</div>
+<h3 class="sub-h" id="h5-16"><span class="snum">5.16</span>道理どうしの取り消しは後で述べるという予告（本書には現れない）と奥書</h3>
+<div class="mula" id="b47">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-10-3-9" target="_blank" rel="noopener">科段 2.10.3.9↗</a><span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">प्रमाणानामिव च न्यायानामप्यन्योन्यं तत्र बाध्यबाधकभावो भवति तं वाक्यभेदनिरूपणग्रन्थानन्तरं निरूपयिष्यामः ॥ इति श्रीमत्पदवाक्यप्रमाणपारावारपारीणधुरीणमीमांसाद्वैतसाम्राज्यधुरन्धरश्रीभट्टनारायणात्मजभट्टशङ्करकृते मीमांसाबालप्रकाशे दशमाध्यायार्थसङ्ग्रहः ।</div>
+  <div class="tr"><p>また、認識根拠と同じように、原則についても、互いに、そこで、取り消されるものと取り消すものとの関係がある。それを、文分裂の論究の箇所の次に、論究するであろう。</p><p>以上、語と文と認識根拠の大海の彼岸に達した人々の先頭に立つ、ミーマーンサーと不二一元論の王国の重荷を担う、聖バッタ・ナーラーヤナの子であるバッタ・シャンカラの作った『ミーマーンサー・バーラプラカーシャ』における、第十課の内容の要約〔を終わる〕。</p></div>
+</div>
+</section>
+<section id="s6" class="wrap">
+  <div class="sec-head"><span class="sec-no">6</span><h2>第十一課：一括の定義</h2><span class="sub"><span class="ia" lang="sa">अथैकादशाध्यायार्थः</span> <span class="pg">pp.147–148</span></span></div>
+<h3 class="sub-h" id="h6-1"><span class="snum">6.1</span>「共通」の語の意味と、便乗・引き起こさないこととの区別</h3>
+<div class="mula" id="b48">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-1-1" target="_blank" rel="noopener">科段 2.11.1.1↗</a><span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">अथैकादशाध्यायार्थः । तत्र तन्त्रलक्षणमुक्तमेव, साधारणं भवेत्तन्त्रमिति । अत्र साधारणशब्दो विशेषाग्रहणमाह ततश्च विशेषग्रहणे सति प्रसङ्गाप्रयोजकत्वं भवतः । विशेषाग्रहणे तु तन्त्रं सकृदनुष्ठानमित्यर्थः ।</div>
+  <div class="tr"><p>さて、第十一課の内容である。そこで、一括（tantra）の定義は、「共通のものは、一括であろう」と、まさに述べた。</p><p>ここで、「共通の」という語は、違いが把握されないことを述べる。したがって、違いが把握されるときには、便乗と、引き起こさないものであることとがある。一方、違いが把握されないときには、一括、すなわち一度だけの執行がある、という意味である。</p></div>
+</div>
+<h3 class="sub-h" id="h6-2"><span class="snum">6.2</span>違いを捉える七つの観点：願望・契機・形・数・時・マントラ・行為者</h3>
+<div class="mula" id="b49">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-1-2" target="_blank" rel="noopener">科段 2.11.1.2↗</a><span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">विशेषाग्रहणं च सप्तधा । फलकामनातो निमित्ततो रूपतः संख्यातः कालतो मन्त्रतः कर्तृतश्चेति ।</div>
+  <div class="tr"><p>そして、違いが把握されないことは、七通りである。果報の願望から、契機から、形から、数から、時から、マントラから、行為者から、である。</p></div>
+</div>
+<h3 class="sub-h" id="h6-3"><span class="snum">6.3</span>二つの例（<i>Sānnāyya</i> 祭と前祭）には七つの違いがない</h3>
+<div class="mula" id="b50">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-1-3" target="_blank" rel="noopener">科段 2.11.1.3↗</a><span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">तन्त्रं च प्रधानानामङ्गानां चेति द्विविधम् । यथा सान्नाय्ययागयोः प्रयाजानां च दर्शपूर्णमासयोः । तत्र चोभयत्र पूर्वोक्तं सप्तधा विशेषग्रहणं नास्ति ।</div>
+  <div class="tr"><p>そして一括は、主要素のものと、補助要素のものとの、二種である。たとえば、サーンナーイヤの二つの祭式の、また、新月満月祭における前祭の〔一括〕である。そして、そのどちらにおいても、前に述べた七通りの、違いの把握はない。</p></div>
+</div>
+<h3 class="sub-h" id="h6-4"><span class="snum">6.4</span>願望・契機・形（物体と神格）の違いがない</h3>
+<div class="mula" id="b51">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-1-3-1" target="_blank" rel="noopener">科段 2.11.1.3.1↗</a><span class="pgref">p.147</span></span>
+  <div class="src deva" lang="sa">आद्ये स्वर्गकामनाया द्वितीये करणोपकारकामनाया अविशेषात् न ह्यत्र काम्याग्निहोत्रेण नित्याग्निहोत्रप्रसङ्ग इव कामनातो विशेषग्रहणमस्ति । न चोक्तं तन्त्रोदाहरणद्वये निमित्ततो विशेषग्रहणमस्ति यथा वैश्यनिमित्तकसाप्तदश्येन नित्यपाञ्चदश्यस्य प्रसङ्गसिद्धौ । न च तन्त्रोदाहरणद्वये द्रव्यदेवताख्यरूपतो विशेषग्रहणमस्ति यथा पाशुकैः पृषदाज्येनानुयाजान्यजतीति पृषदाज्यद्रव्यकैरनुयाजैः केवलाज्यद्रव्यकाणामनुयाजानां पौरोडाशिकानां प्रसङ्गसिद्धौ ।</div>
+  <div class="tr"><p>第一のものでは、天界の願望について、第二のものでは、手段を助けることの願望について、違いがないからである。ここには、願望によるアグニホートラによって、常なるアグニホートラの便乗があるときのような、願望からの違いの把握はないからである。</p><p>また、述べた二つの、一括の用例には、契機からの違いの把握もない。ヴァイシャを契機とする十七という数によって、常なる十五という数の便乗が成り立つときのようではない。</p><p>また、二つの、一括の用例には、物体と神格と名づけられる形からの、違いの把握もない。獣祭の、「まだらのアージヤによって、後祭を祭る」という、まだらのアージヤを物体とする後祭によって、祭餅の、アージヤだけを物体とする後祭の、便乗が成り立つときのようではない。</p></div>
+</div>
+<h3 class="sub-h" id="h6-5"><span class="snum">6.5</span>数・時・マントラ・行為者の違いがない</h3>
+<div class="mula" id="b52">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-1-3-2" target="_blank" rel="noopener">科段 2.11.1.3.2↗</a><span class="pgref">pp.147–148</span></span>
+  <div class="src deva" lang="sa">नापि पूर्वोक्ततन्त्रोदाहरणद्वये संख्यातः कालतो वा विशेषग्रहणमस्ति यथा पाशुकैः “प्रयाजैस्तिष्ठन्तं पशुं प्रयजन्ती”ति तिष्ठतिपशावपकृष्यमाणैरेकादश प्रयाजान्यजतीत्येकादश <span class="pgm">[p.148]</span> संख्याकैश्च पौरोडाशिकानामासन्नेषु हविःषु प्रयजन्तीति हविरासादनोत्तरकालविहितानां पञ्चसंख्यानां चातिदेशिकानां प्रयाजानां प्रसङ्गसिद्धौ । न च प्रागुक्ततन्त्रोदाहरणद्वये मन्त्रतः कर्तृतो वा विशेषग्रहणमस्ति यथा सवनीयपशौ मैत्रावरुणकर्तृकाग्निमद्यहोतारमवृणीतायं सुतासुती यजमान इत्यग्नीषोमीयादनतिदिष्टात्सूक्तवाकप्रैषात्तन्त्रिणि सवनीयहविरङ्गानां मैत्रावरुणरहितानां प्रसङ्गोपकारित्वे । तदुक्तं द्वादशे । पशुसवनीयेषु विकल्पः स्यादित्यत्र ।</div>
+  <div class="tr"><p>また、前に述べた二つの、一括の用例には、数から、あるいは時からの、違いの把握もない。獣祭の、「前祭によって、立っている獣を祭る」と、獣が立っているときに前送され、また「十一の前祭を祭る」と、十一の数をもつ〔前祭〕によって、祭餅の、「供物が置かれたとき、前祭を祭る」と、供物を置いた後の時に命じられ、五つの数をもつ、類推適用された前祭の、便乗が成り立つときのようではない。</p><p>また、前に述べた二つの、一括の用例には、マントラから、あるいは行為者からの、違いの把握もない。搾りの日の獣祭において、マイトラーヴァルナが行う、「今日、この搾る祭主は、アグニをホートリに選んだ」という、アグニとソーマへの〔獣祭〕から類推適用されたのでない、スークタヴァーカの指図によって、仕方を担うもの（獣祭）において、マイトラーヴァルナのいない、搾りの日の供物の補助要素が、便乗によって助けられるときのようではない。</p><p>そのことは、第十二〔課〕の、「獣祭と、搾りの日の〔供物〕とにおいては、任意選択があるであろう」というところに述べられている。</p></div><div class="exp"><span class="lbl">解説</span><p>指図のマントラの引用は底本の字が乱れ（sutāsutī）、訳は試読である。</p></div>
+</div>
+<h3 class="sub-h" id="h6-6"><span class="snum">6.6</span>【答え】まとめ：違いが捉えられなければ一括、捉えられれば便乗</h3>
+<div class="mula" id="b53">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-1-3-3" target="_blank" rel="noopener">科段 2.11.1.3.3↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">तस्मात्सप्तधा विशेषाग्रहणे तन्त्रम्भवतीति सिद्धम् । सप्तधा च विशेषग्रहणे प्रसङ्गो भवतीत्यपि सिद्धम् । तत्र च प्रसङ्गात्सप्तविधान्युदाहरणान्यप्युक्तानि ।</div>
+  <div class="tr"><p>だから、七通りに、違いが把握されないとき、一括がある、と成り立つ。また、七通りに、違いが把握されるとき、便乗がある、とも成り立つ。そしてそこでは、便乗についての、七種の用例も述べられた。</p></div><div class="exp"><span class="lbl">解説</span><div class="tbl"><table><tr><th>種</th><th>違いの観点</th><th>便乗の例（違いが把握される場合）</th></tr><tr><td>一</td><td>願望</td><td>願望のアグニホートラが常なるアグニホートラを兼ねる</td></tr><tr><td>二</td><td>契機</td><td>ヴァイシャの十七が常なる十五を兼ねる</td></tr><tr><td>三</td><td>形</td><td>まだらのアージヤの後祭がアージヤの後祭を兼ねる</td></tr><tr><td>四</td><td>数</td><td>獣祭の十一の前祭が祭餅祭の五つの前祭を兼ねる</td></tr><tr><td>五</td><td>時</td><td>獣が立つときの前祭が、供物を置いた後の前祭を兼ねる</td></tr><tr><td>六</td><td>マントラ</td><td>獣祭の指図が、搾りの日の供物にも役立つ</td></tr><tr><td>七</td><td>行為者</td><td>マイトラーヴァルナの指図が、その祭官のいない供物にも役立つ</td></tr></table></div></div>
+</div>
+</section>
+<section id="s7" class="wrap">
+  <div class="sec-head"><span class="sec-no">7</span><h2>一括の三類八種</h2><span class="sub"><span class="ia" lang="sa">तच्च तन्त्रं त्रिविधम्</span> <span class="pg">pp.148–149</span></span></div>
+<h3 class="sub-h" id="h7-1"><span class="snum">7.1</span>一括の三類八種</h3>
+<div class="mula" id="b54">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2" target="_blank" rel="noopener">科段 2.11.2↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">तच्च तन्त्रं त्रिविधम् । तत्र द्विविधमुक्तं प्रधानतन्त्रमङ्गतन्त्रं च प्रधानाङ्गतन्त्रं च तृतीयम् ।</div>
+  <div class="tr"><p>そして、その一括は、三種である。そのうち、二種は述べられた。主要素の一括と、補助要素の一括とである。そして、主要素と補助要素との一括が、第三である。</p></div>
+</div>
+<h3 class="sub-h" id="h7-2"><span class="snum">7.2</span>天啓の例：<i>Sānnāyya</i> 祭、火災の際の祭式</h3>
+<div class="mula" id="b55">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-1-1" target="_blank" rel="noopener">科段 2.11.2.1.1↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">प्रधानतन्त्रमपि त्रिविधम् । प्रकृत्योर्विकृत्योः प्रकृतिविकृत्योश्च । तत्र प्रकृत्योर्यथा सान्नाय्ययोरित्युक्तम् । द्वितीयं यथा । आहिताग्नेर्युगपदनेकगृहदाहादौ क्षामवत्यादीनाम् । तृतीयभेदे श्रौतमुदाहरणं मृग्यम् ।</div>
+  <div class="tr"><p>主要素の一括も、三種である。二つの基本祭の、二つの派生祭の、また、基本祭と派生祭との〔一括〕である。</p><p>そのうち、二つの基本祭の〔一括〕は、サーンナーイヤの二つの祭式のように、と述べられた。第二のものは、たとえば、火を設置した者に、同時に、多くの家が焼けることなどがあったときの、クシャーマヴァティー〔祭〕などのものである。第三の区分については、天啓の用例は探すべきである。</p></div><div class="exp"><span class="lbl">解説</span><p>クシャーマヴァティー祭は、火事などのとき、「焼き尽くす者アグニ」に祭餅を供える償いの祭式。</p></div>
+</div>
+<h3 class="sub-h" id="h7-3"><span class="snum">7.3</span>基本祭と派生祭の例はスムリティから：同じ日に重なる祖霊祭（Hemādri）</h3>
+<div class="mula" id="b56">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-1-2" target="_blank" rel="noopener">科段 2.11.2.1.2↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">स्मार्ते तु हेमाद्रिणोक्तम् । अमावास्याव्यतीपातश्राद्धादीनामेकदिनकर्तव्यत्वापत्ताविति ।</div>
+  <div class="tr"><p>一方、スムリティのものでは、ヘーマードリが〔用例を〕述べている。新月の日と、ヴィヤティーパータの日などの祖霊祭が、一日のうちになされるべきことになった場合である、と。</p></div><div class="exp"><span class="lbl">解説</span><p>ヴィヤティーパータは、太陽と月の位置によって定まる特別の時。ヘーマードリは『チャトゥルヴァルガ・チンターマニ』の著者（十三世紀）。</p></div>
+</div>
+<h3 class="sub-h" id="h7-4"><span class="snum">7.4</span>定められたものどうし：新月祭の前祭</h3>
+<div class="mula" id="b57">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-2-1" target="_blank" rel="noopener">科段 2.11.2.2.1↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">अङ्गतन्त्रमपि त्रेधा । उपदिष्टानामेवाङ्गानामन्योन्यम् । यथोदाहृतं दर्शाङ्गानां प्रयाजानाम् ।</div>
+  <div class="tr"><p>補助要素の一括も、三通りである。教示された補助要素だけの、互いの〔一括〕。用例を挙げたとおり、新月祭の補助要素である、前祭のものである。</p></div>
+</div>
+<h3 class="sub-h" id="h7-5"><span class="snum">7.5</span>定められたものと類推適用されたもの：祭柱</h3>
+<div class="mula" id="b58">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-2-2" target="_blank" rel="noopener">科段 2.11.2.2.2↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">उपदिष्टातिदिष्टयोरन्योन्यं यथा “दीक्षासु यूपं छिनत्ती”त्यपकृष्यमाणस्याग्नीषोमीये उपदिष्टस्य सवनीये चातिदिष्टस्य यूपस्य तत्संस्काराणां चान्योन्यम् ।</div>
+  <div class="tr"><p>教示されたものと、類推適用されたものとの、互いの〔一括〕。たとえば、「潜斎の日々に、祭柱を切る」と前送され、アグニとソーマへの〔獣祭〕に教示され、また、搾りの日の〔獣祭〕に類推適用された祭柱の、また、それを浄化することの、互いの〔一括〕である。</p></div>
+</div>
+<h3 class="sub-h" id="h7-6"><span class="snum">7.6</span>類推適用されたものどうし：Varuṇapraghāsa の前祭</h3>
+<div class="mula" id="b59">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-2-3" target="_blank" rel="noopener">科段 2.11.2.2.3↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">अतिदिष्टानामेवान्योन्यं यथा वरुणप्रघासेषु उत्तरे विहारे ऽष्टसु हविःषु अतिदिष्टानां प्रयाजानां तन्त्रम् ।</div>
+  <div class="tr"><p>類推適用されたものだけの、互いの〔一括〕。たとえば、ヴァルナプラガーサ祭において、北の祭場で、八つの供物に類推適用された、前祭の一括である。</p></div>
+</div>
+<h3 class="sub-h" id="h7-7"><span class="snum">7.7</span>主祭と補助祭の一括：二種</h3>
+<div class="mula" id="b60">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-3" target="_blank" rel="noopener">科段 2.11.2.3↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">प्रधानाङ्गतन्त्रं तु द्वेधा ।</div>
+  <div class="tr"><p>一方、主要素と補助要素との一括は、二通りである。</p></div>
+</div>
+<h3 class="sub-h" id="h7-8"><span class="snum">7.8</span>基本祭・派生祭の主祭と、贖罪のための補助祭</h3>
+<div class="mula" id="b61">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-3-1" target="_blank" rel="noopener">科段 2.11.2.3.1↗</a><span class="pgref">p.148</span></span>
+  <div class="src deva" lang="sa">प्रकृतिप्रधानस्य स्वाङ्गविकृत्या सह तन्त्रं यथा “यस्योभयं हविरार्तिमार्छेदैन्द्रं पञ्चशरावमोदनं निर्वपेदि”ति सान्नाय्ययागाङ्गभूतया ऽग्नेययागविकृतिभूतयेष्ट्या सह सान्नाय्ययागस्य तन्त्रम् । तथा विकृतिप्रधानस्य स्वाङ्गविकृत्या तन्त्रं यथा ऐन्द्रस्यामिक्षायागस्य प्रधानभूतस्यामिक्षार्तावतिदिष्टेन तदङ्गभूतेन विकृतिरूपेण सान्नाय्यहविरार्तिनिमित्तकैन्द्रपञ्चशरावयागेन सह तन्त्रम् ।</div>
+  <div class="tr"><p>基本祭の主要素の、自らの補助要素である派生祭との一括。たとえば、「その者の両方の供物が災いに遭うなら、インドラへの、五つの皿の米飯を供えるべし」という、サーンナーイヤの祭式の補助要素であり、アグニへの〔祭餅〕の祭式の派生祭であるイシュティと、サーンナーイヤの祭式との一括である。</p><p>同様に、派生祭の主要素の、自らの補助要素である派生祭との一括。たとえば、主要素である、インドラへのアーミクシャーの祭式の、アーミクシャーが災いに遭ったとき、類推適用され、それの補助要素であり、派生祭の形をとる、サーンナーイヤの供物の災いを契機とする、インドラへの、五つの皿の〔米飯の〕祭式との一括である。</p></div>
+</div>
+<h3 class="sub-h" id="h7-9"><span class="snum">7.9</span>【答え】これは便乗ではない：物体は異なり神格は同じだから</h3>
+<div class="mula" id="b62">
+  <span class="ref">MBP<a class="cx kd" href="https://keikataoka1969-boop.github.io/kadambari/mimamsabalaprakasa-kadan.html#k2-11-2-3-2" target="_blank" rel="noopener">科段 2.11.2.3.2↗</a><span class="pgref">pp.148–149</span></span>
+  <div class="src deva" lang="sa">न चोक्तोदाहरणद्वये प्रसङ्ग एवेति वाच्यम् । सान्नाय्यवद् द्रव्यभेदाद्दैवतैक्याच्च । तदेवमष्टविधं तन्त्रं निरूपितम् ।<br> <span class="pgm">[p.149]</span> इति श्रीमत्पदवाक्यप्रमाणपारावारपारीणधुरीणमीमांसाद्वैतसाम्राज्यधुरन्धरश्रीभट्टनारायणात्मजभट्टशङ्करकृते मीमांसाबालप्रकाशे एकादशाध्यायार्थसंग्रहः ।</div>
+  <div class="tr"><p>また、「述べた二つの用例では、まさに便乗がある」と言うべきではない。サーンナーイヤの場合と同じように、物体が異なり、また、神格が同じだからである。</p><p>このように、八種の一括が論究された。</p><p>以上、語と文と認識根拠の大海の彼岸に達した人々の先頭に立つ、ミーマーンサーと不二一元論の王国の重荷を担う、聖バッタ・ナーラーヤナの子であるバッタ・シャンカラの作った『ミーマーンサー・バーラプラカーシャ』における、第十一課の内容の要約〔を終わる〕。</p></div><div class="exp"><span class="lbl">解説</span><div class="tbl"><table><tr><th>種</th><th>一括</th><th>例</th></tr><tr><td>一</td><td>主要素：基本祭どうし</td><td>サーンナーイヤの二つの祭式</td></tr><tr><td>二</td><td>主要素：派生祭どうし</td><td>同時の火事などのクシャーマヴァティー祭</td></tr><tr><td>三</td><td>主要素：基本祭と派生祭</td><td>同じ日に重なる祖霊祭（スムリティ）</td></tr><tr><td>四</td><td>補助要素：教示どうし</td><td>新月祭の前祭</td></tr><tr><td>五</td><td>補助要素：教示と類推適用</td><td>獣祭の祭柱</td></tr><tr><td>六</td><td>補助要素：類推適用どうし</td><td>ヴァルナプラガーサ祭の前祭</td></tr><tr><td>七</td><td>基本祭の主要素と自らの補助要素</td><td>サーンナーイヤと、災いのときの米飯の祭式</td></tr><tr><td>八</td><td>派生祭の主要素と自らの補助要素</td><td>アーミクシャーと、災いのときの米飯の祭式</td></tr></table></div></div>
+</div>
+</section>
+
+<footer class="wrap">
+  <p><strong>テキストについて</strong>　底本：<i>Mīmāṃsābālaprakāśa of Bhaṭṭa Śaṅkara</i>, ed. Mukunda Śāstrī, Chowkhambā Sanskrit Series 16, Benares 1902 の電子テキスト（OCR を校正したもの）。</p>
+  <p>和訳と解説はこのページのためにサンスクリットから作成した。本冊は刊本 p.134 の続きから p.149 の初めまで。次の冊は p.149 の続きからで、第十二課（便乗・任意選択・併合）を扱う。</p>
+</footer>
+</main>
+<p class="bt-nav" style="font-family:'Zen Kaku Gothic New',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50% - 23rem));padding:0;display:flex;justify-content:space-between;margin-top:2rem;margin-bottom:2rem"><a href="part09.html">← 第9冊</a><a href="index.html">目次</a><a href="part11.html">第11冊 →</a></p>
+</body>
+</html>
