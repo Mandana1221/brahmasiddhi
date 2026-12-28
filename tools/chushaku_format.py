@@ -13,6 +13,10 @@ CONF = {'nvtt': dict(
     who='Vācaspatimiśra（ヴァーチャスパティ・ミシュラ）<br><small>ウッディヨータカラ『ニヤーヤ・ヴァールッティカ』（NV）への註釈の著者</small>',
     text='A. Thakur 校訂本（1996）の頁による<br><small>GRETIL の電子テキストをデーヴァナーガリーに転写し、校訂本と照合した</small>')}
 
+GUIDE_VARS = '''
+.guide{--rule:var(--line);--rule-light:var(--line);--ink-soft:var(--muted);--card-bg:var(--card);--note-bg:var(--band);--point-bg:var(--gold-soft);--ground:var(--paper);--ok-color:var(--ans);--it-color:var(--jati)}
+'''
+
 def short(t): return re.sub(r'^第[\d–・〜～]+スートラ：', '', t)
 def is_sutra_title(t): return bool(re.match(r'第[\d–・〜～]+スートラ$', t))
 def kind(a): return re.match(r'(?:\.\./)?(nbh|nvtt|nvtp|nv)[_/]', a['href']).group(1)
@@ -34,7 +38,7 @@ def convert(path, base=''):
 
     def walk(d, depth, sec):
         """details を順にたどり、(目次の項目, HTML) を返す"""
-        num, title, sk = heads(d)
+        num, title, sk = heads(d); num = re.sub(r'^99', '結', num)
         node = dict(id=d['id'], num=num, title=title, sk=sk, subs=[], used=[])
         html, blk = [], None
         def flush():
@@ -96,7 +100,7 @@ def convert(path, base=''):
         node, html = walk(l1, 1, sec); secs.append(node)
         b1 = l1.select_one(':scope>.body'); g = b1.select_one(':scope>.gist')
         xs = b1.select(':scope>.xref[class*="xref-"]') or l1.select('.xref[class*="xref-"]')
-        body.append(f'<section id="{node["id"]}" class="wrap">\n  <div class="sec-head"><span class="sec-no">{num}</span><h2>{escape(short(title))}</h2>'
+        body.append(f'<section id="{node["id"]}" class="wrap">\n  <div class="sec-head"><span class="sec-no">{node["num"]}</span><h2>{escape(short(title))}</h2>'
                     f'<span class="sub"><span class="pg">{escape(ns or sk)}</span><span class="pg">{rng(node["used"])}</span></span></div>\n'
                     + buttons([a for x in xs for a in x.find_all('a')])
                     + (f'<div class="point"><span class="lbl">要旨</span><p>{inner(g)}</p></div>\n' if g else '') + html + '\n</section>\n')
@@ -117,6 +121,8 @@ def convert(path, base=''):
                    + f'<td class="num">{rng(n["used"])}</td><td class="sm">{"・".join(escape(x["title"]) for x in n["subs"] if not is_sutra_title(x["title"])) or "—"}</td></tr>\n' for n in top)
     def ol(ns, lv): return '<ol>' + ''.join(f'<li class="l{lv}"><a href="#{n["id"]}"><span class="n">{n["num"]}</span>{escape(n["title"])}</a><span class="s">{escape(n["sk"])}</span>' + (ol(n['subs'], lv + 1) if n['subs'] else '') + '</li>' for n in ns) + '</ol>'
     css = ''.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ('taiyaku_format.css', 'taiyaku_extra.css'))
+    if soup.select_one('.guide'):                # 図入りの補説は元の様式を引き継ぐ
+        css += GUIDE_VARS + '\n'.join(l for l in str(soup.head).split('\n') if l.startswith('.guide')) + '\n'
     ends = '<div class="wrap pnav">' + (f'<a href="{prev["href"]}">{inner(prev)}</a>' if prev else '<span></span>') + f'<a href="{C["index"]}">目次</a>' + (f'<a href="{nxt["href"]}">{inner(nxt)}</a>' if nxt else '<span></span>') + '</div>'
     page = f'''<!doctype html>
 <html lang="ja">
@@ -141,7 +147,7 @@ def convert(path, base=''):
   <p class="deva-title" lang="sa">{C["deva"]}</p>
   <p class="sub">{C["sub"]}</p>
   <span class="sample">全訳　{chapter}</span>
-  {C["intro"].get(name, "")}
+  {C["intro"][name]}
 </header>
 
 <main>
