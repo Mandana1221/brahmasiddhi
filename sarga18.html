@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="stylesheet" href="iast-fonts.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kirātārjunīya 対訳 第十八章</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #faf8f3;
+    --bg-verse: #f3efe7;
+    --bg-note: #edeae2;
+    --text: #2c2418;
+    --text-secondary: #6b5d4d;
+    --accent: #8b4513;
+    --accent-light: #c4956a;
+    --border: #d4c9b8;
+    --border-light: #e6dfd2;
+    --sanskrit: #3a1f00;
+    --number-bg: #8b4513;
+    --number-text: #faf8f3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1612;
+      --bg-verse: #231e18;
+      --bg-note: #2a241d;
+      --text: #e0d6c8;
+      --text-secondary: #a0927f;
+      --accent: #c4956a;
+      --accent-light: #8b6840;
+      --border: #3d352a;
+      --border-light: #2f2920;
+      --sanskrit: #e8d4b8;
+      --number-bg: #c4956a;
+      --number-text: #1a1612;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1a1612;
+    --bg-verse: #231e18;
+    --bg-note: #2a241d;
+    --text: #e0d6c8;
+    --text-secondary: #a0927f;
+    --accent: #c4956a;
+    --accent-light: #8b6840;
+    --border: #3d352a;
+    --border-light: #2f2920;
+    --sanskrit: #e8d4b8;
+    --number-bg: #c4956a;
+    --number-text: #1a1612;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IAST Serif', 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+    line-height: 1.9;
+    padding: 2rem 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 2rem;
+    border-bottom: 2px solid var(--accent);
+    margin-bottom: 2.5rem;
+  }
+
+  header h1 {
+    font-family: 'Gentium Book Plus', 'Noto Serif JP', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+
+  header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  header .subtitle-sanskrit {
+    font-family: 'Gentium Book Plus', serif;
+    font-size: 1.15rem;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+
+  .sarga-header {
+    text-align: center;
+    margin: 2rem 0 1.5rem;
+  }
+
+  .sarga-header h2 {
+    font-family: 'Gentium Book Plus', 'Noto Serif JP', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  .sarga-header .sarga-summary {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 0.5rem;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  .verse-block {
+    background: var(--bg-verse);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    padding: 1.4rem 1.4rem 1.1rem;
+    margin-bottom: 1.6rem;
+    position: relative;
+  }
+
+  .verse-number {
+    position: absolute;
+    top: -0.5rem;
+    left: -1.5rem;
+    background: var(--number-bg);
+    color: var(--number-text);
+    font-size: 0.72rem;
+    font-weight: 700;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Gentium Book Plus', serif;
+  }
+
+  .speaker {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .parallel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .col-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .sanskrit-text {
+    font-family: 'Gentium Book Plus', serif;
+    font-size: 1.08rem;
+    line-height: 2;
+    color: var(--sanskrit);
+  }
+
+  .japanese-text {
+    font-size: 0.98rem;
+    line-height: 2;
+  }
+
+  .note-block {
+    margin-top: 0.7rem;
+    padding: 0.6rem 0.8rem;
+    background: var(--bg-note);
+    border-radius: 3px;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    font-family: 'Gentium Book Plus', 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
+  }
+
+  .note-block em {
+    font-family: 'Gentium Book Plus', serif;
+    font-style: normal;
+  }
+
+  .meter-label {
+    text-align: right;
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    margin-top: 0.3rem;
+    font-family: 'Gentium Book Plus', serif;
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .parallel {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+    body { padding: 1rem 0.5rem; }
+    header h1 { font-size: 1.5rem; }
+    .verse-block { padding: 1rem; margin-left: 0.8rem; }
+  }
+
+  .sarga-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .sarga-nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'IAST Serif', 'Noto Serif JP', serif;
+  }
+  .sarga-nav a:hover {
+    text-decoration: underline;
+  }
+  .sarga-nav .nav-prev, .sarga-nav .nav-next {
+    flex: 1;
+  }
+  .sarga-nav .nav-center {
+    flex: 1;
+    text-align: center;
+  }
+  .sarga-nav .nav-next {
+    text-align: right;
+  }
+
+  /* ---- 読みやすさ・文字切替（2026-11 改訂） ---- */
+  html { -webkit-text-size-adjust: 100%; }
+  body { max-width: 1000px; padding: 0 1.1rem 3rem; font-size: 16px; }
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+    margin: 0 -1.1rem 1.5rem; padding: .55rem 1.1rem;
+    background: var(--bg); border-bottom: 1px solid var(--border-light);
+    font-size: .85rem;
+  }
+  .topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+  .topbar a { color: var(--accent); text-decoration: none; }
+  .topbar a:hover { text-decoration: underline; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .seg button {
+    font: inherit; font-size: .8rem; line-height: 1.4; padding: .28rem .75rem;
+    background: transparent; color: var(--text-secondary); border: 0; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--border); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+  .seg .dv { font-family: 'Noto Serif Devanagari', serif; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  header { padding-top: 1rem; }
+  .sarga-header .sarga-summary { font-size: .9rem; line-height: 1.85; }
+  .verse-block { padding: 1.4rem 1.5rem 1.2rem; }
+  .parallel { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; }
+  header .subtitle, .sarga-header .sarga-summary { font-family: 'Gentium Book Plus', 'Noto Serif JP', serif; }
+  .sanskrit-text { font-size: 1.1rem; line-height: 1.7; overflow-wrap: anywhere; }
+  .sanskrit-text .pada { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+  .sanskrit-text .pada:nth-child(even) { padding-left: 2.6em; }
+  .sanskrit-text .pada:nth-child(2) { margin-bottom: .45em; }
+  .dev { display: none; font-family: 'Noto Serif Devanagari', 'Gentium Book Plus', serif; }
+  :root[data-script="dev"] .dev { display: inline; }
+  :root[data-script="dev"] .iast { display: none; }
+  :root[data-script="dev"] .sanskrit-text { font-size: 1.3rem; line-height: 1.85; }
+  :root[data-script="dev"] .sa-line .dev { font-size: 1.12em; }
+  .japanese-text { font-size: 1rem; line-height: 1.95; }
+  .meter-label { text-align: left; margin-top: .55rem; font-size: .74rem; letter-spacing: .03em; color: var(--text-secondary); font-style: italic; }
+  .note-block { font-size: .86rem; line-height: 1.8; }
+  .colophon .colophon-sa { font-size: .95rem; color: var(--sanskrit); margin-bottom: .4rem; }
+  .colophon .colophon-ref { margin-top: .9rem; font-size: .74rem; }
+  @media (max-width: 640px) {
+    body { padding: 0 .9rem 2.5rem; }
+    .topbar { margin: 0 -.9rem 1.2rem; padding: .5rem .9rem; }
+    .verse-block { padding: 1.1rem 1rem 1rem; }
+    .parallel { grid-template-columns: 1fr; gap: .9rem; }
+    header h1 { font-size: 1.45rem; letter-spacing: .04em; }
+    .japanese-text { border-top: 1px dashed var(--border); padding-top: .8rem; }
+  }
+  @media print {
+    .topbar { display: none; }
+    .verse-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <nav aria-label="サルガ間の移動"><a href="kiratarjuniya_toc.html">目次</a><a href="sarga17.html">← 第17サルガ</a></nav>
+  <div class="seg" role="group" aria-label="サンスクリットの文字">
+    <button type="button" data-set="iast" aria-pressed="true">IAST</button>
+    <button type="button" data-set="dev" class="dv" aria-pressed="false">देवनागरी</button>
+  </div>
+</div>
+
+<header>
+  <div class="subtitle-sanskrit"><span class="sa-line">kirātārjunīyam</span></div>
+  <h1>キラータールジュニーヤ 対訳</h1>
+  <div class="subtitle">Bhāravi 作 ― サンスクリット（IAST／デーヴァナーガリー）・和訳</div>
+</header>
+
+<div class="sarga-header">
+  <h2><span class="sa-line">aṣṭādaśaḥ sargaḥ</span> ― 第十八章</h2>
+  <div class="sarga-summary">
+    両者は拳で打ち合い、ついに組み合って格闘する。シヴァがアルジュナを胸に抱きしめて真の姿を現すと、アルジュナは讃歌をもってシヴァを讃え、戦いの力と勝利を願う。喜んだシヴァと世界の守護者たちはアルジュナを称え、様々な武器を授ける。
+  </div>
+</div>
+
+<!-- Fistfight: vv. 1-14 -->
+
+<div class="verse-block">
+  <div class="verse-number">1</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">tata udagra iva dvirade munau</span>
+        <span class="pada">raṇam upeyuṣi bhīmabhujāyudhe /</span>
+        <span class="pada">dhanur apāsya sabāṇadhi śaṃkaraḥ</span>
+        <span class="pada">pratijaghāna ghanair iva muṣṭibhiḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">かくして恐るべき腕を武器とする聖仙が、巨大な象のごとく拳闘を挑んできたとき、シャンカラは弓と箭筒を投げ捨て、鉄鎚のごとき拳で打ち返した。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">2</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">harapṛthāsutayor dhvanir utpatann</span>
+        <span class="pada">amṛdusaṃvalitāṅgulipāṇijaḥ /</span>
+        <span class="pada">sphuṭadanalpaśilāravadāruṇaḥ</span>
+        <span class="pada">pratinanāda darīṣu darībhṛtaḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">ハラとプリターの子の固く握り締めた指と拳から生じる打撃の響きは、巨大な岩が砕け散る轟音のごとく恐ろしく、山の洞窟に木霊した。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">3</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">śivabhujāhatibhinnapṛthukṣatīḥ</span>
+        <span class="pada">sukham ivānubabhūva kapidhvajaḥ /</span>
+        <span class="pada">ka iva nāma bṛhanmanasāṃ bhaved</span>
+        <span class="pada">anukṛter api sattvavatāṃ kṣamaḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">シヴァの腕の打撃で裂けた大きな傷口を、猿旗の勇者はまるで快く受け入れた。一体誰が、高貴にして勇猛なる者たちの振る舞いを真似ることすらできようか。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">4</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">vraṇamukhacyutaśoṇitaśīkara-</span>
+        <span class="pada">sthagitaśailataṭābhabhujāntaraḥ /</span>
+        <span class="pada">abhinavauṣasarāgabhṛtā babhau</span>
+        <span class="pada">jaladhareṇa samānam umāpatiḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">傷口から流れ落ちる血の飛沫に覆われ、山の斜面のごとき岩のような胸を赤く染めたウマーの夫は、新しき暁の赤色を帯びた雨雲のように輝いた。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">5</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">urasi śūlabhṛtaḥ prahitā muhuḥ</span>
+        <span class="pada">pratihatiṃ yayur arjunamuṣṭayaḥ /</span>
+        <span class="pada">bhṛśarayā iva sahyamahībhṛtaḥ</span>
+        <span class="pada">pṛthuni rodhasi sindhumahormayaḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">三叉戟の持ち主の胸に繰り返し打ち込まれたアルジュナの拳は、ことごとく跳ね返された——サヒヤ山脈の広い堤に激しい勢いで打ち寄せる大海の波のように。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">6</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">nipatite 'dhiśirodharam āyate</span>
+        <span class="pada">samam aratniyuge 'yugacakṣuṣaḥ /</span>
+        <span class="pada">tricatureṣu padeṣu kirīṭinā</span>
+        <span class="pada">lulitadṛṣṭi madād iva caskhale //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">三つ目の神の長い両腕が同時に首に打ち下ろされると、冠の勇者（アルジュナ）は目を泳がせ、酩酊したかのように三、四歩よろめき退いた。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">7</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">abhibhavoditamanyuvidīpitaḥ</span>
+        <span class="pada">samabhisṛtya bhṛśaṃ javam ojasā /</span>
+        <span class="pada">bhujayugena vibhajya samādade</span>
+        <span class="pada">śaśikalābharaṇasya bhujadvayam //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">敗北への怒りに燃え立ち、猛然と突進して、両腕の力で月冠の飾りの者（シヴァ）の両腕を掴み、力ずくで引き離した。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">8</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">pravavṛte 'tha mahāhavamallayor</span>
+        <span class="pada">acalasaṃcalanāharaṇo raṇaḥ /</span>
+        <span class="pada">karaṇaśṛṅkhalasaṃkalanāgurur</span>
+        <span class="pada">gurubhujāyudhagarvitayos tayoḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">かくして力強き腕の武器を誇る両者の間に、山を揺るがす大格闘が始まった——四肢を鎖のごとく絡み合わせた、重き闘いであった。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">9</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">ayam asau bhagavān uta pāṇḍavaḥ</span>
+        <span class="pada">sthitam avāṅ muninā śaśimaulinā /</span>
+        <span class="pada">samadhirūḍham ajena nu jiṣṇunā</span>
+        <span class="pada">svid iti vegavaśān mumuhe gaṇaiḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">
+        「これは世尊（シヴァ）か、それともパーンダヴァか。下にいるのは聖仙か、月冠の者か。上に乗っているのは不生の者（シヴァ）か、ジシュヌか」――と、ガナたちはその目まぐるしい勢いに惑った。
+      </div>
+    </div>
+  </div>
+  <div class="note-block">
+    組み合う二人の区別がつかなくなる場面。<em>aja</em>（不生者）はシヴァの称号で「生まれなき者」の意。ガナたちの問いは修辞的で、両者の力の対等さを表現する。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">10</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">pracalite calitaṃ sthitam āsthite</span>
+        <span class="pada">vinamite natam unnatam unnatau /</span>
+        <span class="pada">vṛṣakapidhvajayor asahiṣṇunā</span>
+        <span class="pada">muhur abhāvabhayād iva bhūbhṛtā //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">牡牛旗と猿旗の二者を支えきれない山は、自らの崩壊を恐れるかのように繰り返しよろめいた——二人が揺れれば山も揺れ、立てば静まり、傾けば傾き、起き上がれば起き上がった。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>vṛṣadhvaja</em>（牡牛の旗）はシヴァ、<em>kapidhvaja</em>（猿の旗）はアルジュナの標識。山全体が格闘に共振する壮大な描写。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">11</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">karaṇaśṛṅkhalaniḥsṛtayos tayoḥ</span>
+        <span class="pada">kṛtabhujadhvani valgu vivalgatoḥ /</span>
+        <span class="pada">caraṇapātanipātitarodhasaḥ</span>
+        <span class="pada">prasasṛpuḥ saritaḥ paritaḥ sthalīḥ //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">四肢の鎖の絡み合いから解けた二人が、腕を打ち鳴らしながら軽やかに跳び回ると、その足踏みで堤が崩れ、川は四方の平野に流れ出した。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">12</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">viyati vegapariplutam antarā</span>
+        <span class="pada">samabhisṛtya rayeṇa kapidhvajaḥ /</span>
+        <span class="pada">caraṇayoś caraṇānamitakṣitir</span>
+        <span class="pada">nijagṛhe tisṛṇāṃ jayinaṃ purām //</span>
+      </div>
+      <div class="meter-label">Drutavilambita</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">足踏みで大地を撓ませながら、猿旗の勇者は勢いよく突進し、空中に跳び上がった三都の破壊者を跳躍の途中で両脚を掴んで捕えた。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">13</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">vismitaḥ sapadi tena karmaṇā</span>
+        <span class="pada">karmaṇāṃ kṣayakaraḥ paraḥ pumān /</span>
+        <span class="pada">kṣeptukāmam avanau tam aklamaṃ</span>
+        <span class="pada">niṣpipeṣa parirabhya vakṣasā //</span>
+      </div>
+      <div class="meter-label">Rathoddhatā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">その技に驚嘆して、業の消滅者たる至高のプルシャ（シヴァ）は、地に投げ倒そうとする疲れ知らずのアルジュナをたちまち抱きしめ、胸に押し当てた。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    シヴァがアルジュナを胸に抱く瞬間は、格闘の終結であると同時に恩寵の表明。<em>karmaṇāṃ kṣayakaraḥ</em>（業の消滅者）はシヴァの救済者としての側面を暗示する。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">14</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">tapasā tathā na mudam asya yayau</span>
+        <span class="pada">bhagavān yathā vipulasattvatayā /</span>
+        <span class="pada">guṇasaṃhateḥ samatiriktam aho</span>
+        <span class="pada">nijam eva sattvam upakāri satām //</span>
+      </div>
+      <div class="meter-label">Pramitākṣarā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">聖者はアルジュナの苦行によってよりも、むしろその偉大なる気力によって喜んだ。ああ、善き者たちの助けとなるのは、あらゆる美徳の集合を超えた、生来の勇猛心そのものなのだ。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>sattva</em>（勇猛心・本質的な力）が<em>guṇa</em>（後天的美質）の集合を超えるという思想。シヴァが最も評価したのはアルジュナの苦行ではなく、生まれながらの不屈の精神であった。
+  </div>
+</div>
+
+<!-- Śiva's revelation: vv. 15-21 -->
+
+<div class="verse-block">
+  <div class="verse-number">15</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">atha himaśucibhasmabhūṣitaṃ</span>
+        <span class="pada">śirasi virājitam indulekhayā /</span>
+        <span class="pada">svavapur atimanoharaṃ haraṃ</span>
+        <span class="pada">dadhatam udīkṣya nanāma pāṇḍavaḥ //</span>
+      </div>
+      <div class="meter-label">Aparavaktra</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">そこでパーンダヴァは、雪のごとく白き灰に飾られ、頭上に三日月が輝く、この上なく魅惑的な自らの真の姿を現したハラを仰ぎ見て、ひれ伏した。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    シヴァがキラータの姿を捨て、真の姿——白灰を塗り三日月を戴く苦行者の姿——を現す転換点。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">16</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">sahaśaradhi nijaṃ tathā kārmukaṃ</span>
+        <span class="pada">vapur atanu tathaiva saṃvarmitam /</span>
+        <span class="pada">nihitam api tathaiva paśyann asiṃ</span>
+        <span class="pada">vṛṣabhagatir upāyayau vismayam //</span>
+      </div>
+      <div class="meter-label">Pramuditavadanā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">箭筒と共にある自分の弓を見、壮大なる身体が元通りに鎧われているのを見、剣もまたそのまま佩かれているのを見て、牡牛の歩みの者（アルジュナ）は驚嘆した。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    奪われたはずの弓・鎧・剣がすべて元通りに戻っている。シヴァの恩寵の超自然的な証。<em>vṛṣabhagati</em>（牡牛の歩み）はアルジュナの別称で、通常はシヴァの称号。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">17</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">siṣicur avanim ambuvāhāḥ śanaiḥ</span>
+        <span class="pada">surakusumam iyāya citraṃ divaḥ /</span>
+        <span class="pada">vimalaruci bhṛśaṃ nabho dundubher</span>
+        <span class="pada">dhvanir akhilam anāhatasyānaśe //</span>
+      </div>
+      <div class="meter-label">Pramuditavadanā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">雲は静かに大地に雨を降らせ、色とりどりの天の花が空から舞い降り、清らかに輝く空の全体を、打つ者なき天鼓の響きが満たした。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">18</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">āseduṣāṃ gotrabhido 'nuvṛttyā</span>
+        <span class="pada">gopāyakānāṃ bhuvanatrayasya /</span>
+        <span class="pada">rociṣṇuratnāvalibhir vimānair</span>
+        <span class="pada">dyaur ācitā tārakiteva reje //</span>
+      </div>
+      <div class="meter-label">Indravajrā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">インドラに率いられて三界の守護者たちが到来し、輝く宝珠の連なりで飾られた天車によって、空はあたかも星を散りばめたかのように輝いた。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">19</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">haṃsā bṛhantaḥ surasadmavāhāḥ</span>
+        <span class="pada">saṃhrādikaṇṭhābharaṇāḥ patantaḥ /</span>
+        <span class="pada">cakruḥ prayatnena vikīryamāṇair</span>
+        <span class="pada">vyomnaḥ pariṣvaṅgam ivāgrapakṣaiḥ //</span>
+      </div>
+      <div class="meter-label">Indravajrā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">神々の宮殿を引く大白鳥たちは、首に鳴る鈴の飾りをつけて飛来し、力いっぱい広げた翼の先で大空を抱擁するかのようであった。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">20</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">muditamadhuliho vitānīkṛtāḥ</span>
+        <span class="pada">sraja upari vitatya sātānikīḥ /</span>
+        <span class="pada">jalada iva niṣedivāṃsaṃ vṛṣe</span>
+        <span class="pada">marudupasukhayāṃbabhūveśvaram //</span>
+      </div>
+      <div class="meter-label">Pramuditavadanā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">蜜蜂が喜び群がる天の花環を天蓋のごとく上方に広げ、風は牡牛の上に座するイーシュヴァラを心地よく涼ませた——雲の上にいるかのように。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Arjuna's hymn: vv. 21-43 -->
+
+<div class="verse-block">
+  <div class="verse-number">21</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">kṛtadhṛti parivanditenoccakair</span>
+        <span class="pada">gaṇapatibhir abhinnaromodgamaiḥ /</span>
+        <span class="pada">tapasi kṛtaphale phalajyāyasī</span>
+        <span class="pada">stutir iti jagade hareḥ sūnunā //</span>
+      </div>
+      <div class="meter-label">Pramuditavadanā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">
+        苦行が実を結んだとき、インドラの子は、その果報にもまさる讃歌を、心を定めて唱えた。それは、総身の毛を逆立てたガナの長たちに声高く讃えられた。
+      </div>
+    </div>
+  </div>
+  <div class="note-block">
+    ここからアルジュナの讃歌（<em>stuti</em>）が始まる（第22〜43偈）。讃歌の韻律は多様に変化し、シヴァの多面的な本質を映す。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">22</div>
+  <div class="speaker">アルジュナの讃歌</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">śaraṇaṃ bhavantam atikāruṇikaṃ</span>
+        <span class="pada">bhava bhaktigamyam adhigamya janāḥ /</span>
+        <span class="pada">jitamṛtyavo 'jita bhavanti bhaye</span>
+        <span class="pada">sasurāsurasya jagataḥ śaraṇam //</span>
+      </div>
+      <div class="meter-label">Pramitākṣarā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">この上なく慈悲深く、帰依によってのみ到達しうる汝に帰依した人々は、死を征し、おお不敗者よ、神と阿修羅を含む世界にとっての避難所となる。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">23</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">vipad eti tāvad avasādakarī</span>
+        <span class="pada">na ca kāmasampad abhikāmayate /</span>
+        <span class="pada">na namanti caikapuruṣaṃ puruṣās</span>
+        <span class="pada">tava yāvad īśa na natiḥ kriyate //</span>
+      </div>
+      <div class="meter-label">Pramitākṣarā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">
+        主よ、汝に礼拝がなされぬかぎり、人を打ちのめす災厄が訪れ、望みの幸福は叶わず、人々がその人を比類なき者として敬うこともない。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">24</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">saṃsevante dānaśīlā vimuktyai</span>
+        <span class="pada">sampaśyanto janmaduḥkhaṃ pumāṃsaḥ /</span>
+        <span class="pada">yanniḥsaṅgas tvaṃ phalasyānatebhyas</span>
+        <span class="pada">tat kāruṇyaṃ kevalaṃ na svakāryam //</span>
+      </div>
+      <div class="meter-label">Śālinī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">生の苦しみを見つめて解脱のために布施の行に励む人々が汝に仕える。しかし汝が無執着でありながらひれ伏す者に報いを与えるのは、純粋な慈悲であり、自らの利益ではない。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">25</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">prāpyate yad iha dūram agatvā</span>
+        <span class="pada">yat phalaty aparalokagatāya /</span>
+        <span class="pada">tīrtham asti na bhavārṇavabāhyaṃ</span>
+        <span class="pada">sārvakāmikam ṛte bhavatas tat //</span>
+      </div>
+      <div class="meter-label">Svāgatā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">遠くへ行かずとも到達でき、来世に赴いた者にも実りをもたらすもの——生死の大海の外にある、あらゆる願いを満たす聖なる渡し場——それは汝をおいて他にない。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">26</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">vrajati śuci padaṃ tvayi prītimān</span>
+        <span class="pada">pratihatam atir eti ghorāṃ gatim /</span>
+        <span class="pada">iyam anagha nimittaśaktiḥ parā</span>
+        <span class="pada">tava varada na cittabhedaḥ kvacit //</span>
+      </div>
+      <div class="meter-label">Pramuditavadanā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">汝に歓喜する者は清浄な境地に至り、拒む者は恐ろしき道を行く。おお無垢なる者よ、恩恵を与える者よ、これは因果の至高の力であり、汝の心には偏りなどない。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    シヴァの公平性を説く。善悪の報いはシヴァの好悪によるものではなく、因果（<em>nimittaśakti</em>）の法則に従う。シヴァ自身にはいかなる心の偏り（<em>cittabheda</em>）もない。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">27</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">dakṣiṇāṃ praṇatadakṣiṇa mūrtiṃ</span>
+        <span class="pada">tattvataḥ śivakarīm aviditvā /</span>
+        <span class="pada">rāgiṇāpi vihitā tava bhaktyā</span>
+        <span class="pada">saṃsmṛtir bhava bhavaty abhavāya //</span>
+      </div>
+      <div class="meter-label">Svāgatā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">
+        帰依する者に恵み深き者よ、汝の恵み深い姿が真に吉祥をもたらすものであることを知らずとも、おおバヴァよ、執着ある者が帰依の心からなす汝への想念でさえ、生存からの解脱をもたらす。
+      </div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>dakṣiṇā mūrti</em>（南に向く姿＝ダクシナームールティ）はシヴァの教師としての姿。<em>rāgin</em>（執着ある者）による不完全な帰依ですら解脱をもたらすというシヴァの慈悲の深さ。<em>bhava</em>（存在・生死）と<em>abhava</em>（非存在・解脱）の語呂合わせ。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">28</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">dṛṣṭvā dṛśyāny ācaraṇīyāni vidhāya</span>
+        <span class="pada">prekṣākārī yāti padaṃ muktam apāyaiḥ /</span>
+        <span class="pada">samyagdṛṣṭis tasya paraṃ paśyati yas tvāṃ</span>
+        <span class="pada">yaś copāste sādhu vidheyaṃ sa vidhatte //</span>
+      </div>
+      <div class="meter-label">Mattamayūra</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">見るべきものを見、なすべきことをなして、思慮深く行動する者は災いなき境地に至る。しかし真の正見とは汝という至高を見ることであり、真になすべきことをなす者とは汝を崇拝する者である。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">29</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">yuktāḥ svaśaktyā munayaḥ prajānāṃ</span>
+        <span class="pada">hitopadeśair upakāravantaḥ /</span>
+        <span class="pada">samucchinatsi tvam acintyadhāmā</span>
+        <span class="pada">karmāṇy upetasya duruttarāṇi //</span>
+      </div>
+      <div class="meter-label">Upajāti</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">聖仙たちは自らの力で衆生に有益な教えを施して善をなす。しかし不可思議なる威光の汝は、汝に帰した者の、克服し難き業を根こそぎ断つ。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">30</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">saṃnibaddham apahartum ahāryaṃ</span>
+        <span class="pada">bhūri durgatibhayaṃ bhuvanānām /</span>
+        <span class="pada">adbhutākṛtim imām atimāyas</span>
+        <span class="pada">tvaṃ bibharṣi karuṇāmaya māyām //</span>
+      </div>
+      <div class="meter-label">Svāgatā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">世界に結びついた除き難き悪趣への大いなる恐怖を取り除くために、おお慈悲に満ちた者よ、幻力を超える汝はこの不思議なる姿——幻力そのもの——を纏う。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>māyā</em>（幻力）を超える（<em>atimāya</em>）シヴァ自身が、衆生救済のためにあえて幻力の姿（<em>māyā</em>）をとるという逆説。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">31</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">na rāgi cetaḥ paramā vilāsitā</span>
+        <span class="pada">vadhūḥ śarīre 'sti na cāsti manmathaḥ /</span>
+        <span class="pada">namaskriyā coṣasi dhātur ity aho</span>
+        <span class="pada">nisargadurbodham idaṃ tavehitam //</span>
+      </div>
+      <div class="meter-label">Vaṃśastha</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">汝の心には執着なく、しかも至高の遊戯あり。身体に妻（パールヴァティー）を有しながら、愛欲の神は存在せず。創造主をも礼拝するとは——ああ、汝の行いは本性として理解し難い。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    シヴァの三つの逆説：（1）無執着でありながら最高の遊戯（パールヴァティーとの戯れ）を行う、（2）半身に妻を有しながらカーマ神を焼き滅ぼした、（3）万物に崇拝される存在でありながら自らブラフマンを礼拝する。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">32</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">tavottarīyaṃ karicarma sāṅgajaṃ</span>
+        <span class="pada">jvalanmaṇiḥ sāraśanaṃ mahānahiḥ /</span>
+        <span class="pada">srag āsyapaṅktiḥ śavabhasma candanaṃ</span>
+        <span class="pada">kalā himāṃśoś ca samaṃ cakāsati //</span>
+      </div>
+      <div class="meter-label">Vaṃśastha</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">汝の上衣は生々しき象の皮、輝く宝珠を持つ大蛇が腰帯、髑髏の連なりが花環、死者の灰が白檀——そしてこれらとともに月の一片が並んで輝く。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">33</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">avigrahasyāpy atulena hetunā</span>
+        <span class="pada">sametabhinnadvayamūrti tiṣṭhataḥ /</span>
+        <span class="pada">tavaiva nānyasya jagatsu dṛśyate</span>
+        <span class="pada">viruddhaveṣābharaṇasya kāntatā //</span>
+      </div>
+      <div class="meter-label">Vaṃśastha</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">身体なきにもかかわらず、比類なき理由により、合一と分離の二つの姿をとって立つ汝——装いと飾りが相矛盾するにもかかわらず、輝かしき美が見出されるのは、この世界において汝のみである。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>sametabhinnadvayamūrti</em>（合一と分離の二つの姿）はアルダナーリーシュヴァラ（半男半女の合一姿）と独立した男性姿の両方を指す。相矛盾する装飾品（象の皮と月、灰と白檀など）にもかかわらず美が成立するのはシヴァのみ。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">34</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">ātmalābhapariṇāmanirodhair</span>
+        <span class="pada">bhūtasaṃgha iva na tvam upetaḥ /</span>
+        <span class="pada">tena sarvabhuvanātiga loke</span>
+        <span class="pada">nopamānam asi nāpy upameyaḥ //</span>
+      </div>
+      <div class="meter-label">Svāgatā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">生成・変化・消滅に支配される生物の群れと異なり、汝はそれらに縛られない。それゆえ、おおすべての世界を超越する者よ、この世に汝の比喩となるものもなく、汝に比されるものもない。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">35</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">tvam antakaḥ sthāvarajaṅgamānāṃ</span>
+        <span class="pada">tvayā jagat prāṇiti deva viśvam /</span>
+        <span class="pada">tvaṃ yogināṃ hetuphale ruṇatsi</span>
+        <span class="pada">tvaṃ kāraṇaṃ kāraṇakāraṇānām //</span>
+      </div>
+      <div class="meter-label">Upajāti</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">汝は動くものと動かざるものの終焉者。汝によって全世界は息づく、おお神よ。汝は瞑想者たちのために因と果を断ち切る。汝は原因の原因の、さらなる原因である。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    シヴァの三つの宇宙的機能：（1）破壊者（<em>antaka</em>）、（2）生命の賦与者（<em>prāṇiti</em>）、（3）業の因果を断つ解脱の付与者。<em>kāraṇaṃ kāraṇakāraṇānām</em>（原因の原因の原因）は第十七章14偈にも現れた表現。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">36</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">rakṣobhiḥ suramanujair diteḥ sutair vā</span>
+        <span class="pada">yal lokeṣv avikalam āptam ādhipatyam /</span>
+        <span class="pada">pāvinyāḥ śaraṇagatārtihāriṇe tan</span>
+        <span class="pada">māhātmyaṃ bhava bhavate namaskriyāyāḥ //</span>
+      </div>
+      <div class="meter-label">Praharṣiṇī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">ラークシャサ・神々・人間・ディティの子らがこの世界で完全な支配権を得ているのは——帰依者の苦しみを除く清浄なる者よ、おおバヴァよ——礼拝の偉大なる力のゆえである。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">37</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">tarasā bhuvanāni yo bibharti</span>
+        <span class="pada">dhvanati brahma yataḥ paraṃ pavitram /</span>
+        <span class="pada">parito duritāni yaḥ punīte</span>
+        <span class="pada">śiva tasmai pavanātmane namas te //</span>
+      </div>
+      <div class="meter-label">Mālabhāriṇī（Aupacchandasika）</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">力をもって世界を支え、至高にして清浄なるブラフマンの響きが発し、あらゆる罪を浄める者——シヴァよ、風の姿をとる汝に礼拝を。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    ここからシヴァの八つの顕現形態のうち四つ——風（37偈）、火（38偈）、水（39偈）、虚空（40偈）——が讃えられる。<em>brahma</em> はここではオームの聖音を指す。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">38</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">bhavataḥ smaratāṃ sadāsane</span>
+        <span class="pada">jayini brahmamaye niṣeduṣām /</span>
+        <span class="pada">dahate bhavabījasaṃtatiṃ</span>
+        <span class="pada">śikhine 'nekaśikhāya te namaḥ //</span>
+      </div>
+      <div class="meter-label">Viyoginī（Vaitālīya）</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">汝を想い、勝利ある聖なる座において、ブラフマンに満ちた瞑想に座す者たちのために、生存の種子の連鎖を焼き尽くす多炎の火よ、汝に礼拝を。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">39</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">ābādhāmaraṇabhayārciṣā cirāya</span>
+        <span class="pada">pluṣṭebhyo bhava mahatā bhavānalena /</span>
+        <span class="pada">nirvāṇaṃ samupagamena yacchate te</span>
+        <span class="pada">bījānāṃ prabhava namo 'stu jīvanāya //</span>
+      </div>
+      <div class="meter-label">Praharṣiṇī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">苦悩と死の恐怖という炎を持つ生存の大火に長く焼かれた者たちに、近づくだけで涅槃の安らぎを与える汝——おお種子の源よ、水の姿たる命の与え手よ、礼拝あれ。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>bhavānala</em>（生存の火）は輪廻の苦、<em>nirvāṇa</em>（涅槃）は火の消滅と解脱の両義。水の元素としてのシヴァが生存の火を鎮めるという比喩。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">40</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">yaḥ sarveṣām āvarītā varīyān</span>
+        <span class="pada">sarvair bhāvair nāvṛto 'nādiniṣṭhaḥ /</span>
+        <span class="pada">mārgātītāyendriyāṇāṃ namas te</span>
+        <span class="pada">'vijñeyāya vyomarūpāya tasmai //</span>
+      </div>
+      <div class="meter-label">Śālinī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">すべてのものを包みながら最も偉大なる者、すべての存在に包まれることなく始まりも終わりもなき者——感覚の道を超え、知り得ざる者、虚空の姿をとる彼に礼拝を。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">41</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">aṇīyase viśvavidhāriṇe namo</span>
+        <span class="pada">namo 'ntikasthāya namo davīyase /</span>
+        <span class="pada">atītya vācāṃ manasāṃ ca gocaraṃ</span>
+        <span class="pada">sthitāya te tatpataye namo namaḥ //</span>
+      </div>
+      <div class="meter-label">Vaṃśastha</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">最も微細なる者、万物を支える者に礼拝を。最も近きにいます者に礼拝を。最も遠きにいます者に礼拝を。言葉と思考の領域を永遠に超えて立つ汝に——その主に——礼拝を、礼拝を。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">42</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">asaṃvidānasya mameśa saṃvidāṃ</span>
+        <span class="pada">titikṣituṃ duścaritaṃ tvam arhasi /</span>
+        <span class="pada">virodhya mohāt punar abhyupeyuṣāṃ</span>
+        <span class="pada">gatir bhavān eva durātmanām api //</span>
+      </div>
+      <div class="meter-label">Vaṃśastha</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">認識の主よ、無知なる私の悪行をどうかお許しください。迷妄から汝に逆らい、のちに帰依する者たちにとって——たとえ邪悪なる者であっても——汝こそが唯一の帰依処である。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    アルジュナがシヴァと知らずに戦った自らの無知を謝罪する偈。<em>durātman</em>（邪悪なる魂の者）すらもシヴァは受け入れるという赦しの教説。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">43</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">āstikyaśuddham avataḥ priyadharma dharmaṃ</span>
+        <span class="pada">dharmātmajasya vihitāgasi śatruvarge /</span>
+        <span class="pada">samprāpnuyāṃ vijayam īśa yayā samṛddhyā</span>
+        <span class="pada">tāṃ bhūtanātha vibhutāṃ vitarāhaveṣu //</span>
+      </div>
+      <div class="meter-label">Vasantatilakā</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">正しき信仰に浄められた法を守る法の友よ、法の子（ユディシュティラ）に罪を犯した敵の群れに対する勝利を得られるよう、おおイーシャよ、ブータの主よ、その力を戦いにおいて我に与えたまえ。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    讃歌の最終偈。哲学的讃嘆から具体的な願い——カウラヴァに対する勝利のための力——へと転じる。<em>dharmātmaja</em>（法の子）はユディシュティラを指す。
+  </div>
+</div>
+
+<!-- Bestowal of weapons: vv. 44-48 -->
+
+<div class="verse-block">
+  <div class="verse-number">44</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">iti nigaditavantaṃ sūnum uccair maghonaḥ</span>
+        <span class="pada">praṇataśirasam īśaḥ sādaraṃ sāntvayitvā /</span>
+        <span class="pada">jvaladanalaparītaṃ raudram astraṃ dadhānaṃ</span>
+        <span class="pada">dhanurupapadam asmai vedam abhyādideśa //</span>
+      </div>
+      <div class="meter-label">Mālinī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">このように声高く語り、頭を垂れるインドラの子を、主は敬意をもって慰め、燃え盛る炎に包まれた恐ろしきラウドラ武器を携えたダヌル・ヴェーダ（弓術の学）を彼に授けた。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>raudram astram</em>（ラウドラ武器）はルドラ＝シヴァに由来する神の武器で、パーシュパタ武器と同一視される。<em>dhanurveda</em>（弓術の学）が人格化されて授与される。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">45</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">sa piṅgākṣaḥ śrīmān bhuvanamahanīyena mahasā</span>
+        <span class="pada">tanuṃ bhīmāṃ bibhrat triguṇaparivārapraharaṇaḥ /</span>
+        <span class="pada">parītyeśānaṃ triḥ stutibhir upagītaḥ suragaṇaiḥ</span>
+        <span class="pada">sutaṃ pāṇḍor vīraṃ jaladam iva bhāsvān abhiyayau //</span>
+      </div>
+      <div class="meter-label">Śikhariṇī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">
+        赤い目をした栄光あるその武器（パーシュパタ）は、世界に崇められる威光をもって恐ろしい姿をとり、三種の武具を携え、主（シヴァ）を三度右繞し、神々の群れに讃歌で讃えられながら、パーンドゥの勇猛なる子のもとへ赴いた――太陽が雲に向かうように。
+      </div>
+    </div>
+  </div>
+  <div class="note-block">
+    <em>dhanurveda</em> の人格化された姿の描写。<em>triguṇaparivārapraharaṇa</em>（三種の武具に囲まれた）は三つの性質（<em>guṇa</em>）との二重の意味も持ちうる。
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">46</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">atha śaśadharamauler abhyanujñām avāpya</span>
+        <span class="pada">tridaśapatipurogāḥ pūrṇakāmāya tasmai /</span>
+        <span class="pada">avitathaphalam āśirvādam āropayanto</span>
+        <span class="pada">vijayi vividham astraṃ lokapālā viteruḥ //</span>
+      </div>
+      <div class="meter-label">Mālinī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">月冠の者の許しを得て、インドラを先頭とする世界の守護者たちは、願いが成就した彼に、誤りなき果実をもたらす祝福の言葉とともに、勝利をもたらす様々な武器を授けた。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">47</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">asaṃhāryotsāhaṃ jayinam udayaṃ prāpya tarasā</span>
+        <span class="pada">dhuraṃ gurvīṃ voḍhuṃ sthitam anavasādāya jagataḥ /</span>
+        <span class="pada">svadhāmnā lokānāṃ tam upari kṛtasthānam amarās</span>
+        <span class="pada">tapolakṣmyā dīptaṃ dinakṛtam ivoccair upajaguḥ //</span>
+      </div>
+      <div class="meter-label">Śikhariṇī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">挫けぬ気概もて勝利を得、力をもって隆盛に至り、世の安寧のために重き責務を担おうとする彼——自らの威光で世界の上に立ち、苦行の輝きに燃える彼を、不死の者たちは大声で讃えた——高く昇る太陽を讃えるかのように。</div>
+    </div>
+  </div>
+</div>
+
+<div class="verse-block">
+  <div class="verse-number">48</div>
+  <div class="parallel">
+    <div>
+      <div class="col-label">Sanskrit</div>
+      <div class="sanskrit-text" lang="sa-Latn">
+        <span class="pada">vraja jaya ripulokaṃ pādapadmānataḥ san</span>
+        <span class="pada">gadita iti śivena ślāghito devasaṃghaiḥ /</span>
+        <span class="pada">nijagṛham atha gatvā sādaraṃ pāṇḍuputro</span>
+        <span class="pada">dhṛtagurujayalakṣmīr dharmasūnuṃ nanāma //</span>
+      </div>
+      <div class="meter-label">Mālinī</div>
+    </div>
+    <div>
+      <div class="col-label">和訳</div>
+      <div class="japanese-text">「行け、敵の群れを征服せよ」——蓮華の御足にひれ伏す彼にシヴァがこう告げ、神々の群れに讃えられたパーンドゥの子は、家に帰り、偉大なる勝利の栄光を帯びて、法の子（ユディシュティラ）に敬意を込めて礼拝した。</div>
+    </div>
+  </div>
+  <div class="note-block">
+    キラータールジュニーヤ全18章の最終偈。シヴァの命を受けたアルジュナが家に帰還し、兄ユディシュティラに勝利の吉報を伝えて礼拝する。マハーバーラタの物語の流れに復帰する結末。
+  </div>
+</div>
+<div class="colophon">
+  <div class="colophon-sa"><span class="sa-line">iti bhāravikṛtau mahākāvye kirātārjunīye aṣṭādaśaḥ sargaḥ //</span></div>
+  <div>バーラヴィ作『キラータールジュニーヤ』第十八章 終</div>
+  <div class="colophon-ref">底本：GRETIL（H. Isaacson 入力、Mallinātha 注準拠テクスト）。韻律・語形から明らかな入力誤りは訂正した。<br>
+  参照：C. Cappeller 独訳（HOS 15, 1912）／Mallinātha 注 Ghaṇṭāpatha（Durgāprasād・Parab 校訂本、Nirṇaya-Sāgar Press、1895年第3版）</div>
+</div>
+<div class="sarga-nav">
+  <div class="nav-prev"><a href="sarga17.html">← 第17サルガ</a></div>
+  <div class="nav-center"><a href="kiratarjuniya_toc.html">目次</a></div>
+  <div class="nav-next"></div>
+</div>
+
+<script>
+function iast2dev(src){
+  var V={'a':'अ','ā':'आ','i':'इ','ī':'ई','u':'उ','ū':'ऊ','ṛ':'ऋ','ṝ':'ॠ','ḷ':'ऌ','e':'ए','ai':'ऐ','o':'ओ','au':'औ'};
+  var M={'a':'','ā':'ा','i':'ि','ī':'ी','u':'ु','ū':'ू','ṛ':'ृ','ṝ':'ॄ','ḷ':'ॢ','e':'े','ai':'ै','o':'ो','au':'ौ'};
+  var C={'k':'क','kh':'ख','g':'ग','gh':'घ','ṅ':'ङ','c':'च','ch':'छ','j':'ज','jh':'झ','ñ':'ञ','ṭ':'ट','ṭh':'ठ','ḍ':'ड','ḍh':'ढ','ṇ':'ण','t':'त','th':'थ','d':'द','dh':'ध','n':'न','p':'प','ph':'फ','b':'ब','bh':'भ','m':'म','y':'य','r':'र','l':'ल','v':'व','ś':'श','ṣ':'ष','s':'स','h':'ह'};
+  var s=src.normalize('NFC').toLowerCase().replace(/ṁ/g,'ṃ').replace(/[’‘]/g,"'")
+    .replace(/\s+'/g,"'").replace(/([kgcjñṭḍṇtdnpbmyrlvśṣsh]) +(?=[a-zāīūṛṝḷeoṅñṭḍṇśṣ])/g,'$1')
+    .replace(/\s*\/\/\s*/g,' ॥').replace(/\s*\/\s*/g,' ।');
+  var out='',i=0;
+  function tok(t){var two=s.substr(i,2);if(t[two]!==undefined)return two;var one=s.charAt(i);return t[one]!==undefined?one:null;}
+  while(i<s.length){
+    var c=tok(C);
+    if(c){out+=C[c];i+=c.length;var v=tok(M);
+      if(v){out+=M[v];i+=v.length;}else out+='्';
+      continue;}
+    var v2=tok(V);
+    if(v2){out+=V[v2];i+=v2.length;continue;}
+    var ch=s.charAt(i);
+    if(ch==='ṃ')out+='ं';else if(ch==='ḥ')out+='ः';else if(ch==="'")out+='ऽ';else out+=ch;
+    i++;
+  }
+  return out;
+}
+(function(){
+  var root=document.documentElement,built=false;
+  function build(){
+    if(built)return;built=true;
+    document.querySelectorAll('.pada, .sa-line').forEach(function(el){
+      var t=el.textContent.trim();
+      el.textContent='';
+      var a=document.createElement('span');a.className='iast';a.textContent=t;
+      var b=document.createElement('span');b.className='dev';b.lang='sa-Deva';b.textContent=iast2dev(t);
+      el.appendChild(a);el.appendChild(b);
+    });
+  }
+  var btns=document.querySelectorAll('.seg button');
+  function set(m){
+    if(m==='dev')build();
+    root.setAttribute('data-script',m);
+    btns.forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-set')===m));});
+    try{localStorage.setItem('kir-script',m);}catch(e){}
+  }
+  btns.forEach(function(x){x.addEventListener('click',function(){set(x.getAttribute('data-set'));});});
+  var saved=null;try{saved=localStorage.getItem('kir-script');}catch(e){}
+  if(saved==='dev')set('dev');
+})();
+</script>
+</body>
+</html>

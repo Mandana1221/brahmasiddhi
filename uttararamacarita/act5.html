@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="ja" data-script="iast">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uttararāmacarita V</title>
+<meta name="description" content="バヴァブーティ『ウッタララーマチャリタ』第五幕「王子の武勇」— Kale 版に基づくサンスクリット・日本語対訳">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Noto+Serif+JP:wght@400;600&family=Noto+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root {
+  --ground: #f8f8f5;
+  --panel: #f0f0eb;
+  --ink: #1c2130;
+  --muted: #5e6574;
+  --faint: #8a909c;
+  --rule: #e1e0d8;
+  --indigo: #2f4291;
+  --indigo-soft: #e6e9f5;
+  --sindura: #a3402a;
+  --note: #f3f2ec;
+  --focus: #2f4291;
+  --f-iast: "Gentium Book Plus", "Noto Serif", "Times New Roman", serif;
+  --f-dev: "Tiro Devanagari Sanskrit", "Noto Serif Devanagari", "Sanskrit Text", serif;
+  --f-jp: "Gentium Book Plus", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-ui: "Noto Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #12141a; --panel: #1a1d25; --ink: #e7e4dc; --muted: #a0a6b2; --faint: #747a87;
+    --rule: #2a2e38; --indigo: #a8b6ff; --indigo-soft: #232a45; --sindura: #e58d73; --note: #171a21;
+    --focus: #a8b6ff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #12141a; --panel: #1a1d25; --ink: #e7e4dc; --muted: #a0a6b2; --faint: #747a87;
+  --rule: #2a2e38; --indigo: #a8b6ff; --indigo-soft: #232a45; --sindura: #e58d73; --note: #171a21;
+  --focus: #a8b6ff; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font-family: var(--f-jp); font-size: 16px; line-height: 1.85;
+}
+a { color: var(--indigo); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+/* script switching */
+.dev, .iast { display: none; }
+html[data-script="dev"] .dev { display: inline; }
+html[data-script="iast"] .iast { display: inline; }
+html[data-script="both"] .dev, html[data-script="both"] .iast { display: inline; }
+html[data-script="both"] .tx .iast, html[data-script="both"] .vtext .iast,
+html[data-script="both"] .sec-skt .iast, html[data-script="both"] .h-skt .iast,
+html[data-script="both"] .colophon .iast { display: block; color: var(--muted); font-size: .86em; margin-top: .25em; }
+html[data-script="both"] .sp .iast { display: none; }
+.dev { font-family: var(--f-dev); font-size: 1.12em; line-height: 1.75; }
+.iast { font-family: var(--f-iast); }
+
+/* top bar */
+.bar {
+  position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center;
+  gap: .5rem 1.25rem; padding: .55rem max(16px, calc((100% - 1120px) / 2));
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
+  backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); font-family: var(--f-ui); font-size: 14px;
+}
+.brand { color: var(--ink); text-decoration: none; font-weight: 500; }
+.brand .dev { font-size: 1.15em; }
+html[data-script="both"] .brand .iast { display: none; }
+.acts { display: flex; gap: 2px; flex-wrap: wrap; }
+.acts a {
+  min-width: 2.4em; text-align: center; padding: .2em .55em; border-radius: 6px; color: var(--muted);
+  text-decoration: none; font-variant-numeric: tabular-nums; font-family: var(--f-iast); font-size: 15px;
+}
+.acts a:first-child { font-family: var(--f-ui); font-size: 13px; }
+.acts a:hover { background: var(--panel); color: var(--ink); }
+.acts a[aria-current="page"] { background: var(--indigo); color: var(--ground); }
+.controls { margin-left: auto; display: flex; gap: .5rem; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.seg button, .toggle {
+  font: inherit; font-size: 13px; padding: .3em .75em; border: 0; background: transparent; color: var(--muted); cursor: pointer;
+}
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[data-script="dev"] { font-family: var(--f-dev); font-size: 15px; padding-top: .15em; padding-bottom: .15em; }
+.seg button[aria-pressed="true"] { background: var(--indigo-soft); color: var(--indigo); font-weight: 700; }
+.toggle { border: 1px solid var(--rule); border-radius: 8px; }
+.toggle[aria-pressed="true"] { background: var(--indigo-soft); color: var(--indigo); font-weight: 700; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px 4rem; }
+
+/* act head */
+.act-head { padding: 3.2rem 0 1.6rem; border-bottom: 1px solid var(--rule); margin-bottom: 1rem; }
+.act-no { margin: 0; font-family: var(--f-ui); font-size: 13px; letter-spacing: .12em; color: var(--sindura); font-weight: 700; }
+.act-no .roman { margin-left: .8em; color: var(--faint); font-family: var(--f-iast); letter-spacing: .08em; font-weight: 400; }
+.act-head h1 { margin: .35rem 0 .8rem; font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.h-jp { display: block; font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+.h-skt { display: block; font-size: 1.15rem; font-weight: 400; color: var(--muted); margin-top: .35rem; }
+.h-skt .iast { font-style: italic; }
+.synopsis { max-width: 46em; margin: 0 0 .6rem; color: var(--ink); }
+.act-meta { margin: 0; font-family: var(--f-ui); font-size: 13px; color: var(--faint); }
+
+.colhead {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2.75rem; position: sticky; top: 2.9rem; z-index: 5;
+  background: var(--ground); padding: .45rem 0 .35rem; border-bottom: 1px solid var(--rule);
+  font-family: var(--f-ui); font-size: 11px; letter-spacing: .14em; color: var(--faint);
+}
+
+/* rows */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 2.75rem; padding: .55rem 0; }
+.row + .row { border-top: 1px dashed color-mix(in srgb, var(--rule) 70%, transparent); }
+.skt { font-size: 1.04rem; line-height: 1.8; }
+.skt .tx .iast { font-size: 1.03rem; }
+.jp { font-size: .98rem; }
+.sp { display: block; font-size: 12.5px; letter-spacing: .06em; color: var(--indigo); margin-bottom: .1rem; }
+.skt .sp .iast { font-family: var(--f-iast); font-variant: small-caps; letter-spacing: .07em; font-size: 15px; }
+.skt .sp .dev { font-size: 15px; }
+.jp .sp { font-family: var(--f-ui); font-weight: 700; }
+.sd { color: var(--muted); font-style: italic; }
+.jp .sd { font-style: normal; }
+.row.stage { padding: .25rem 0; }
+.row.stage .tx { font-size: .93em; }
+
+/* section headings */
+.sec {
+  display: flex; flex-direction: column; align-items: center; gap: .1rem; margin: 2.4rem 0 1rem; padding: .8rem 0;
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-weight: 400; text-align: center;
+}
+.sec-skt { font-size: 1.05rem; }
+.sec-skt .iast { font-style: italic; }
+.sec-jp { font-family: var(--f-ui); font-size: 12.5px; letter-spacing: .14em; color: var(--sindura); font-weight: 700; }
+
+/* verses */
+.verse { margin: .9rem 0; padding: .9rem 1.1rem 1rem; background: var(--panel); border-radius: 10px; }
+.verse figcaption {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .9rem; margin-bottom: .2rem;
+  font-family: var(--f-ui); font-size: 12px; color: var(--faint);
+}
+.vnum { font-family: var(--f-iast); font-size: 15px; font-weight: 700; color: var(--indigo); text-decoration: none; font-variant-numeric: tabular-nums; }
+.vnum:hover { text-decoration: underline; }
+.metre { font-family: var(--f-iast); font-style: italic; font-size: 14px; color: var(--muted); }
+.vlabel { color: var(--muted); }
+.verse .row { padding: .2rem 0; }
+.vtext { margin: 0; }
+.skt .vtext { font-size: 1.1rem; line-height: 1.9; }
+.skt .vtext .dev { font-size: 1.16em; line-height: 1.85; }
+.jp .vtext { line-height: 1.95; }
+.vsp { display: block; font-family: var(--f-ui); font-size: 12px; letter-spacing: .06em; color: var(--indigo); margin-top: .3rem; }
+.iast .vsp { font-family: var(--f-iast); font-variant: small-caps; font-size: 14px; }
+.interj { display: block; margin: .35rem 0 .45rem; padding-left: .8rem; border-left: 2px solid var(--rule); font-size: .92em; line-height: 1.7; }
+.interj .vsp { margin-top: 0; }
+.interj + br { display: none; }
+.vn { color: var(--faint); font-size: .85em; white-space: nowrap; }
+
+/* notes */
+.note {
+  margin: -.3rem 0 1.1rem 1.1rem; padding: .7rem 1rem .75rem; background: var(--note);
+  border-left: 2px solid var(--sindura); border-radius: 0 8px 8px 0; font-size: .9rem; line-height: 1.8; color: var(--ink);
+}
+.verse + .note { margin-top: -.55rem; }
+.note-label { display: block; font-family: var(--f-ui); font-size: 11px; font-weight: 700; letter-spacing: .14em; color: var(--sindura); margin-bottom: .15rem; }
+.note p { margin: 0 0 .35rem; max-width: 62em; }
+.note p:last-child { margin-bottom: 0; }
+.note .t { font-family: var(--f-iast); }
+html.no-notes .note { display: none; }
+
+.colophon { text-align: center; margin: 3rem 0 1.5rem; font-size: 1.05rem; color: var(--muted); }
+.colophon .iast { font-style: italic; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--f-ui); font-size: 14px; }
+.pager .next { margin-left: auto; }
+.foot { max-width: 1120px; margin: 0 auto; padding: 1.5rem 16px 3rem; font-family: var(--f-ui); font-size: 12.5px; color: var(--faint); border-top: 1px solid var(--rule); }
+
+@media (max-width: 760px) {
+  body { font-size: 15.5px; }
+  html { scroll-padding-top: 1rem; }
+  .bar { position: static; gap: .4rem .8rem; padding: .5rem 16px; }
+  .brand { width: 100%; }
+  .controls { margin-left: 0; }
+  .colhead { display: none; }
+  .row { grid-template-columns: 1fr; gap: .25rem; }
+  .row .jp { padding-left: .8rem; border-left: 2px solid var(--rule); }
+  .verse { padding: .8rem .85rem; margin-left: -4px; margin-right: -4px; }
+  .note { margin-left: .4rem; }
+}
+@media print {
+  .bar, .pager { display: none; }
+  .colhead { position: static; }
+  .verse { break-inside: avoid; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* overview page */
+.toc-head .synopsis { max-width: 50em; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .75rem; margin-top: 1.4rem; max-width: 760px; }
+.stats div { background: var(--panel); border-radius: 10px; padding: .7rem .9rem; display: flex; flex-direction: column; }
+.stats b { font-family: var(--f-iast); font-size: 2rem; line-height: 1.1; color: var(--indigo); font-variant-numeric: tabular-nums; }
+.stats span { font-family: var(--f-ui); font-size: 12px; color: var(--muted); }
+.toc-h { font-size: 1.35rem; font-weight: 600; margin: 2.6rem 0 .8rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+.sub { font-size: 1rem; font-weight: 600; margin: 0 0 .5rem; }
+.lead { max-width: 46em; margin: 0 0 1rem; color: var(--muted); font-size: .95rem; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th { font-family: var(--f-ui); font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+td { padding: .55rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--f-iast); }
+td.zero { color: var(--faint); }
+td.tot { font-weight: 700; }
+td.ro, .ro { font-family: var(--f-iast); font-weight: 700; color: var(--indigo); }
+td a { color: inherit; text-decoration: none; } td a:hover { color: var(--indigo); text-decoration: underline; }
+.sk { font-family: var(--f-iast); font-style: italic; color: var(--muted); }
+.sk .dev { font-style: normal; }
+html[data-script="both"] .sk .iast { display: none; }
+table.toc td:nth-child(2) a { font-weight: 600; }
+.figwrap { overflow-x: auto; background: var(--panel); border-radius: 10px; padding: .6rem; }
+svg.flow { width: 100%; min-width: 620px; height: auto; display: block; font-family: var(--f-ui); }
+.flow .tl { stroke: var(--ink); stroke-width: 2; } .flow .tl.gap { stroke-dasharray: 3 5; stroke: var(--faint); }
+.flow .node circle { fill: var(--indigo); stroke: var(--panel); stroke-width: 2; }
+.flow .node:hover circle, .flow a:focus-visible circle { fill: var(--sindura); }
+.flow .nl { fill: var(--ground); font-family: var(--f-iast); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.flow .nt { fill: var(--ink); font-size: 12px; text-anchor: middle; }
+.flow .gapl, .flow .cap { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+.flow .cap { fill: var(--sindura); font-weight: 700; letter-spacing: .08em; }
+.flow .br { fill: none; stroke: var(--faint); stroke-width: 1; } .flow .bl { fill: var(--muted); font-size: 11px; text-anchor: middle; }
+.two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; margin-top: 2rem; align-items: start; }
+.fig { margin: 0; } .fig figcaption, .sub { font-family: var(--f-ui); font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: .4rem; }
+.figcap { font-family: var(--f-ui); font-size: 12px; color: var(--faint); margin: .3rem 0 0; }
+svg.chart { width: 100%; height: auto; display: block; font-family: var(--f-iast); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; } .chart .axis { stroke: var(--faint); stroke-width: 1; }
+.chart .tick { fill: var(--faint); font-size: 11px; text-anchor: end; }
+.chart .xl { fill: var(--muted); font-size: 13px; text-anchor: middle; font-weight: 700; }
+.chart .val { fill: var(--ink); font-size: 12px; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.chart .mark { fill: var(--indigo); } .chart .hit { fill: transparent; }
+.chart .bar:hover .mark, .chart .bar:focus .mark { fill: var(--sindura); } .chart .bar:focus { outline: none; }
+.syn { display: grid; gap: 1.2rem; }
+.syn-a { padding: 1rem 1.2rem; background: var(--panel); border-radius: 10px; }
+.syn-a h3 { margin: 0 0 .4rem; font-size: 1.1rem; } .syn-a h3 a { color: var(--ink); text-decoration: none; } .syn-a h3 a:hover { color: var(--indigo); }
+.syn-a h3 .ro { margin-right: .7rem; }
+.syn-a > p { margin: 0 0 .8rem; max-width: 50em; }
+.syn-a blockquote { margin: 0; padding: .7rem 1rem; border-left: 2px solid var(--indigo); background: var(--ground); border-radius: 0 8px 8px 0; display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 2rem; }
+.q-skt, .q-jp { margin: 0; line-height: 1.85; font-size: .95rem; } .q-skt .iast { font-style: italic; }
+.syn-a cite { grid-column: 1 / -1; font-style: normal; font-family: var(--f-iast); font-size: 13px; }
+.ednotes { max-width: 50em; font-size: .95rem; } .ednotes p { margin: 0 0 .8rem; }
+@media (max-width: 760px) {
+  .two { grid-template-columns: 1fr; }
+  .syn-a blockquote { grid-template-columns: 1fr; }
+}
+
+/* Japanese dashes and ellipses: keep them in the Japanese face, not the Latin one */
+.jd { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif; }
+
+.sitetop { font-size: 12.5px; color: var(--muted); text-decoration: none; }
+.sitetop:hover { color: var(--indigo); }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="sitetop" href="../index.html">← 対訳一覧</a>
+  <a class="brand" href="index.html"><span class="dev" lang="sa-Deva">उत्तररामचरितम्</span><span class="iast" lang="sa-Latn">Uttararāmacaritam</span></a>
+  <nav class="acts" aria-label="幕"><a href="index.html">総覧</a><a href="act1.html">I</a><a href="act2.html">II</a><a href="act3.html">III</a><a href="act4.html">IV</a><a href="act5.html" aria-current="page">V</a><a href="act6.html">VI</a><a href="act7.html">VII</a></nav>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="サンスクリットの文字">
+      <button type="button" data-script="dev">देव</button>
+      <button type="button" data-script="iast">IAST</button>
+      <button type="button" data-script="both">併記</button>
+    </div>
+    <button type="button" class="toggle" data-notes aria-pressed="true">注</button>
+  </div>
+</header>
+<main>
+<section class="act-head">
+  <p class="act-no">第五幕<span class="roman">Act V</span></p>
+  <h1><span class="h-jp">王子の武勇</span><span class="h-skt"><span class="dev" lang="sa-Deva">कुमारविक्रमो नाम पञ्चमोऽङ्कः</span><span class="iast" lang="sa-Latn">kumāravikramo nāma pañcamo 'ṅkaḥ</span></span></h1>
+  <p class="synopsis">祭馬を奪ったラヴァは、ジュリンバカの神器で護衛の大軍を立ちすくませる。軍を率いるラクシュマナの子チャンドラケートゥが、老御者スマントラとともに駆けつける。若い二人の勇士は互いに一目で心惹かれながらも、戦士の掟に従って対峙する。ラヴァがラーマの馬祀祭の宣言をなじり、ラーマの過去の行いにまで言い及ぶと、チャンドラケートゥは怒り、二人は戦いの場へと向かう。</p>
+  <p class="act-meta">偈 36 ・ ヴァールミーキの庵の近く、戦場</p>
+</section>
+<div class="colhead" aria-hidden="true"><span>原文</span><span>和訳</span></div><h3 class="sec"><span class="sec-skt"><span class="dev" lang="sa-Deva">चूलिका</span><span class="iast" lang="sa-Latn">cūlikā</span></span><span class="sec-jp">幕間（舞台裏の声）</span></h3>
+<div class="row">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(नेपथ्ये)</span> भो भोः सैनिकाः जातं जातमवलम्बनमस्माकम् —</span><span class="iast" lang="sa-Latn"><span class="sd">(nepathye)</span> bho bhoḥ sainikāḥ, jātaṃ jātam avalambanam asmākam —</span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（舞台裏で）</span>おい、兵士たち、援軍だ、われらに援軍が来たぞ<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-1">
+<figcaption><a class="vnum" href="#v5-1">V.1</a>
+<span class="metre">praharṣiṇī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<p class="vtext"><span class="dev" lang="sa-Deva">नन्वेष त्वरितसुमन्त्रनुद्यमान प्रोद्वल्गत्प्रजवितवाजिना रथेन ।<br>उत्खातप्रचलितकोविदारकेतुः श्रुत्वा नः प्रधनमुपैति चन्द्रकेतुः ॥ १ ॥</span><span class="iast" lang="sa-Latn">nanv eṣa tvaritasumantranudyamāna-<br>prodvalgatprajavitavājinā rathena<br><br>utkhātapracalitakovidāraketuḥ<br>śrutvā naḥ pradhanam upaiti candraketuḥ <span class="vn">‖ 1 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">見よ、スマントラにせきたてられて躍りあがるように<br>疾駆する駿馬の引く戦車に乗り、<br>でこぼこの地に揺れるコーヴィダーラの旗を掲げて、<br>われらの戦いを聞きつけたチャンドラケートゥがやって来る。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>第2・3パーダ、OCR は乱れている（<i class="t">vyāvelagat…</i>、<i class="t">udghota…</i>）。注の <i class="t">prodvalgāḥ … prajavitāḥ vājinaḥ</i>、<i class="t">utkhāteṣu nimnonnatapradeśeṣu pracalita…</i> に従って復元した（韻律 praharṣiṇī）。コーヴィダーラ樹はラグ家の旗の紋章。</p></aside>
+<div class="row stage">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(ततः प्रविशति सुमन्त्रसारथिना रथेन धनुष्पाणिः साद्भुतहर्षसंभ्रमश्चन्द्रकेतुः)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(tataḥ praviśati sumantrasārathinā rathena dhanuṣpāṇiḥ sādbhutaharṣasaṃbhramaś candraketuḥ)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（スマントラを御者とする戦車に乗り、弓を手に、驚きと喜びに胸をはずませたチャンドラケートゥが登場する）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आर्य सुमन्त्र पश्य पश्य —</span><span class="iast" lang="sa-Latn">ārya sumantra, paśya paśya —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">スマントラ殿、ごらんなさい、ごらんなさい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-2">
+<figcaption><a class="vnum" href="#v5-2">V.2</a>
+<span class="metre">mālinī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">किरति कलितकिंचित्कोपरज्यन्मुखश्रीरविरतगुनगुञ्जत्कोटिना कार्मुकेण ।<br>समरशिरसि चञ्चत्पञ्चचूडश्चमूनामुपरि शरतुषारं कोऽप्ययं वीरपोतः ॥ २ ॥</span><span class="iast" lang="sa-Latn">kirati kalitakiṃcitkoparajyanmukhaśrīr<br>aviratagunaguñjatkoṭinā kārmukeṇa<br><br>samaraśirasi cañcatpañcacūḍaś camūnām<br>upari śaratuṣāraṃ ko 'py ayaṃ vīrapotaḥ <span class="vn">‖ 2 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">かすかな怒りに顔の美しさを赤く染め、<br>絶えず弦の唸る弓の先から、<br>戦の最前線で、五つの巻き髪を揺らしながら、<br>軍勢の上に矢の霰を降らせている<span class="jd">——</span>この若い勇士はいったい何者か。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>第1パーダ、OCR <i class="t">koparamya</i> は韻律（mālinī）に合わない。注の「わずかな怒りに赤らむ顔の美しさ」に従い <i class="t">koparajyanmukhaśrīḥ</i> と解する。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आश्चर्यमाश्चर्यम् —</span><span class="iast" lang="sa-Latn">āścaryam āścaryam —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">不思議だ、不思議だ<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-3">
+<figcaption><a class="vnum" href="#v5-3">V.3</a>
+<span class="metre">mālinī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">मुनिजनशिशुरेकः सर्वतः सैन्यकाये नव इव रघुवंशस्याप्रसिद्धः प्ररोहः ।<br>दलितकरिकपोलग्रन्थिटंकारघोर ज्वलितशरसहस्रः कौतुकं मे करोति ॥ ३ ॥</span><span class="iast" lang="sa-Latn">munijanaśiśur ekaḥ sarvataḥ sainyakāye<br>nava iva raghuvaṃśasyāprasiddhaḥ prarohaḥ<br><br>dalitakarikapolagranthiṭaṃkāraghora-<br>jvalitaśarasahasraḥ kautukaṃ me karoti <span class="vn">‖ 3 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">仙人の子がただひとり、軍勢のただなかで四方に向かい<span class="jd">——</span><br>ラグ家の、まだ知られていない新しい若芽のように<span class="jd">——</span><br>象の頬のこぶを打ち砕く、恐ろしい音を立てて<br>燃えさかる千の矢を放っている。そのさまに私の胸は躍る。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आयुष्मन् —</span><span class="iast" lang="sa-Latn">āyuṣman —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-4">
+<figcaption><a class="vnum" href="#v5-4">V.4</a>
+<span class="metre">puṣpitāgrā</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अतिशयितसुरासुरप्रभावं शिशुमवलोक्य तथैव तुल्यरूपम् ।<br>कुशिकसुतमखद्विषां प्रमाथे धृतधनुषं रघुनन्दनं स्मरामि ॥ ४ ॥</span><span class="iast" lang="sa-Latn">atiśayitasurāsuraprabhāvaṃ<br>śiśum avalokya tathaiva tulyarūpam<br><br>kuśikasutamakhadviṣāṃ pramāthe<br>dhṛtadhanuṣaṃ raghunandanaṃ smarāmi <span class="vn">‖ 4 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">神々をも阿修羅をもしのぐ力をもち、<br>姿までもそっくりなこの少年を見ていると、<br>クシカの子<span class="sd">（ヴィシュヴァーミトラ）</span>の祭祀を邪魔する者どもを打ち砕いたとき、<br>弓を手にしていたラグ家の喜び<span class="sd">（ラーマ）</span>を思い出します。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">मम त्वेकमुद्दिश्य भूयसामारम्भ इति हृदयमपत्रपते —</span><span class="iast" lang="sa-Latn">mama tv ekam uddiśya bhūyasām ārambha iti hṛdayam apatrapate —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">ただひとりの相手に大勢でかかっているのかと思うと、私は恥ずかしい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-5">
+<figcaption><a class="vnum" href="#v5-5">V.5</a>
+<span class="metre">pṛthvī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अयं हि शिशुरेककः समरभारभूरिस्फुरत् करालकरकन्दलीकलितशस्त्रजालैर्बलैः ।<br>क्वणत्कनककिङ्किणीझणझणायितस्यन्दनैरमन्दमददुर्दिनद्विरदवारिदैरावृतः ॥ ५ ॥</span><span class="iast" lang="sa-Latn">ayaṃ hi śiśur ekakaḥ samarabhārabhūrisphurat-<br>karālakarakandalīkalitaśastrajālair balaiḥ<br><br>kvaṇatkanakakiṅkiṇījhaṇajhaṇāyitasyandanair<br>amandamadadurdinadviradavāridair āvṛtaḥ <span class="vn">‖ 5 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">この少年はただひとりで、戦の重みにいきり立って<br>恐ろしい若芽のような手に武器の網をかまえた軍勢に、<br>黄金の鈴をちりんちりんと鳴らす戦車に、<br>さかんな発情の汗を雨雲のように降らせる象の群れに、囲まれているのだから。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>第1パーダ、OCR <i class="t">śiśurekaḥ</i> は一音節不足で、注の <i class="t">ayam ekakaḥ śiśuḥ</i> に従う。第3パーダも OCR <i class="t">kanakiṅkiṇī</i> を <i class="t">kanakakiṅkiṇī</i> と補う（韻律 pṛthvī）。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">वत्स एभिः समस्तैरपि किमस्य किं पुनर्व्यस्तैः ।</span><span class="iast" lang="sa-Latn">vatsa, ebhiḥ samastair api kim asya, kiṃ punar vyastaiḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君、この者たちが束になってかかっても、この子に何ができましょう。ばらばらなら、なおさらです。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आर्य त्वर्यतां त्वर्यताम् । अनेन हि महानाश्रितजनप्रमथोऽस्माकमारब्धः । तथा हि —</span><span class="iast" lang="sa-Latn">ārya, tvaryatāṃ tvaryatām. anena hi mahān āśritajanapramatho 'smākam ārabdhaḥ. tathā hi —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">スマントラ殿、急いで、急いでください。この子はわが配下の者たちを大いに打ち倒しはじめています。ごらんなさい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-6">
+<figcaption><a class="vnum" href="#v5-6">V.6</a>
+<span class="metre">śārdūlavikrīḍita</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">आगर्जद्गिरिकुञ्जकुञ्जरघटाविस्तीर्णकर्णज्वरं ज्यानिर्घोषममन्ददुन्दुभिरवैराध्मातमुज्जृम्भयन् ।<br>वेल्लद्भैरवरुण्डमुण्डनिकरैर्वीरो विधत्ते भुवं तृप्यत्कालकरालवक्त्रविघसव्याकीर्यमाणामिव ॥ ६ ॥</span><span class="iast" lang="sa-Latn">āgarjadgirikuñjakuñjaraghaṭāvistīrṇakarṇajvaraṃ<br>jyānirghoṣam amandadundubhiravair ādhmātam ujjṛmbhayan<br><br>vellad bhairavaruṇḍamuṇḍanikarair vīro vidhatte bhuvaṃ<br>tṛpyatkālakarālavaktravighasavyākīryamāṇām iva <span class="vn">‖ 6 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">山の茂みに咆える象の群れの耳を熱病のように苦しめる弓弦の響きを、<br>激しい太鼓の音にふくらませて、轟かせながら、<br>この勇士は、のたうつ恐ろしい首なしの胴と首の山で、大地を<br>飽き足りた死神の恐ろしい口からこぼれ落ちる食べ残しが散らばっているかのようにしている。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(स्वगतम्)</span> कथमीदृशेन सह वत्सस्य चन्द्रकेतोर्द्वन्द्वसंप्रहारमनुजानीमः । <span class="sd">(विचिन्त्य)</span> अथ वा इक्ष्वाकुकुलवृद्धाः खलु वयम् । प्राप्ते चेदानीं रणे का गतिः ।</span><span class="iast" lang="sa-Latn"><span class="sd">(svagatam)</span> katham īdṛśena saha vatsasya candraketor dvandvasaṃprahāram anujānīmaḥ. <span class="sd">(vicintya)</span> atha vā ikṣvākukulavṛddhāḥ khalu vayam. prāpte cedānīṃ raṇe kā gatiḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx"><span class="sd">（傍白）</span>このような者を相手に、若君チャンドラケートゥの一騎打ちをどうして許せようか。<span class="sd">（考えて）</span>いや、私はイクシュヴァーク家に仕えて年を重ねた身だ。いざ戦となった以上、ほかにどんな道があろう。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सविस्मयलज्जासंभ्रमम्)</span> हन्त धिक् प्रतिनिवृत्तानि सर्वतः सैन्यानि मम ।</span><span class="iast" lang="sa-Latn"><span class="sd">(savismayalajjāsaṃbhramam)</span> hanta dhik, pratinivṛttāni sarvataḥ sainyāni mama.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx"><span class="sd">（驚き、恥じ、あわてて）</span>ああ、なんたることだ。わが軍が四方で退いてゆく。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(रथवेगमभिनीय)</span> आयुष्मन् एष ते वाग्विषयीभूतः स वीरः ।</span><span class="iast" lang="sa-Latn"><span class="sd">(rathavegam abhinīya)</span> āyuṣman, eṣa te vāgviṣayībhūtaḥ sa vīraḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx"><span class="sd">（戦車を急がせるしぐさをして）</span>若君、あの勇士は、もう声の届くところにおります。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(विस्मृतिमभिनीय)</span> आर्य किमस्य नामधेयमाख्यातमाह्वायकैः ।</span><span class="iast" lang="sa-Latn"><span class="sd">(vismṛtim abhinīya)</span> ārya, kim asya nāmadheyam ākhyātam āhvāyakaiḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx"><span class="sd">（うっかりしていた様子で）</span>スマントラ殿、伝令はあの子の名を何と告げていましたか。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">लव इति ।</span><span class="iast" lang="sa-Latn">lava iti.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">ラヴァと。</span>
+</div></div>
+<figure class="verse" id="v5-7">
+<figcaption><a class="vnum" href="#v5-7">V.7</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">भो भो लव महाबाहो किमेभिस्तव सैनिकैः ।<br>एषोऽहमेहि मामेव तेजस्तेजसि शाम्यतु ॥ ७ ॥</span><span class="iast" lang="sa-Latn">bho bho lava mahābāho kim ebhis tava sainikaiḥ <br>eṣo 'ham ehi mām eva tejas tejasi śāmyatu <span class="vn">‖ 7 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">おい、おい、腕たくましきラヴァよ、こんな兵士たちを相手にして何になる。<br>私はここだ。私にかかってこい。光は光によってこそ鎮まるべきなのだ。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">कुमार पश्य पश्य —</span><span class="iast" lang="sa-Latn">kumāra, paśya paśya —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君、ごらんなさい、ごらんなさい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-8">
+<figcaption><a class="vnum" href="#v5-8">V.8</a>
+<span class="metre">aupacchandasika</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">विनिवर्तत एष वीरपोतः पृतनानिर्मथनात्त्वयोपहूतः ।<br>स्तनयित्नुरवादिभावलीनामवमर्दादिव दृप्तसिंहशावः ॥ ८ ॥</span><span class="iast" lang="sa-Latn">vinivartata eṣa vīrapotaḥ<br>pṛtanānirmathanāt tvayopahūtaḥ<br><br>stanayitnuravād ibhāvalīnām<br>avamardād iva dṛptasiṃhaśāvaḥ <span class="vn">‖ 8 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">あなたに呼ばれて、この若い勇士は<br>軍勢を打ち砕くのをやめて引きかえしてくる<span class="jd">——</span><br>雷鳴を聞いて、象の群れを踏みしだくのをやめる<br>誇り高い獅子の子のように。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>第3・4パーダ、OCR <i class="t">stanayitnurivādibhāvalīnām … dattamaṃhaśāvaḥ</i> は乱れている。韻律（aupacchandasika）と文脈から <i class="t">stanayitnuravād ibhāvalīnām avamardād iva dṛptasiṃhaśāvaḥ</i> と解する。</p></aside>
+<div class="row stage">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(ततः प्रविशति धीरोद्धतपरिक्रमो लवः)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(tataḥ praviśati dhīroddhataparikramo lavaḥ)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（勇ましく荒々しい足どりでラヴァが登場する）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">साधु राजपुत्र साधु । सत्यमैक्ष्वाकः खल्वसि । तदहमागत एवास्मि ।</span><span class="iast" lang="sa-Latn">sādhu rājaputra sādhu. satyam aikṣvākaḥ khalv asi. tad aham āgata evāsmi.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">あっぱれ、王子、あっぱれ。まことにイクシュヴァークの子だ。さあ、私はここに来たぞ。</span>
+</div></div>
+<div class="row stage">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(नेपथ्ये महान्कलकलः)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(nepathye mahān kalakalaḥ)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（舞台裏で大きな騒ぎ）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सावष्टम्भं परावृत्य)</span> आः कथमिदानीं भग्ना अपि प्रतिनिवृत्य युद्धाभिसारिणः पर्यवष्टभ्नन्ति मां चमूपतयः । धिग्जाल्मान् —</span><span class="iast" lang="sa-Latn"><span class="sd">(sāvaṣṭambhaṃ parāvṛtya)</span> āḥ, katham idānīṃ bhagnā api pratinivṛtya yuddhābhisāriṇaḥ paryavaṣṭabhnanti māṃ camūpatayaḥ. dhig jālmān —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx"><span class="sd">（昂然とふりかえって）</span>なに、いったん崩れた隊長どもが、また戻ってきて私を取り囲もうとするのか。愚か者どもめ<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-9">
+<figcaption><a class="vnum" href="#v5-9">V.9</a>
+<span class="metre">śikhariṇī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अयं शैलाघातक्षुभितवडवावक्त्रहुतभुक् प्रचण्डक्रोधार्चिर्निचयकवलत्वं व्रजतु मे ।<br>समन्तादुत्सर्पद्घनतुमुलसेनाकलकलः पयोराशेरोघः प्रलयपवनास्फालित इव ॥ ९ ॥</span><span class="iast" lang="sa-Latn">ayaṃ śailāghātakṣubhitavaḍavāvaktrahutabhuk-<br>pracaṇḍakrodhārcirnicayakavalatvaṃ vrajatu me<br><br>samantād utsarpadghanatumulasenākalakalaḥ<br>payorāśer oghaḥ pralayapavanāsphālita iva <span class="vn">‖ 9 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">四方から押し寄せる、濃く騒がしいこの軍勢のどよめきは、<br>世の終わりの風に打たれた大海の潮のようだが<span class="jd">——</span><br>山にかき乱された海底の火<span class="sd">（ヴァダヴァーの口の火）</span>のように激しい<br>私の怒りの炎の、ひと口の餌食となるがよい。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>マンダラ山に攪拌された海の底で燃える「牝馬の口の火」（<i class="t">vaḍavāmukhāgni</i>）に、自らの怒りを喩える。</p></aside>
+<div class="row stage">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सवेगं परिक्रामति)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(savegaṃ parikrāmati)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（勢いよく歩きまわる）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">भो भोः कुमार —</span><span class="iast" lang="sa-Latn">bho bhoḥ kumāra —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">おい、おい、王子よ<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-10">
+<figcaption><a class="vnum" href="#v5-10">V.10</a>
+<span class="metre">vasantatilakā</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अत्यद्भुतादपि गुणातिशयात्प्रियो मे तस्मात्सखा त्वमसि यन्मम तत्तवैव ।<br>तत्किं निजे परिजने कदनं करोषि नन्वेष दर्पनिकषस्तव चन्द्रकेतुः ॥ १० ॥</span><span class="iast" lang="sa-Latn">atyadbhutād api guṇātiśayāt priyo me<br>tasmāt sakhā tvam asi yan mama tat tavaiva<br><br>tat kiṃ nije parijane kadanaṃ karoṣi<br>nanv eṣa darpanikaṣas tava candraketuḥ <span class="vn">‖ 10 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">あまりに驚くべき徳のゆえに、そなたは私にとって愛しい。<br>だからそなたは友であり、私のものはそなたのものでもある。<br>それなのに、なぜ身内の者たちを打ち倒すのか。<br>そなたの誇りを試す試金石なら、このチャンドラケートゥがここにいるではないか。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सहर्षसंभ्रमं परावृत्य)</span> अहो महानुभावस्य प्रसन्नकर्कशा वीरवचनप्रयुक्तिर्विकर्तनकुलकुमारस्य । तत्किमेभिरेनमेव तावत्संभावयामि ।</span><span class="iast" lang="sa-Latn"><span class="sd">(saharṣasaṃbhramaṃ parāvṛtya)</span> aho mahānubhāvasya prasannakarkaśā vīravacanaprayuktir vikartanakulakumārasya. tat kim ebhir enam eva tāvat saṃbhāvayāmi.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx"><span class="sd">（喜び勇んでふりかえり）</span>ほう、この太陽の家の高貴な王子の、さわやかでいて手ごわい勇士のことばよ。では、こんな者たちはおいて、まずこの方のお相手をしよう。</span>
+</div></div>
+<div class="row stage">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(पुनर्नेपथ्ये कलकलः)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(punar nepathye kalakalaḥ)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（ふたたび舞台裏で騒ぎ）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सक्रोधनिर्वेदम्)</span> आः कदर्थितोऽहमेभिर्वीरसंवादविघ्नकारिभिः पापैः । <span class="sd">(तदभिमुखं परिक्रामति)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(sakrodhanirvedam)</span> āḥ, kadarthito 'ham ebhir vīrasaṃvādavighnakāribhiḥ pāpaiḥ. <span class="sd">(tadabhimukhaṃ parikrāmati)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx"><span class="sd">（怒り、うんざりして）</span>ええい、勇士どうしの語らいを邪魔するこの悪党どもに、ひどい目にあわされる。<span class="sd">（そちらへ向かって歩く）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आर्य दृश्यतां द्रष्टव्यमेतत् —</span><span class="iast" lang="sa-Latn">ārya, dṛśyatāṃ draṣṭavyam etat —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">スマントラ殿、これは見ものです<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-11">
+<figcaption><a class="vnum" href="#v5-11">V.11</a>
+<span class="metre">vasantatilakā</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">दर्पेण कौतुकवता मयि बद्धलक्ष्यः पश्चाद्बलैरनुसृतोऽयमुदीर्णधन्वा ।<br>द्वेधा समुद्धतमरुत्त्तरलस्य धत्ते मेघस्य माघवतचापधरस्य लक्ष्मीम् ॥ ११ ॥</span><span class="iast" lang="sa-Latn">darpeṇa kautukavatā mayi baddhalakṣyaḥ<br>paścād balair anusṛto 'yam udīrṇadhanvā<br><br>dvedhā samuddhatamarutttaralasya dhatte<br>meghasya māghavatacāpadharasya lakṣmīm <span class="vn">‖ 11 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">腕を試したいという誇りから私に狙いを定め、<br>後ろからは軍勢に追われて、この子は弓を高くかかげている<span class="jd">——</span><br>向かい合う二方からの風に揺れる、<br>虹を帯びた雨雲のような姿を見せて。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">कुमार एवैनं द्रष्टुमपि जानाति । वयं तु केवलं परवन्तो विस्मयेन ।</span><span class="iast" lang="sa-Latn">kumāra evainaṃ draṣṭum api jānāti. vayaṃ tu kevalaṃ paravanto vismayena.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君だけが、この子をまことに見る目をおもちです。私どもは、ただ驚きに我を失うばかり。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">भो भो राजानः —</span><span class="iast" lang="sa-Latn">bho bho rājānaḥ —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">おい、おい、将たちよ<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-12">
+<figcaption><a class="vnum" href="#v5-12">V.12</a>
+<span class="metre">mandākrāntā</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">संख्यातीतैर्द्विरदतुरगस्यन्दनस्थैः पदातावत्रैकस्मिन्कवचनिचितैर्नद्धमौञ्जोत्तरीये ।<br>कालज्येष्ठैरभिनववयःकाम्यकाये भवद्भिर्योऽयं बद्धो युधि परिकरस्तेन धिग्वो धिगस्मान् ॥ १२ ॥</span><span class="iast" lang="sa-Latn">saṃkhyātītair dviradaturagasyandanasthaiḥ padātāv<br>atraikasmin kavacanicitair naddhamauñjottarīye<br><br>kālajyeṣṭhair abhinavavayaḥkāmyakāye bhavadbhir<br>yo 'yaṃ baddho yudhi parikaras tena dhig vo dhig asmān <span class="vn">‖ 12 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">数知れぬ、象や馬や戦車に乗り、鎧に身をかためたあなたがたが、<br>下衣にムンジャ草の帯を締めたこの徒歩のただひとりの子に向かって<span class="jd">——</span><br>年かさのあなたがたが、若く愛らしい体のこの子に向かって<span class="jd">——</span><br>戦場で寄ってたかってかかったとは。あなたがたに恥あれ、われらに恥あれ。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>第2パーダ後半、OCR <i class="t">madhyamonttarīye</i> は一音節不足。注の「<i class="t">naddha</i>…<i class="t">uttarīye</i>（上衣を結んだこの子に）」に従い <i class="t">naddhamauñjottarīye</i> と推定した（韻律 mandākrāntā）。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सोन्माथम्)</span> कथमनुकम्पते नाम । <span class="sd">(विचिन्त्य)</span> भवतु कालहरणप्रतिषेधाय जृम्भकास्त्रेण तावत्सैन्यानि संस्तम्भयामि । <span class="sd">(इति ध्यानं नाटयति)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(sonmātham)</span> katham anukampate nāma. <span class="sd">(vicintya)</span> bhavatu, kālaharaṇapratiṣedhāya jṛmbhakāstreṇa tāvat sainyāni saṃstambhayāmi. <span class="sd">(iti dhyānaṃ nāṭayati)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx"><span class="sd">（いきり立って）</span>なに、私を憐れむというのか。<span class="sd">（考えて）</span>よし、時間を無駄にしないよう、まずジュリンバカの神器で軍勢を立ちすくませてやろう。<span class="sd">（瞑想するしぐさをする）</span></span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">तत्किमकस्मादस्मत्सैन्यघोषः प्रशाम्यति ।</span><span class="iast" lang="sa-Latn">tat kim akasmād asmatsainyaghoṣaḥ praśāmyati.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">どうしたのだ、わが軍のどよめきが急に静まっていく。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">पश्याम्यधुना प्रगल्भम् ।</span><span class="iast" lang="sa-Latn">paśyāmy adhunā pragalbham.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">さあ、勇ましい方のお相手をしよう。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(ससंभ्रमम्)</span> वत्स मन्ये कुमारकेणानेन जृम्भकास्त्रमामन्त्रितमिति ।</span><span class="iast" lang="sa-Latn"><span class="sd">(sasaṃbhramam)</span> vatsa, manye kumārakeṇānena jṛmbhakāstram āmantritam iti.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx"><span class="sd">（あわてて）</span>若君、この少年はジュリンバカの神器を呼び出したのだと思います。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अत्र कः संदेहः —</span><span class="iast" lang="sa-Latn">atra kaḥ saṃdehaḥ —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">まちがいありません<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-13">
+<figcaption><a class="vnum" href="#v5-13">V.13</a>
+<span class="metre">mālinī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">व्यतिकर इव भीमस्तामसो वैद्युतश्च प्रणिहितमपि चक्षुर्ग्रस्तमुक्तं हिनस्ति ।<br>अथ लिखितमिवैतत्सैन्यमस्पन्दमास्ते नियतमजितवीर्यं जृम्भते जृम्भकास्त्रम् ॥ १३ ॥</span><span class="iast" lang="sa-Latn">vyatikara iva bhīmas tāmaso vaidyutaś ca<br>praṇihitam api cakṣur grastamuktaṃ hinasti<br><br>atha likhitam ivaitat sainyam aspandam āste<br>niyatam ajitavīryaṃ jṛmbhate jṛmbhakāstram <span class="vn">‖ 13 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">闇と稲妻とが恐ろしく入りまじったように、<br>こらした目も、呑まれては吐き出されて、くらまされる。<br>そしてこの軍勢は、絵に描いたように動かずにいる<span class="jd">——</span><br>まちがいなく、無敵の力をもつジュリンバカの神器が働いているのだ。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आश्चर्यमाश्चर्यम् —</span><span class="iast" lang="sa-Latn">āścaryam āścaryam —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">驚いた、驚いた<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-14">
+<figcaption><a class="vnum" href="#v5-14">V.14</a>
+<span class="metre">śārdūlavikrīḍita</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">पातालोदरकुञ्जपुञ्जिततमःश्यामैर्नभो जृम्भकैरुत्तप्तस्फुरदारकूटकपिलज्योतिर्ज्वलद्दीप्तिभिः ।<br>कल्पाक्षेपकठोरभैरवमरुद्व्यस्तैरवस्तीर्यते मीलन्मेघतडित्कडारकुहरैर्विन्ध्याद्रिकूटैरिव ॥ १४ ॥</span><span class="iast" lang="sa-Latn">pātālodarakuñjapuñjitatamaḥśyāmair nabho jṛmbhakair<br>uttaptasphuradārakūṭakapilajyotirjvaladdīptibhiḥ<br><br>kalpākṣepakaṭhorabhairavamarudvyastair avastīryate<br>mīlanmeghataḍitkaḍārakuharair vindhyādrikūṭair iva <span class="vn">‖ 14 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">地底の洞穴に積もった闇のように黒く、<br>灼けて輝く黄銅のような赤褐色の光に燃えるジュリンバカたちに、空はおおわれている<span class="jd">——</span><br>世の終わりの激しく恐ろしい風に吹き散らされ、<br>雲が閉ざして稲妻に赤く染まる洞をもつ、ヴィンディヤ山の峰々のようなものに。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>ジュリンバカの神器は人格をもつ存在として描かれる（第一幕第15偈参照）。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">कुतः पुनरस्य जृम्भकाणामागमः स्यात् ।</span><span class="iast" lang="sa-Latn">kutaḥ punar asya jṛmbhakāṇām āgamaḥ syāt.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">この子はどこからジュリンバカを授かったのだろう。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">भगवतः प्राचेतसादिति मन्यामहे ।</span><span class="iast" lang="sa-Latn">bhagavataḥ prācetasād iti manyāmahe.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">プラーチェータサ尊者<span class="sd">（ヴァールミーキ）</span>からだと思います。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">वत्स नैतदेवमस्त्रेषु विशेषतो जृम्भकेषु । यतः —</span><span class="iast" lang="sa-Latn">vatsa, naitad evam astreṣu, viśeṣato jṛmbhakeṣu. yataḥ —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君、神器については、とりわけジュリンバカについては、そうはまいりません。というのも<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-15">
+<figcaption><a class="vnum" href="#v5-15">V.15</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">कृशाश्वतनया ह्येते कृशाश्वात्कौशिकं गताः ।<br>अथ तत्संप्रदायेन रामभद्रे स्थिता इति ॥ १५ ॥</span><span class="iast" lang="sa-Latn">kṛśāśvatanayā hy ete kṛśāśvāt kauśikaṃ gatāḥ <br>atha tatsaṃpradāyena rāmabhadre sthitā iti <span class="vn">‖ 15 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">これらはクリシャーシュヴァの子らであり、クリシャーシュヴァからカウシカ<span class="sd">（ヴィシュヴァーミトラ）</span>に伝わり、<br>その伝授によってラーマさまのもとにあると聞いておりますから。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अपरेऽपि प्रचीयमानसत्त्वप्रकाशाः स्वयमेवं मन्त्रदृशः पश्यन्ति ।</span><span class="iast" lang="sa-Latn">apare 'pi pracīyamānasattvaprakāśāḥ svayam evaṃ mantradṛśaḥ paśyanti.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">心の光が増した者は、ほかにも自ら呪を見る者となるものです。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">वत्स सावधानो भव । परागतः स वीरः ।</span><span class="iast" lang="sa-Latn">vatsa, sāvadhāno bhava. parāgataḥ sa vīraḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君、ご用心を。あの勇士が来ました。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">कुमारौ</span><span class="iast" lang="sa-Latn">Kumārau</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(अन्योन्यं प्रति)</span> अहो प्रियदर्शनः कुमारः । <span class="sd">(सस्नेहानुरागं निर्वर्ण्य)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(anyonyaṃ prati)</span> aho priyadarśanaḥ kumāraḥ. <span class="sd">(sasnehānurāgaṃ nirvarṇya)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">二人の王子</span>
+<span class="tx"><span class="sd">（たがいに）</span>ああ、なんと見目よい王子だろう。<span class="sd">（愛しさと親しみをこめて見つめ）</span></span>
+</div></div>
+<figure class="verse" id="v5-16">
+<figcaption><a class="vnum" href="#v5-16">V.16</a>
+<span class="metre">śikhariṇī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">कुमारौ</span><span class="iast" lang="sa-Latn">Kumārau</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">यदृच्छासंवादः किमु किमु गुणानामतिशयः पुराणो वा जन्मान्तरनिबिडबद्धः परिचयः ।<br>निजो वा संबन्धः किमु विधिवशात्कोऽप्यविदितो ममैतस्मिन्दृष्टे हृदयमवधानं रचयति ॥ १६ ॥</span><span class="iast" lang="sa-Latn">yadṛcchāsaṃvādaḥ kim u kim u guṇānām atiśayaḥ<br>purāṇo vā janmāntaranibiḍabaddhaḥ paricayaḥ<br><br>nijo vā saṃbandhaḥ kim u vidhivaśāt ko 'py avidito<br>mamaitasmin dṛṣṭe hṛdayam avadhānaṃ racayati <span class="vn">‖ 16 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">たまたま気が合ったのか、それともこの人の徳が並はずれているのか、<br>前世で固く結ばれた昔なじみなのか、<br>それとも運命により、知らずにいた血の縁でもあるのか<span class="jd">——</span><br>この人を見ると、私の心は惹きつけられてやまない。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">भूयसा जीवधर्म एष यद्रसमयी कस्यचित्क्वचित्प्रीतिः यत्र लौकिकानामुपचारस्तारामैत्रकं चक्षूराग इति । तमप्रतिसंख्येयनिबन्धनं प्रेमाणमामनन्ति —</span><span class="iast" lang="sa-Latn">bhūyasā jīvadharma eṣa yad rasamayī kasyacit kvacit prītiḥ, yatra laukikānām upacāras tārāmaitrakaṃ cakṣūrāga iti. tam apratisaṃkhyeyanibandhanaṃ premāṇam āmananti —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">たいていの生き物には、ある者がある者に、何とも言えぬ親しみを覚えるということがあるものです。世間ではそれを「瞳の友情」とか「目の惚れこみ」とか呼びますが、そのわけは数えあげることのできない愛だと言われております<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-17">
+<figcaption><a class="vnum" href="#v5-17">V.17</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अहेतुः पक्षपातो यस्तस्य नास्ति प्रतिक्रिया ।<br>स हि स्नेहात्मकस्तन्तुरन्तर्मर्माणि सीव्यति ॥ १७ ॥</span><span class="iast" lang="sa-Latn">ahetuḥ pakṣapāto yas tasya nāsti pratikriyā <br>sa hi snehātmakas tantur antarmarmāṇi sīvyati <span class="vn">‖ 17 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">理由のない好意には、逆らう手だてがない。<br>それは愛でできた糸となって、心の急所の奥を縫いあわせてしまうのだから。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">कुमारौ</span><span class="iast" lang="sa-Latn">Kumārau</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(अन्योन्यमुद्दिश्य)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(anyonyam uddiśya)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">二人の王子</span>
+<span class="tx"><span class="sd">（たがいに相手を見やって）</span></span>
+</div></div>
+<figure class="verse" id="v5-18">
+<figcaption><a class="vnum" href="#v5-18">V.18</a>
+<span class="metre">praharṣiṇī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">कुमारौ</span><span class="iast" lang="sa-Latn">Kumārau</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">एतस्मिन्मसृणितराजपट्टकान्ते मोक्तव्याः कथमिव सायकाः शरीरे ।<br>यत्प्राप्तौ मम परिरम्भणाभिलाषादुन्मीलत्पुलककदम्बमङ्गमास्ते ॥ १८ ॥</span><span class="iast" lang="sa-Latn">etasmin masṛṇitarājapaṭṭakānte<br>moktavyāḥ katham iva sāyakāḥ śarīre<br><br>yatprāptau mama parirambhaṇābhilāṣād<br>unmīlatpulakakadambam aṅgam āste <span class="vn">‖ 18 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">磨いた王の宝玉<span class="sd">（ラージャパッタ）</span>のように美しいこの体に、<br>どうして矢など放てよう<span class="jd">——</span><br>この人に出会うと、抱きしめたいという思いから、<br>私の体はカダンバの花のように総毛立っているというのに。</p></div>
+</div></figure>
+<figure class="verse" id="v5-19">
+<figcaption><a class="vnum" href="#v5-19">V.19</a>
+<span class="metre">śārdūlavikrīḍita</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">कुमारौ</span><span class="iast" lang="sa-Latn">Kumārau</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">किं त्वाक्रान्तकठोरतेजसि गतिः का नाम शस्त्रं विना शस्त्रेणापि हि तेन किं न विषयो जायेत यस्येदृशः ।<br>किं वक्ष्यत्ययमेव युद्धविमुखं मामुद्यतेऽप्यायुधे वीराणां समयो हि दारुणरसः स्नेहक्रमं बाधते ॥ १९ ॥</span><span class="iast" lang="sa-Latn">kiṃ tv ākrāntakaṭhoratejasi gatiḥ kā nāma śastraṃ vinā<br>śastreṇāpi hi tena kiṃ na viṣayo jāyeta yasyedṛśaḥ<br><br>kiṃ vakṣyaty ayam eva yuddhavimukhaṃ mām udyate 'py āyudhe<br>vīrāṇāṃ samayo hi dāruṇarasaḥ snehakramaṃ bādhate <span class="vn">‖ 19 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">とはいえ、厳しい威光で迫る相手に、武器なしでどんな道があろう。<br>武器にしても、このような相手を的としないで、何の役に立とう。<br>武器が振りあげられているのに、私が戦いに背を向けたら、この人こそ何と言うだろう。<br>勇士の掟は苛酷な味わいのもので、愛の道を妨げるのだ。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(लवं निर्वर्ण्य सास्रम्, आत्मगतम्)</span> हृदय किमन्यथा परिकल्पसे —</span><span class="iast" lang="sa-Latn"><span class="sd">(lavaṃ nirvarṇya sāsram, ātmagatam)</span> hṛdaya, kim anyathā parikalpase —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx"><span class="sd">（ラヴァを見つめて涙ぐみ、傍白）</span>心よ、何をあらぬことを思い描くのか<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-20">
+<figcaption><a class="vnum" href="#v5-20">V.20</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">मनोरथस्य यद्बीजं तद्दैवेनादितो हृतम् ।<br>लतायां पूर्वलूनायां प्रसवस्यागमः कुतः ॥ २० ॥</span><span class="iast" lang="sa-Latn">manorathasya yad bījaṃ tad daivenādito hṛtam <br>latāyāṃ pūrvalūnāyāṃ prasavasyāgamaḥ kutaḥ <span class="vn">‖ 20 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">望みの種は、はじめから運命に奪われてしまった。<br>前もって刈られてしまった蔓に、どうして花が咲こう。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>シーターはすでに亡いと思われているので、この少年がラーマの子であるはずはない<span class="jd">——</span>というスマントラの打ち消し。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अवतर आर्य सुमन्त्र स्यन्दनात् ।</span><span class="iast" lang="sa-Latn">avatara, ārya sumantra, syandanāt.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">スマントラ殿、戦車から降りましょう。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">तत्कस्य हेतोः ।</span><span class="iast" lang="sa-Latn">tat kasya hetoḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">それは何のために。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">एकस्तावदयं वीरपुरुषः पूजितो भवति । अपरं च खल्वयं क्षात्रधर्मः समनुगतो भवति । न रथिनः पादचारमभियुञ्जन्तीति शास्त्रविदो भाषन्ते ।</span><span class="iast" lang="sa-Latn">ekas tāvad ayaṃ vīrapuruṣaḥ pūjito bhavati. aparaṃ ca khalv ayaṃ kṣātradharmaḥ samanugato bhavati. na rathinaḥ pādacāram abhiyuñjantīti śāstravido bhāṣante.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">ひとつには、この勇士に敬意を表すことになります。もうひとつには、クシャトリヤの掟にかなうことになります。戦車に乗る者は徒歩の者に戦いを挑まない、と兵法に通じた人々は言っています。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(स्वगतम्)</span> आः कष्टां दशामनुप्रपन्नोऽस्मि —</span><span class="iast" lang="sa-Latn"><span class="sd">(svagatam)</span> āḥ, kaṣṭāṃ daśām anuprapanno 'smi —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx"><span class="sd">（傍白）</span>ああ、苦しい立場に追いこまれた<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-21">
+<figcaption><a class="vnum" href="#v5-21">V.21</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">कथं न्याय्यमनुष्ठानं मादृशः प्रतिषेधतु ।<br>कथं वाभ्यनुजानातु साहसैकरसां क्रियाम् ॥ २१ ॥</span><span class="iast" lang="sa-Latn">kathaṃ nyāyyam anuṣṭhānaṃ mādṛśaḥ pratiṣedhatu <br>kathaṃ vābhyanujānātu sāhasaikarasāṃ kriyām <span class="vn">‖ 21 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">道理にかなったふるまいを、私のような者がどうして止められよう。<br>かといって、向こう見ずなばかりのこの行いを、どうして許せよう。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">यत्तातमिश्रा अपि पितुः प्रियसखमर्थसंशयेष्वार्यमेव पृच्छन्ति तत्किमार्यो विमृशति ।</span><span class="iast" lang="sa-Latn">yat tātamiśrā api pituḥ priyasakham arthasaṃśayeṣv āryam eva pṛcchanti, tat kim āryo vimṛśati.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">父上方でさえ、迷うことがあると、父の親友であるあなたにこそ尋ねられるのです。そのあなたが何をためらわれるのですか。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आयुष्मन् एवं यथाधर्ममभिमन्यसे —</span><span class="iast" lang="sa-Latn">āyuṣman, evaṃ yathādharmam abhimanyase —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">若君、まことに掟どおりにお考えです<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-22">
+<figcaption><a class="vnum" href="#v5-22">V.22</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">एष सांग्रामिको न्याय एष धर्मः सनातनः ।<br>इयं हि रघुसिंहानां वीरचारित्रपद्धतिः ॥ २२ ॥</span><span class="iast" lang="sa-Latn">eṣa sāṃgrāmiko nyāya eṣa dharmaḥ sanātanaḥ <br>iyaṃ hi raghusiṃhānāṃ vīracāritrapaddhatiḥ <span class="vn">‖ 22 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">これこそ戦いの作法、これこそ永遠の掟。<br>これこそラグ家の獅子たちの、勇士としてのふるまいの道です。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अप्रतिरूपं वचनमार्यस्य —</span><span class="iast" lang="sa-Latn">apratirūpaṃ vacanam āryasya —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">そんなことをおっしゃるのはあなたらしくもない<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-23">
+<figcaption><a class="vnum" href="#v5-23">V.23</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">इतिहासं पुराणं च धर्मप्रवचनानि च ।<br>भवन्त एव जानन्ति रघूणां च कुलस्थितिम् ॥ २३ ॥</span><span class="iast" lang="sa-Latn">itihāsaṃ purāṇaṃ ca dharmapravacanāni ca <br>bhavanta eva jānanti raghūṇāṃ ca kulasthitim <span class="vn">‖ 23 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">史伝も、古伝承も、法の教えも、<br>そしてラグ家の家のしきたりも、あなたがたこそがご存じなのですから。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सस्नेहास्रं परिष्वज्य)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(sasnehāsraṃ pariṣvajya)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx"><span class="sd">（愛しさに涙ぐみ、抱きしめて）</span></span>
+</div></div>
+<figure class="verse" id="v5-24">
+<figcaption><a class="vnum" href="#v5-24">V.24</a>
+<span class="metre">vasantatilakā</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">जातस्य ते पितुरपीन्द्रजितो निहन्तुर्वत्सस्य वत्स कति नाम दिनान्यमूनि ।<br>तस्याप्यपत्यमनुतिष्ठति वीरधर्मं दिष्ट्या गतं दशरथस्य कुलं प्रतिष्ठाम् ॥ २४ ॥</span><span class="iast" lang="sa-Latn">jātasya te pitur apīndrajito nihantur<br>vatsasya vatsa kati nāma dināny amūni<br><br>tasyāpy apatyam anutiṣṭhati vīradharmaṃ<br>diṣṭyā gataṃ daśarathasya kulaṃ pratiṣṭhām <span class="vn">‖ 24 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">インドラジットを討ったそなたの父上が生まれてから、<br>いったい何日たったというのだろう、若君<span class="jd">——</span><br>その方の子までが、もう勇士の掟を守っている。<br>ありがたいことに、ダシャラタの家はゆるぎなく栄えている。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सकष्टम्)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(sakaṣṭam)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx"><span class="sd">（つらそうに）</span></span>
+</div></div>
+<figure class="verse" id="v5-25">
+<figcaption><a class="vnum" href="#v5-25">V.25</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अप्रतिष्ठे रघुज्येष्ठे का प्रतिष्ठा कुलस्य नः ।<br>इति दुःखेन तप्यन्ते त्रयो नः पितरोऽपरे ॥ २५ ॥</span><span class="iast" lang="sa-Latn">apratiṣṭhe raghujyeṣṭhe kā pratiṣṭhā kulasya naḥ <br>iti duḥkhena tapyante trayo naḥ pitaro 'pare <span class="vn">‖ 25 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">ラグ家の長兄<span class="sd">（ラーマ）</span>がゆるぎなくなくて、われらの家の何がゆるぎないものか<span class="jd">——</span><br>そう思って、ほかの三人の父たちは苦しんでいるのです。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>世継ぎのないラーマ（シーターを失った）の境遇を嘆く。<i class="t">trayaḥ pitaro 'pare</i> — バラタ、ラクシュマナ、シャトルグナ。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अहह हृदयमर्मदारुणान्येव चन्द्रकेतोर्वचनानि ।</span><span class="iast" lang="sa-Latn">ahaha, hṛdayamarmadāruṇāny eva candraketor vacanāni.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">ああ、チャンドラケートゥさまのおことばは、胸の急所に突き刺さる。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">हन्त मिश्रीकृतो रसक्रमो वर्तते —</span><span class="iast" lang="sa-Latn">hanta, miśrīkṛto rasakramo vartate —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">ああ、情趣がまじりあってしまった<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-26">
+<figcaption><a class="vnum" href="#v5-26">V.26</a>
+<span class="metre">śikhariṇī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">यथेन्दावानन्दं व्रजति समुपोढे कुमुदिनी तथैवास्मिन्दृष्टिर्मम कलहकामः पुनरयम् ।<br>रणत्कारक्रूरक्वणितगुणगुञ्जद्गुरुधनुर्धृतप्रेमा बाहुर्विकचविकरालोल्बणरसः ॥ २६ ॥</span><span class="iast" lang="sa-Latn">yathendāv ānandaṃ vrajati samupoḍhe kumudinī<br>tathaivāsmin dṛṣṭir mama kalahakāmaḥ punar ayam<br><br>raṇatkārakrūrakvaṇitaguṇaguñjadgurudhanur<br>dhṛtapremā bāhur vikacavikarālolbaṇarasaḥ <span class="vn">‖ 26 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">月がのぼると睡蓮が喜びに開くように、<br>私の目はこの人を見て喜んでいる。だが、<br>がらがらと荒々しく弦の唸る重い弓を<br>好んでつかむこの腕は、戦いを望み、猛々しい情趣にあふれている。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>愛（目）と勇（腕）の情趣が一身のうちに混じりあう。第3パーダ、OCR <i class="t">guñjarudhanur</i> は <i class="t">guñjadgurudhanur</i> の誤り（韻律 śikhariṇī）。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(अवतरणं रूपयन्)</span> आर्य सावित्रश्चन्द्रकेतुरभिवादयते ।</span><span class="iast" lang="sa-Latn"><span class="sd">(avataraṇaṃ rūpayan)</span> ārya, sāvitraś candraketur abhivādayate.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx"><span class="sd">（戦車から降りるしぐさをして）</span>太陽の家のチャンドラケートゥが、ご挨拶申しあげます。</span>
+</div></div>
+<figure class="verse" id="v5-27">
+<figcaption><a class="vnum" href="#v5-27">V.27</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">अजितं पुण्यमूर्जस्वि ककुत्स्थस्येव ते महः ।<br>श्रेयसे शाश्वतो देवो वराहः परिकल्पताम् ॥ २७ ॥</span><span class="iast" lang="sa-Latn">ajitaṃ puṇyam ūrjasvi kakutsthasyeva te mahaḥ <br>śreyase śāśvato devo varāhaḥ parikalpatām <span class="vn">‖ 27 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">カクトスタのそれのように、そなたの威光が無敵で清らかで力強くあれ。<br>永遠なる神、猪の姿のヴィシュヌが、そなたの幸いのためにあるように。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अपि च —</span><span class="iast" lang="sa-Latn">api ca —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">それに<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-28">
+<figcaption><a class="vnum" href="#v5-28">V.28</a>
+<span class="metre">śārdūlavikrīḍita</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">देवस्त्वां सविता धिनोतु समरे गोत्रस्य यस्ते पिता त्वां मैत्रावरुणोऽभिनन्दतु गुरुर्यस्ते गुरूणामपि ।<br>ऐन्द्रावैष्णवमाग्निमारुतमथो सौपर्णमोजोऽस्तु ते देयादेव च रामलक्ष्मणधनुर्ज्याघोषमन्त्रो जयम् ॥ २८ ॥</span><span class="iast" lang="sa-Latn">devas tvāṃ savitā dhinotu samare gotrasya yas te pitā<br>tvāṃ maitrāvaruṇo 'bhinandatu gurur yas te gurūṇām api<br><br>aindrāvaiṣṇavam āgnimārutam atho sauparṇam ojo 'stu te<br>deyād eva ca rāmalakṣmaṇadhanurjyāghoṣamantro jayam <span class="vn">‖ 28 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">戦いにおいて、そなたの一族の祖である太陽神がそなたを喜ばせ、<br>そなたの師たちの師であるマイトラーヴァルニ<span class="sd">（ヴァシシュタ）</span>がそなたを祝福し、<br>インドラとヴィシュヌの、アグニとマルトの、そしてガルダの力がそなたのものとなり、<br>ラーマとラクシュマナの弓弦の響きという呪文が、そなたに勝利を授けますように。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">कुमार अति हि नाम शोभसे रथ एव । कृतं कृतमत्यादरेण ।</span><span class="iast" lang="sa-Latn">kumāra, ati hi nāma śobhase ratha eva. kṛtaṃ kṛtam atyādareṇa.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">王子、あなたは戦車の上にいてこそ、ひときわ立派です。過ぎたお気づかいは無用、無用。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">तर्हि महाभागोऽप्यन्यं रथमलंकरोतु ।</span><span class="iast" lang="sa-Latn">tarhi mahābhāgo 'py anyaṃ ratham alaṃkarotu.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">では、高貴なあなたも別の戦車に乗ってください。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आर्य प्रत्यारोपय रथमुपरि राजपुत्रम् ।</span><span class="iast" lang="sa-Latn">ārya, pratyāropaya ratham upari rājaputram.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">御者どの、王子をもう一度戦車にお乗せしてください。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">त्वमप्यनुरुध्यस्व वत्सस्य चन्द्रकेतोर्वचनम् ।</span><span class="iast" lang="sa-Latn">tvam apy anurudhyasva vatsasya candraketor vacanam.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">あなたも、チャンドラケートゥさまのことばに従いなさい。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">को विचारः स्वेषूपकरणेषु । किं त्वरण्यसदो वयमनभ्यस्तरथचर्याः ।</span><span class="iast" lang="sa-Latn">ko vicāraḥ sveṣūpakaraṇeṣu. kiṃ tv araṇyasado vayam anabhyastarathacaryāḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">自分の持ち物ならためらいもしませんが、森に住む私たちは、戦車の乗り方を習っていないのです。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">जानासि वत्स दर्पसौजन्ययोर्यथोचितमाचरितुम् । यदि पुनस्त्वामीदृशं वत्सो रामभद्रः पश्येत्तदा तस्य स्नेहेन हृदयमभिष्यन्देत ।</span><span class="iast" lang="sa-Latn">jānāsi vatsa darpasaujanyayor yathocitam ācaritum. yadi punas tvām īdṛśaṃ vatso rāmabhadraḥ paśyet tadā tasya snehena hṛdayam abhiṣyandeta.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">坊や、あなたは勇ましさと礼儀とを、ほどよく使い分けることを心得ている。こんなあなたをラーマさまがごらんになったら、愛しさに胸がとろけてしまわれるでしょう。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आर्य सुजनः स राजर्षिः श्रूयते । <span class="sd">(सलज्जमिव)</span> —</span><span class="iast" lang="sa-Latn">ārya, sujanaḥ sa rājarṣiḥ śrūyate. <span class="sd">(salajjam iva)</span> —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">御者どの、あの王仙はよい方だと聞いています。<span class="sd">（いくらか恥じらうように）</span><span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-29">
+<figcaption><a class="vnum" href="#v5-29">V.29</a>
+<span class="metre">hariṇī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">वयमपि न खल्वेवंप्रायाः क्रतुप्रतिघातिनः क इह न गुणैस्तं राजानं जनो बहु मन्यते ।<br>तदपि खलु मे स व्याहारस्तुरङ्गमरक्षिणां विकृतिमखिलक्षत्राक्षेपप्रचण्डतयाकरोत् ॥ २९ ॥</span><span class="iast" lang="sa-Latn">vayam api na khalv evaṃprāyāḥ kratupratighātinaḥ<br>ka iha na guṇais taṃ rājānaṃ jano bahu manyate<br><br>tad api khalu me sa vyāhāras turaṅgamarakṣiṇāṃ<br>vikṛtim akhilakṣatrākṣepapracaṇḍatayākarot <span class="vn">‖ 29 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">私とて、祭祀を妨げるような者ではありません。<br>あの王を、その徳ゆえに重んじない者が、この世にいるでしょうか。<br>けれど、馬の護衛たちのあの触れ口上が、<br>あらゆるクシャトリヤをあなどる激しさで、私の心をかき乱したのです。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>OCR の <i class="t">evaṃmāyāḥ</i> は <i class="t">evaṃprāyāḥ</i>（「そのような類の」）の誤り。第27偈の宣言（「七つの世界にただひとりの勇士」）が、ラヴァの戦いのきっかけとなった。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सस्मितम्)</span> किं नु भवतस्तातप्रतापोत्कर्षेऽप्यमर्षः ।</span><span class="iast" lang="sa-Latn"><span class="sd">(sasmitam)</span> kiṃ nu bhavatas tātapratāpotkarṣe 'py amarṣaḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx"><span class="sd">（微笑んで）</span>では、あなたは父上<span class="sd">（ラーマ）</span>の威光の高さにまで腹を立てているのか。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अस्त्वमर्षो मा भूद्वा । एतत्तु पृच्छामि — दान्तं हि राजानं राघवं शृणुमः । स किल नात्मना दृप्यति नास्य प्रजा वा दृप्ता जायन्ते । तत्किं मनुष्यास्तस्य राक्षसीं वाचमुदीरयन्ति —</span><span class="iast" lang="sa-Latn">astv amarṣo mā bhūd vā. etat tu pṛcchāmi — dāntaṃ hi rājānaṃ rāghavaṃ śṛṇumaḥ. sa kila nātmanā dṛpyati, nāsya prajā vā dṛptā jāyante. tat kiṃ manuṣyās tasya rākṣasīṃ vācam udīrayanti —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">腹を立てていようがいまいが、それはどうでもいい。ただお尋ねしたい<span class="jd">——</span>ラグ家の王は自制の人だと聞いています。王みずから驕ることもなく、その民も驕ることはないとか。それなのに、なぜその家来たちが羅刹のようなことばを口にするのですか<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-30">
+<figcaption><a class="vnum" href="#v5-30">V.30</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">ऋषयो राक्षसीमाहुर्वाचमुन्मत्तदृप्तयोः ।<br>सा योनिः सर्ववैराणां सा हि लोकस्य निरृतिः ॥ ३० ॥</span><span class="iast" lang="sa-Latn">ṛṣayo rākṣasīm āhur vācam unmattadṛptayoḥ <br>sā yoniḥ sarvavairāṇāṃ sā hi lokasya nirṛtiḥ <span class="vn">‖ 30 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">聖仙たちは、狂った者と驕った者のことばを「羅刹のことば」と呼ぶ。<br>それはあらゆる敵意の源であり、世の破滅にほかならない。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">इति ह स्म तां निन्दन्ति । अथेतरामभिष्टुवन्ति —</span><span class="iast" lang="sa-Latn">iti ha sma tāṃ nindanti. athetarām abhiṣṭuvanti —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">そう言って、そのことばを非難するのです。そして、もうひとつのことばを讃えて<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-31">
+<figcaption><a class="vnum" href="#v5-31">V.31</a>
+<span class="metre">śālinī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">कामान्दुग्धे विप्रकर्षत्यलक्ष्मीं कीर्तिं सूते दुष्कृतं या हिनस्ति ।<br>तां चाप्येतां मातरं मङ्गलानां धेनुं धीराः सूनृतां वाचमाहुः ॥ ३१ ॥</span><span class="iast" lang="sa-Latn">kāmān dugdhe viprakarṣaty alakṣmīṃ<br>kīrtiṃ sūte duṣkṛtaṃ yā hinasti<br><br>tāṃ cāpy etāṃ mātaraṃ maṅgalānāṃ<br>dhenuṃ dhīrāḥ sūnṛtāṃ vācam āhuḥ <span class="vn">‖ 31 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">望みのものを乳のように出し、不運を遠ざけ、<br>名声を生み、悪業を滅ぼす<span class="jd">——</span><br>そのような、吉祥の母であり、願いをかなえる牝牛であることばを、<br>賢者たちは「まことの優しいことば」と呼ぶのです。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">परिपूतस्वभावोऽयं कुमारः प्राचेतसान्तेवासी । वदत्ययमभ्युपपन्नमार्षेण संस्कारेण ।</span><span class="iast" lang="sa-Latn">paripūtasvabhāvo 'yaṃ kumāraḥ prācetasāntevāsī. vadaty ayam abhyupapannam ārṣeṇa saṃskāreṇa.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">この王子は生まれながらに清らかな方で、プラーチェータサ尊者の弟子なのだ。聖仙の薫陶を受けて、まことにふさわしいことを言う。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">यत्पुनश्चन्द्रकेतो वदसि किं नु भवतस्तातप्रतापोत्कर्षेऽप्यमर्ष इति तत्पृच्छामि — किं व्यवस्थितविषयः क्षात्रधर्म इति ।</span><span class="iast" lang="sa-Latn">yat punaś candraketo vadasi kiṃ nu bhavatas tātapratāpotkarṣe 'py amarṣa iti, tat pṛcchāmi — kiṃ vyavasthitaviṣayaḥ kṣātradharma iti.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">それからチャンドラケートゥ、あなたは「父上の威光にまで腹を立てるのか」と言われたが、お尋ねしたい<span class="jd">——</span>クシャトリヤの掟とは、その及ぶ範囲が決まっているものなのですか。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">नैव खलु जानासि देवमैक्ष्वाकं येनैवं वदसि । तदलमतिप्रसङ्गेन —</span><span class="iast" lang="sa-Latn">naiva khalu jānāsi devam aikṣvākaṃ yenaivaṃ vadasi. tad alam atiprasaṅgena —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">あなたはイクシュヴァークの王をご存じないから、そんなことが言えるのです。もう言い過ぎはおやめなさい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-32">
+<figcaption><a class="vnum" href="#v5-32">V.32</a>
+<span class="metre">anuṣṭubh</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">सैनिकानां प्रमाथेन सत्यमोजायितं त्वया ।<br>जामदग्न्यस्य दमने न हि निर्बन्धमर्हसि ॥ ३२ ॥</span><span class="iast" lang="sa-Latn">sainikānāṃ pramāthena satyam ojāyitaṃ tvayā <br>jāmadagnyasya damane na hi nirbandham arhasi <span class="vn">‖ 32 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">兵士たちを打ち倒して、あなたはたしかに力を示された。<br>だが、ジャーマダグニヤ<span class="sd">（パラシュラーマ）</span>をくだした方に、言いつのるべきではありません。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सहासम्)</span> आर्य जामदग्न्यस्य दमनः स राजेति कोऽयमुच्चैर्वादः —</span><span class="iast" lang="sa-Latn"><span class="sd">(sahāsam)</span> ārya, jāmadagnyasya damanaḥ sa rājeti ko 'yam uccair vādaḥ —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx"><span class="sd">（笑って）</span>御者どの、あの王がジャーマダグニヤをくだしたなどと、何をそんなに大げさに<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-33">
+<figcaption><a class="vnum" href="#v5-33">V.33</a>
+<span class="metre">śālinī</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">सिद्धं ह्येतद्वाचि वीर्यं द्विजानां बाह्वोर्वीर्यं यत्तु तत्क्षत्रियाणाम् ।<br>शस्त्रग्राही ब्राह्मणो जामदग्न्यस्तस्मिन्दान्ते का स्तुतिस्तस्य राज्ञः ॥ ३३ ॥</span><span class="iast" lang="sa-Latn">siddhaṃ hy etad vāci vīryaṃ dvijānāṃ<br>bāhvor vīryaṃ yat tu tat kṣatriyāṇām<br><br>śastragrāhī brāhmaṇo jāmadagnyas<br>tasmin dānte kā stutis tasya rājñaḥ <span class="vn">‖ 33 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">よく知られたことです<span class="jd">——</span>バラモンの力はことばにあり、<br>腕の力はクシャトリヤのものだと。<br>ジャーマダグニヤは武器をとったバラモン。<br>その人をくだしたからといって、その王の何の誉れになりましょう。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(सोन्माथमिव)</span> आर्य सुमन्त्र कृतमुत्तरोत्तरेण —</span><span class="iast" lang="sa-Latn"><span class="sd">(sonmātham iva)</span> ārya sumantra, kṛtam uttarottareṇa —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx"><span class="sd">（いきり立って）</span>スマントラ殿、もう言い返すのはおやめなさい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-34">
+<figcaption><a class="vnum" href="#v5-34">V.34</a>
+<span class="metre">vasantatilakā</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">कोऽप्येष संप्रति नवः पुरुषावतारो वीरो न यस्य भगवान्भृगुनन्दनोऽपि ।<br>पर्याप्तसप्तभुवनाभयदक्षिणानि पुण्यानि तातचरितान्यपि यो न वेद ॥ ३४ ॥</span><span class="iast" lang="sa-Latn">ko 'py eṣa saṃprati navaḥ puruṣāvatāro<br>vīro na yasya bhagavān bhṛgunandano 'pi<br><br>paryāptasaptabhuvanābhayadakṣiṇāni<br>puṇyāni tātacaritāny api yo na veda <span class="vn">‖ 34 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">これは何やら新しい人の化身らしい<span class="jd">——</span><br>尊きブリグの子<span class="sd">（パラシュラーマ）</span>さえ勇士と認めず、<br>七つの世界に恐れなき安らぎを与えた<br>父上の清らかな行いさえ知らないというのだから。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">को हि रघुपतेश्चरितं महिमानं च न जानाति । यदि नाम किंचिदस्ति वक्तव्यम् । अथ वा शान्तम् —</span><span class="iast" lang="sa-Latn">ko hi raghupateś caritaṃ mahimānaṃ ca na jānāti. yadi nāma kiṃcid asti vaktavyam. atha vā śāntam —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">ラグ家の主の行いと偉大さを、知らない者がありましょうか。言うべきことが少しはありますが。いや、やめておこう<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-35">
+<figcaption><a class="vnum" href="#v5-35">V.35</a>
+<span class="metre">śārdūlavikrīḍita</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">वृद्धास्ते न विचारणीयचरितास्तिष्ठन्तु किं वर्ण्यते सुन्दस्त्रीमथनेऽप्यकुण्ठयशसो लोके महान्तो हि ते ।<br>यानि त्रीण्यपराङ्मुखान्यपि पदान्यासन्खरायोधने यद्वा कौशलमिन्द्रसूनुनिधने तत्राप्यभिज्ञो जनः ॥ ३५ ॥</span><span class="iast" lang="sa-Latn">vṛddhās te na vicāraṇīyacaritās tiṣṭhantu kiṃ varṇyate<br>sundastrīmathane 'py akuṇṭhayaśaso loke mahānto hi te<br><br>yāni trīṇy aparāṅmukhāny api padāny āsan kharāyodhane<br>yad vā kauśalam indrasūnunidhane tatrāpy abhijño janaḥ <span class="vn">‖ 35 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">あの方々は年長で、その行いをとやかく言うべきではない。そのままにしておこう。何を言うことがあろう。<br>スンダの妻<span class="sd">（ターターカー）</span>を殺しても名声の衰えぬ、世に偉大な方々なのだから。<br>カラとの戦いで、退かずに踏みとどまった三歩のことも、<br>インドラの子<span class="sd">（ヴァーリン）</span>を討ったときの巧みさも、世間はよく知っている。</p></div>
+</div></figure>
+<aside class="note"><span class="note-label">Kale 注</span><p>ラヴァの皮肉。ラーマの過去の行いのうち、非難されうるもの<span class="jd">——</span>女である羅刹女ターターカーの殺害、カラとの戦いで三歩退いたこと、木陰からヴァーリンを射たこと<span class="jd">——</span>を、ほのめかしながら列挙する。第3パーダ、OCR <i class="t">āsanasvarāyodhane</i> は <i class="t">āsan kharāyodhane</i> と解する。</p></aside>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">चन्द्रकेतुः</span><span class="iast" lang="sa-Latn">Candraketuḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">आः तातापवादिन् भिन्नमर्याद अति हि नाम प्रगल्भसे ।</span><span class="iast" lang="sa-Latn">āḥ, tātāpavādin, bhinnamaryāda, ati hi nāma pragalbhase.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">チャンドラケートゥ</span>
+<span class="tx">ええい、父上を謗る者、礼儀をわきまえぬ者め、あまりに図に乗りすぎだ。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">लवः</span><span class="iast" lang="sa-Latn">Lavaḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">अये मय्येव भ्रुकुटीधरः संवृत्तः ।</span><span class="iast" lang="sa-Latn">aye, mayy eva bhrukuṭīdharaḥ saṃvṛttaḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">ラヴァ</span>
+<span class="tx">おや、私に向かって眉をひそめておられる。</span>
+</div></div>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">स्फुरितमनयोः क्रोधेन । तथा हि —</span><span class="iast" lang="sa-Latn">sphuritam anayoḥ krodhena. tathā hi —</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">スマントラ</span>
+<span class="tx">ふたりとも怒りに燃えあがった。ごらんなさい<span class="jd">——</span></span>
+</div></div>
+<figure class="verse" id="v5-36">
+<figcaption><a class="vnum" href="#v5-36">V.36</a>
+<span class="metre">śārdūlavikrīḍita</span>
+</figcaption>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">सुमन्त्रः</span><span class="iast" lang="sa-Latn">Sumantraḥ</span></span>
+<p class="vtext"><span class="dev" lang="sa-Deva">चूडामण्डलबन्धनं तरलयत्याकूतजो वेपथुः किंचित्कोकनदच्छदस्य सदृशे नेत्रे स्वयं रज्यतः ।<br>धत्ते कान्तिमकाण्डताण्डवितयोर्भङ्गेन वक्त्रं भ्रुवोश्चन्द्रस्योद्भटलाञ्छनस्य कमलस्योद्भ्रान्तभृङ्गस्य च ॥ ३६ ॥</span><span class="iast" lang="sa-Latn">cūḍāmaṇḍalabandhanaṃ taralayaty ākūtajo vepathuḥ<br>kiṃcitkokanadacchadasya sadṛśe netre svayaṃ rajyataḥ<br><br>dhatte kāntim akāṇḍatāṇḍavitayor bhaṅgena vaktraṃ bhruvoś<br>candrasyodbhaṭalāñchanasya kamalasyodbhrāntabhṛṅgasya ca <span class="vn">‖ 36 ‖</span></span></p>
+</div><div class="jp" lang="ja"><p class="vtext">激情から生まれた震えが、髷を結った紐を揺らし、<br>赤蓮の花びらのような両の目が、おのずと赤らんでいる。<br>不意に舞いあがる眉のひそめによって、その顔は、<br>影のくっきりした月の、蜂の舞う蓮の美しさを帯びている。</p></div>
+</div></figure>
+<div class="row">
+<div class="skt">
+<span class="sp"><span class="dev" lang="sa-Deva">कुमारौ</span><span class="iast" lang="sa-Latn">Kumārau</span></span>
+<span class="tx"><span class="dev" lang="sa-Deva">तदितो विमर्दक्षमां भूमिमवतरावः ।</span><span class="iast" lang="sa-Latn">tad ito vimardakṣamāṃ bhūmim avatarāvaḥ.</span></span>
+</div><div class="jp" lang="ja">
+<span class="sp">二人の王子</span>
+<span class="tx">では、ここから戦いにふさわしい場所へ降りてゆこう。</span>
+</div></div>
+<div class="row stage">
+<div class="skt">
+<span class="tx"><span class="dev" lang="sa-Deva"><span class="sd">(इति निष्क्रान्ताः सर्वे)</span></span><span class="iast" lang="sa-Latn"><span class="sd">(iti niṣkrāntāḥ sarve)</span></span></span>
+</div><div class="jp" lang="ja">
+<span class="tx"><span class="sd">（一同退場）</span></span>
+</div></div><p class="colophon"><span class="dev" lang="sa-Deva">इति महाकविभवभूतिविरचिते उत्तररामचरिते कुमारविक्रमो नाम पञ्चमोऽङ्कः</span><span class="iast" lang="sa-Latn">iti mahākavibhavabhūtiviracite uttararāmacarite kumāravikramo nāma pañcamo 'ṅkaḥ</span></p><nav class="pager"><a class="prev" href="act4.html">← 第四幕</a><a class="next" href="act6.html">第六幕「王子たちの認知」 →</a></nav>
+</main>
+<footer class="foot">
+  <p>Bhavabhūti, <i>Uttararāmacarita</i>. 本文は M. R. Kale 校訂本（Motilal Banarsidass, 第5版 1934）に拠る。女性・従者等のプラークリットの台詞は、Kale 本文に従いサンスクリット訳（chāyā）で示す。</p>
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function setScript(s) {
+    root.setAttribute('data-script', s);
+    document.querySelectorAll('[data-script]').forEach(function (b) {
+      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.getAttribute('data-script') === s ? 'true' : 'false');
+    });
+    put('urc-script', s);
+  }
+  function setNotes(on) {
+    root.classList.toggle('no-notes', !on);
+    var b = document.querySelector('[data-notes]');
+    if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    put('urc-notes', on ? '1' : '0');
+  }
+  setScript(get('urc-script', 'iast'));
+  setNotes(get('urc-notes', '1') === '1');
+  document.querySelectorAll('button[data-script]').forEach(function (b) {
+    b.addEventListener('click', function () { setScript(b.getAttribute('data-script')); });
+  });
+  var nb = document.querySelector('[data-notes]');
+  if (nb) nb.addEventListener('click', function () { setNotes(root.classList.contains('no-notes')); });
+})();
+
+</script>
+</body>
+</html>

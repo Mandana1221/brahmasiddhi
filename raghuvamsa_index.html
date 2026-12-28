@@ -1,0 +1,477 @@
+<title>Raghuvaṃśa 対訳</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+Devanagari:wght@400;600&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #faf8f5;
+    --surface: #fff;
+    --text: #2c2418;
+    --text-secondary: #6b5e4f;
+    --accent: #8b4513;
+    --accent-light: #c4956a;
+    --border: #d9cfc2;
+    --border-light: #ebe5dc;
+    --highlight: #f5ede3;
+    --link: #6b3a0a;
+    --link-hover: #a0522d;
+    --chapter-bg: #fdf9f4;
+    --verse-count: #9b7d5a;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1a1612;
+      --surface: #252019;
+      --text: #e0d6c8;
+      --text-secondary: #a89880;
+      --accent: #d4a06a;
+      --accent-light: #b8895a;
+      --border: #3d352a;
+      --border-light: #2e271f;
+      --highlight: #2a231a;
+      --link: #d4a06a;
+      --link-hover: #e8c090;
+      --chapter-bg: #1f1b15;
+      --verse-count: #9b7d5a;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1a1612;
+    --surface: #252019;
+    --text: #e0d6c8;
+    --text-secondary: #a89880;
+    --accent: #d4a06a;
+    --accent-light: #b8895a;
+    --border: #3d352a;
+    --border-light: #2e271f;
+    --highlight: #2a231a;
+    --link: #d4a06a;
+    --link-hover: #e8c090;
+    --chapter-bg: #1f1b15;
+    --verse-count: #9b7d5a;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IAST Sans', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+    line-height: 1.8;
+    max-width: 780px;
+    margin: 0 auto;
+    padding-inline: 16px;
+    padding-block: 0;
+  }
+
+  .iast {
+    font-family: 'Gentium Book Plus', 'Times New Roman', serif;
+    font-style: normal;
+    color: var(--accent);
+    font-size: 0.97em;
+    letter-spacing: 0.01em;
+  }
+
+  .devanagari {
+    font-family: 'Noto Serif Devanagari', serif;
+    color: var(--accent);
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 0 1.5rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 2rem;
+  }
+
+  header .devanagari-title {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+    line-height: 1.5;
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--text);
+    margin: 0.3rem 0 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  header .subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .intro {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.92rem;
+    line-height: 2;
+  }
+
+  .intro h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .intro p {
+    margin: 0.6rem 0;
+  }
+
+  .intro ul {
+    margin: 0.5rem 0;
+    padding-left: 1.3rem;
+  }
+
+  .intro li {
+    margin: 0.3rem 0;
+  }
+
+  .toc {
+    margin-bottom: 2rem;
+  }
+
+  .toc h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+
+  .chapter-card {
+    background: var(--chapter-bg);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--accent-light);
+    border-radius: 4px;
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1rem;
+    transition: border-left-color 0.2s;
+  }
+
+  .chapter-card:hover {
+    border-left-color: var(--accent);
+  }
+
+  .chapter-card .chapter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .chapter-card .chapter-num {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--verse-count);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .chapter-card .verse-count {
+    font-size: 0.75rem;
+    color: var(--verse-count);
+  }
+
+  .chapter-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0.2rem 0 0.5rem;
+  }
+
+  .chapter-card h3 a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .chapter-card h3 a:hover {
+    color: var(--link-hover);
+    border-bottom-color: var(--link-hover);
+  }
+
+  .chapter-card .sanskrit-title {
+    font-family: 'Gentium Book Plus', serif;
+    color: var(--accent);
+    font-size: 0.88rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapter-card .synopsis {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .chapter-card .synopsis strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .chapter-card .key-figures {
+    font-size: 0.82rem;
+    color: var(--verse-count);
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .colophon-section {
+    text-align: center;
+    margin: 2rem 0 1rem;
+    padding: 1.5rem 1rem;
+    border-top: 2px solid var(--border);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .colophon-section .devanagari {
+    font-size: 1.05rem;
+    line-height: 2;
+  }
+
+  .colophon-section .note {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 0.8rem;
+    line-height: 1.8;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem 0 2rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+</style>
+
+<header>
+<link rel="stylesheet" href="iast-fonts.css">
+  <div class="devanagari-title">रघुवंशम्</div>
+  <h1>Raghuvaṃśa 対訳 ― サンスクリット原文と日本語訳</h1>
+  <div class="subtitle">
+    カーリダーサ作『ラグヴァンシャ』（ラグの王統）<br>
+    Vallabhadeva注（Raghupañcikā）付き ― Goodall &amp; Isaacson 校訂版（2003）第1巻に基づく
+  </div>
+</header>
+
+<div class="intro">
+  <h2>本サイトについて</h2>
+  <p>本ページは、古典サンスクリット文学の最高峰の一つである、カーリダーサ（<span class="iast">Kālidāsa</span>）の大叙事詩『ラグヴァンシャ』（<span class="iast">Raghuvaṃśa</span>、「ラグの王統」）の対訳です。</p>
+  <p>テキストは Goodall &amp; Isaacson 校訂の批判的校訂版（2003年、第1巻：第1章〜第6章）および Dezső, Goodall &amp; Isaacson 校訂版（2025年、第2巻：第7章〜第12章）に基づき、現存最古の注釈であるカシュミールの学者 Vallabhadeva による『ラグパンチカー』（<span class="iast">Raghupañcikā</span>）を参照しています。</p>
+  <p>各詩節は以下の構成になっています：</p>
+  <ul>
+    <li><strong>左列</strong>：サンスクリット原文（デーヴァナーガリー文字）</li>
+    <li><strong>右列</strong>：日本語訳（和訳）</li>
+    <li><strong>注釈</strong>：Vallabhadeva の Raghupañcikā に基づく注（サンスクリット術語は IAST 転写）</li>
+    <li><strong>校訂注</strong>：Goodall &amp; Isaacson の校訂版から事実的情報のみ（異読・出典同定・テキスト校正）</li>
+  </ul>
+</div>
+
+<div class="toc">
+  <h2>目次 ― 全12章（<span class="iast">dvādaśa sargāḥ</span>）</h2>
+
+  <!-- Sarga 1 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第1章 ― <span class="iast">prathamaḥ sargaḥ</span></span>
+      <span class="verse-count">全94詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga1_bilingual.html">ディリーパ王の誓願と牝牛ナンディニー</a></h3>
+    <div class="sanskrit-title">序詞・ディリーパの苦行・ナンディニーの守護</div>
+    <div class="synopsis">
+      カーリダーサは太陽王朝（<span class="iast">Sūryavaṃśa</span>）を讃えるべく、シヴァとパールヴァティーに帰依して詩を始める。子のないディリーパ王は師ヴァシシュタの教えに従い、聖牛<strong>ナンディニー</strong>（<span class="iast">Nandinī</span>）に仕える苦行を行う。森で獅子がナンディニーを襲い、ディリーパは自らの身を差し出すが、獅子は消え、ナンディニーは王の献身を認めて恩寵を授ける。
+    </div>
+    <div class="key-figures">主要人物：ディリーパ（<span class="iast">Dilīpa</span>）、スダクシナー（<span class="iast">Sudakṣiṇā</span>）、ヴァシシュタ（<span class="iast">Vasiṣṭha</span>）、ナンディニー（<span class="iast">Nandinī</span>）</div>
+  </div>
+
+  <!-- Sarga 2 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第2章 ― <span class="iast">dvitīyaḥ sargaḥ</span></span>
+      <span class="verse-count">全75詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga2_bilingual.html">ラグの誕生と即位</a></h3>
+    <div class="sanskrit-title">ラグの誕生・ディリーパの譲位・ラグの即位</div>
+    <div class="synopsis">
+      ナンディニーの乳を飲んでスダクシナーは懐妊し、<strong>ラグ</strong>（<span class="iast">Raghu</span>）が誕生する。ラグは武芸・学問に優れ、若くして父の片腕となる。ディリーパは息子の成長を見届けると、聖典の定めに従い王位をラグに譲り、林住期へと退く。新王ラグは世界守護神たちの威徳を分かち持つ者として大地を治める。
+    </div>
+    <div class="key-figures">主要人物：ディリーパ、ラグ（<span class="iast">Raghu</span>）、スダクシナー</div>
+  </div>
+
+  <!-- Sarga 3 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第3章 ― <span class="iast">tṛtīyaḥ sargaḥ</span></span>
+      <span class="verse-count">全70詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga3_bilingual.html">ラグのインドラへの勝利とヴィシュヴァジット祭</a></h3>
+    <div class="sanskrit-title">インドラとの戦い・全施祭・カウツヤへの施し</div>
+    <div class="synopsis">
+      ラグ王は<strong>ヴィシュヴァジット</strong>（<span class="iast">Viśvajit</span>）大祭を行い、全財産を布施として施す。折しもバラモン学生<strong>カウツヤ</strong>（<span class="iast">Kautsa</span>）が師への謝礼のために訪れるが、王の財はすでに空。ラグはインドラ（<span class="iast">Indra</span>）の宝庫クベーラの富を武力で奪い、カウツヤに惜しみなく与える。施しの極致が描かれる章。
+    </div>
+    <div class="key-figures">主要人物：ラグ、カウツヤ（<span class="iast">Kautsa</span>）、クベーラ（<span class="iast">Kubera</span>）、インドラ</div>
+  </div>
+
+  <!-- Sarga 4 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第4章 ― <span class="iast">caturthaḥ sargaḥ</span></span>
+      <span class="verse-count">全87詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga4_bilingual.html">ラグの世界征服（<span class="iast">digvijaya</span>）</a></h3>
+    <div class="sanskrit-title">四方征服・東方から北方まで</div>
+    <div class="synopsis">
+      ラグ王は<strong>世界征服</strong>（<span class="iast">digvijaya</span>）の遠征に出発する。東方のスフマ族・ヴァンガ族から始まり、南方ではパーンディヤ族を破り、西方ではペルシア人（<span class="iast">Pārasīka</span>）、北方ではフーナ族（<span class="iast">Hūṇa</span>）・カンボージャ族と戦い、ヒマラヤに至る。各地の風土・文化・戦闘が鮮やかに描写される。凱旋後、ラージャスーヤ祭を行い、皇帝（<span class="iast">samrāṭ</span>）の称号を得る。
+    </div>
+    <div class="key-figures">主要人物：ラグ ｜ 登場する民族・地域：スフマ、ヴァンガ、カリンガ、パーンディヤ、ケーララ、パーラシーカ、フーナ、カンボージャ</div>
+  </div>
+
+  <!-- Sarga 5 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第5章 ― <span class="iast">pañcamaḥ sargaḥ</span></span>
+      <span class="verse-count">全76詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga5_bilingual.html">アジャ王子の旅と天のナーラダの教え</a></h3>
+    <div class="sanskrit-title">アジャの旅立ち・ガンダルヴァとの戦い・プリヤンヴァダーの物語</div>
+    <div class="synopsis">
+      ラグの孫<strong>アジャ</strong>（<span class="iast">Aja</span>）は、ヴィダルバ王国の姫インドゥマティー（<span class="iast">Indumati</span>）の<strong>自選婚</strong>（<span class="iast">svayaṃvara</span>）に赴く途上、ガンダルヴァの攻撃を受ける。天の仙人<strong>ナーラダ</strong>から授かった神秘の武器で敵を退け、倒されたガンダルヴァの正体が呪いを受けた天女の夫<strong>プリヤンヴァダ</strong>であったことを知る。アジャは呪いを解き、感謝の印に魔法の武器を受け取り、自選婚の会場へと向かう。
+    </div>
+    <div class="key-figures">主要人物：アジャ（<span class="iast">Aja</span>）、ナーラダ（<span class="iast">Nārada</span>）、プリヤンヴァダー（<span class="iast">Priyaṃvadā</span>）</div>
+  </div>
+
+  <!-- Sarga 6 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第6章 ― <span class="iast">ṣaṣṭhaḥ sargaḥ</span></span>
+      <span class="verse-count">全86詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga6_bilingual.html">インドゥマティーの選婿式（<span class="iast">svayaṃvara</span>）</a></h3>
+    <div class="sanskrit-title">諸王の紹介・インドゥマティーの選択・アジャとの結婚</div>
+    <div class="synopsis">
+      自選婚の会場で、侍女<strong>スナンダー</strong>（<span class="iast">Sunandā</span>）が各国の王を一人ずつインドゥマティーに紹介する。マガダ王パランタパ、アンガ王、アヴァンティー王、アヌーパ王プラディーパ、シューラセーナ王スシェーナ、カリンガ王ヘーマーンガダ、パーンディヤ王と次々に紹介されるが、姫はすべてを退ける。最後にラグの王統たる<strong>アジャ</strong>の前で立ち止まり、花輪をかけて選ぶ。蓮と月光の喩えで市民が祝福し、喜ぶ花婿方と意気消沈する落選王たちの対比で章は閉じる。
+    </div>
+    <div class="key-figures">主要人物：インドゥマティー（<span class="iast">Indumati</span>）、スナンダー（<span class="iast">Sunandā</span>）、アジャ ｜ 登場する王：パランタパ、アンガ王、アヴァンティー王、プラディーパ、スシェーナ、ヘーマーンガダ、パーンディヤ王</div>
+  </div>
+
+  <!-- Sarga 7 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第7章 ― <span class="iast">saptamaḥ sargaḥ</span></span>
+      <span class="verse-count">全71詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga7_bilingual.html">アジャの婚儀と凱旋（<span class="iast">vivāha</span> ・ <span class="iast">vijaya</span>）</a></h3>
+    <div class="sanskrit-title">婚礼の儀式・敗退した王たちの待ち伏せ・壮絶な戦闘・催眠の神器</div>
+    <div class="synopsis">
+      ヴィダルバ王の宮廷で<strong>アジャ</strong>と<strong>インドゥマティー</strong>の婚儀が盛大に行われる。街の女性たちが窓から行列を眺め、火の周りを回る儀式、手の結合、米の捧げが描かれる。婚儀の後、敗退した王たちが帰路のアジャを待ち伏せし、壮絶な戦闘が繰り広げられる。砂塵と血が入り混じる戦場の描写が続き、アジャは単身で敵軍を圧倒。最後にガンダルヴァのプリヤンヴァダから授かった催眠の神器（<span class="iast">prasvāpana</span>）で敵を眠らせ、慈悲により命は奪わず名誉のみ取ったと旗に書き記す。凱旋後、父<strong>ラグ</strong>王はアジャに王位を譲り、林住者となるべく樹皮の衣を纏おうとする。
+    </div>
+    <div class="key-figures">主要人物：アジャ（<span class="iast">Aja</span>）、インドゥマティー（<span class="iast">Indumati</span>）、ラグ王（<span class="iast">Raghu</span>）</div>
+  </div>
+
+  <!-- Sarga 8 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第8章 ― <span class="iast">aṣṭamaḥ sargaḥ</span></span>
+      <span class="verse-count">全96詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga8_bilingual.html">アジャの治世とインドゥマティーの死（<span class="iast">Indumati-nidhana</span>）</a></h3>
+    <div class="sanskrit-title">理想的な王の統治・ナーラダの花輪・インドゥマティーの突然の死・アジャの慟哭・ヴァシシュタの慰め・断食による死</div>
+    <div class="synopsis">
+      <strong>アジャ</strong>は父ラグの解脱の後に即位し、理想的な統治者として民を守る。ある日、王妃<strong>インドゥマティー</strong>とともに庭園で遊んでいた折、聖仙<strong>ナーラダ</strong>が空路を通ってシヴァ神を訪ねる途中、風がナーラダのヴィーナーに掛けられた天の花輪を奪い去り、それがインドゥマティーの胸に落ちる。その瞬間、彼女は息絶える——前世の呪いによるものであった。アジャは激しく慟哭し、花が命を奪う理不尽さ、毒と甘露の逆転、死者への呼びかけなど、サンスクリット文学屈指の哀歌（<span class="iast">vilāpa</span>）を詠じる。師<strong>ヴァシシュタ</strong>は弟子を通じて、インドゥマティーの前世が天女ハリニーであったことを明かし、死は本性であり生こそ変異であると説く。しかし教えは悲嘆に満ちた心に入らず、八年後アジャはダシャラタに王位を譲り、ガンガーとサラスヴァティーの合流点で断食による死を遂げ、天上のナンダナ園で妻と再会する。
+    </div>
+    <div class="key-figures">主要人物：アジャ（<span class="iast">Aja</span>）、インドゥマティー（<span class="iast">Indumati</span>）、ナーラダ（<span class="iast">Nārada</span>）、ヴァシシュタ（<span class="iast">Vasiṣṭha</span>）、ダシャラタ（<span class="iast">Daśaratha</span>）</div>
+  </div>
+
+  <!-- Sarga 9 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第9章 ― <span class="iast">navamaḥ sargaḥ</span></span>
+      <span class="verse-count">全88詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga9_bilingual.html">ダシャラタの治世——征服・祭祀・春の描写・狩猟・音響射撃による仙人の子の誤殺と呪い</a></h3>
+    <div class="sanskrit-title">ダシャラタの即位と治世・三妃・春の季節描写（<span class="iast">ṛturājavarṇana</span>）・狩猟遊行・タマサー河畔でのシャブダヴェーダ（<span class="iast">śabdavedha</span>）・仙人の子の誤殺と呪い</div>
+    <div class="synopsis">
+      父アジャの後を継いだ<strong>ダシャラタ</strong>（<span class="iast">Daśaratha</span>）は、北コーサラ国を理想的に統治する。一台の戦車で全方位を征服し、<strong>スミトラー</strong>・<strong>カウサリヤー</strong>・<strong>カイケーイー</strong>の三妃を娶る。多くの祭祀を行い、祭祀柱（<span class="iast">yūpa</span>）が大地を満たす。シュリー女神はダシャラタとヴィシュヌのみを選んだ。インドラの阿修羅征討を援ける。——壮大な春の描写（<span class="iast">vasantavarṇana</span>）が25詩節にわたり展開される。春祭の後、王は狩猟に出る。弓術の修練と身体の鍛錬のためである。森では装備なしに夜を過ごし、花を寝床とし発光する薬草を灯火とする。——あるとき<span class="iast">ruru</span>鹿を追って従者とはぐれ、苦行者の住む<strong>タマサー河</strong>に至る。水瓶を満たす音を象の鳴き声と誤認し、音響射撃（<span class="iast">śabdavedha</span>）の技で矢を放つ。学識ある者でさえ激情に目を塞がれれば邪道に足を踏み入れる。矢は盲目の苦行者夫婦の一人息子に命中する。息子は断末魔に「<span class="iast">sva-laṅgi-ra</span>」と音節だけで身元を告げる。王は矢を抜かぬまま息子を両親のもとへ運び、罪を告白する。矢を抜くと息子は息絶え、老父は「おまえも子を失う悲しみで死ぬだろう」と王を呪う。王は呪いの中にさえ恩寵を見出す——<span class="iast">vṛddhakumārīvaranyāya</span>（老処女の願いの論法）により、子の悲しみで死ぬという呪いは子の誕生を含意するからである。仙人夫婦の火葬を執り行い、呪いを胸に秘めて都に帰還する——大海が海底火（<span class="iast">vaḍavāgni</span>）を抱くように。
+    </div>
+    <div class="key-figures">主要人物：ダシャラタ（<span class="iast">Daśaratha</span>）、スミトラー（<span class="iast">Sumitrā</span>）、カウサリヤー（<span class="iast">Kausalyā</span>）、カイケーイー（<span class="iast">Kaikeyī</span>）、盲目の仙人夫婦とその子</div>
+  </div>
+
+  <!-- Sarga 10 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第10章 ― <span class="iast">daśamaḥ sargaḥ</span></span>
+      <span class="verse-count">全88詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga10_bilingual.html">ダシャラタの無子の苦悩・プトレーシュティ祭・神々のヴィシュヌ讃歌・化身の約束・ラーマ四兄弟の誕生と成長</a></h3>
+    <div class="sanskrit-title">ダシャラタの無子の苦悩・プトレーシュティ祭（<span class="iast">putreṣṭi</span>）・神々のヴィシュヌへの嘆願・ヴィシュヌ讃歌（<span class="iast">viṣṇustuti</span>）・化身の約束・聖火からの神人出現・供物の分配・ラーマ四兄弟の誕生と成長</div>
+    <div class="synopsis">
+      <strong>ダシャラタ</strong>は長く子に恵まれず、白髪と悲嘆に暮れる日々を過ごす。家臣の進言により、王は聖仙<strong>リシュヤシュリンガ</strong>（<span class="iast">Ṛśyaśṛṅga</span>）を祭司として招き、<strong>プトレーシュティ</strong>（<span class="iast">putreṣṭi</span>、得子祭）を挙行する。折しも天界では、<strong>ラーヴァナ</strong>（<span class="iast">Rāvaṇa</span>）の暴虐に苦しむ神々が<strong>ブラフマー</strong>とともに乳海の畔に赴き、<strong>ヴィシュヌ</strong>に救済を懇願する。25詩節に及ぶ壮大な讃歌（<span class="iast">viṣṇustuti</span>）が展開され、宇宙の創造・維持・破壊の根源としてのヴィシュヌの諸相——ヴェーダの体現、原初の水に眠る創造神、三界を三歩で踏破する<span class="iast">trivikrama</span>、大亀・大猪・人獅子・ヴァーマナなどの化身——が詠じられる。ヴィシュヌは微笑みとともにダシャラタの子として人間界に降る約束をし、祭火から荘厳な神人が<strong>チャル</strong>（<span class="iast">caru</span>、聖なる供物粥）を携えて出現する。王はこれを三王妃——<strong>カウサリヤー</strong>・<strong>スミトラー</strong>・<strong>カイケーイー</strong>——に分配し、やがて<strong>ラーマ</strong>（<span class="iast">Rāma</span>）・<strong>バラタ</strong>（<span class="iast">Bharata</span>）・<strong>ラクシュマナ</strong>（<span class="iast">Lakṣmaṇa</span>）・<strong>シャトルグナ</strong>（<span class="iast">Śatrughna</span>）の四兄弟が誕生する。宇宙にはチャイトラ月の到来の如き歓喜の兆しが満ち、四兄弟は次第に成長する。末尾のマーリニー韻律の詩節では、四人の息子を持つダシャラタが、四本の牙を持つ<strong>アイラーヴァタ</strong>、四つの手段を持つ<strong>政治術</strong>（<span class="iast">nīti</span>）、四本の腕を持つ<strong>ヴィシュヌ</strong>に喩えられる。
+    </div>
+    <div class="key-figures">主要人物：ダシャラタ（<span class="iast">Daśaratha</span>）、リシュヤシュリンガ（<span class="iast">Ṛśyaśṛṅga</span>）、ヴィシュヌ（<span class="iast">Viṣṇu</span>）、ブラフマー（<span class="iast">Brahmā</span>）、ラーヴァナ（<span class="iast">Rāvaṇa</span>）、ラーマ（<span class="iast">Rāma</span>）・バラタ（<span class="iast">Bharata</span>）・ラクシュマナ（<span class="iast">Lakṣmaṇa</span>）・シャトルグナ（<span class="iast">Śatrughna</span>）</div>
+  </div>
+
+  <!-- Sarga 11 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第11章 ― <span class="iast">ekādaśaḥ sargaḥ</span></span>
+      <span class="verse-count">全92詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga11_bilingual.html">ラーマの少年武勲——ターターカー退治・シーターとの婚儀・パラシュラーマとの対決</a></h3>
+    <div class="sanskrit-title">ヴィシュヴァーミトラの来訪・ターターカー退治・祭祀守護・シーターとの婚儀・パラシュラーマとの対決・アヨーディヤー帰還</div>
+    <div class="synopsis">
+      <strong>ヴィシュヴァーミトラ</strong>（<span class="iast">Viśvāmitra</span>）がダシャラタを訪ね、祭祀妨害を鎮めるため少年<strong>ラーマ</strong>を請う。バラーとアティバラーの護呪を授かった兄弟は道中疲れを知らず、ターターカーの森に至る。ラーマはターターカーを討ち、神器を得、アナンガーシュラマ・ヴァーマナーシュラマを経てシッダーシュラマに至り、<strong>マーリーチャ</strong>と<strong>スバーフ</strong>を退ける。——ジャナカ王の招きでミティラーへ赴く途上、<strong>アハリヤー</strong>がラーマの足の塵で石の姿から解放される。ジャナカ王は巨象の比喩で少年の挑戦を危ぶむが、ヴィシュヴァーミトラの保証を信じる。ラーマはシヴァの弓を遊びのように弦張りし、引き過ぎて折る。天に響く音は<strong>パラシュラーマ</strong>（<span class="iast">Paraśurāma</span>）に新たなクシャトリヤの台頭を告げるかのようであった。ジャナカは<strong>シーター</strong>をラーマに与え、四兄弟の婚儀が行われる（ヴァッラバデーヴァのテキストではバラタがウールミラーの花婿）。帰路の凶兆——逆風・太陽の暈・山犬の遠吠え——の後、パラシュラーマが光の塊として出現。「ラーマ」の名を共有する敵として弓の対決を迫るが、ラーマは微笑みで応じ、ヴィシュヌの弓を張る。敗れたパラシュラーマは、実はラーマをナーラーヤナと知りつつ挑んだと告白し、天界を捨てて巡礼の旅を選ぶ。ラーマは東に矢を放ち、父の抱擁を受け、アヨーディヤーへ凱旋する。韻律は主に<span class="iast">rathoddhata</span>、末尾に<span class="iast">vasantatilaka</span>と<span class="iast">mālinī</span>。
+    </div>
+    <div class="key-figures">主要人物：ラーマ（<span class="iast">Rāma</span>）、ラクシュマナ（<span class="iast">Lakṣmaṇa</span>）、ヴィシュヴァーミトラ（<span class="iast">Viśvāmitra</span>）、ダシャラタ（<span class="iast">Daśaratha</span>）、ターターカー（<span class="iast">Tāṭakā</span>）、ジャナカ（<span class="iast">Janaka</span>）、シーター（<span class="iast">Sītā</span>）、パラシュラーマ（<span class="iast">Paraśurāma</span>）、アハリヤー（<span class="iast">Ahalyā</span>）</div>
+  </div>
+
+  <!-- Sarga 12 -->
+  <div class="chapter-card">
+    <div class="chapter-header">
+      <span class="chapter-num">第12章 ― <span class="iast">dvādaśaḥ sargaḥ</span></span>
+      <span class="verse-count">全104詩節</span>
+    </div>
+    <h3><a href="raghuvamsa_sarga12_bilingual.html">ラーマ物語——追放・森の遍歴・シーター略奪・ランカー戦争・ラーヴァナ討伐・帰還</a></h3>
+    <div class="sanskrit-title">ダシャラタの老衰と死・カイケーイーの願い・ラーマの追放・バラタの忠誠・森の遍歴・シュールパナカー事件・シーター略奪・ハヌマーンの活躍・ランカー大戦・ラーヴァナ討伐・プシュパカによる帰還</div>
+    <div class="synopsis">
+      <strong>ダシャラタ</strong>の老衰と死に始まり、<strong>カイケーイー</strong>の二つの願いによって<strong>ラーマ</strong>は十四年の森への追放を受ける。<strong>バラタ</strong>は王位を拒み、ラーマの履物を奉じて<strong>ナンディグラーマ</strong>で統治を代行する。ラーマは<strong>シーター</strong>と<strong>ラクシュマナ</strong>とともに南方へ遍歴し、<strong>ヴィラーダ</strong>を討ち、<strong>パンチャヴァティー</strong>に庵を結ぶ。<strong>シュールパナカー</strong>の来訪と鼻切りを契機に<strong>カラ</strong>・<strong>ドゥーシャナ</strong>の軍勢が襲うが、ラーマ一人が壊滅させる。復讐を誓う<strong>ラーヴァナ</strong>は<strong>マーリーチャ</strong>の幻の黄金鹿で二人を引き離し、シーターを奪う。<strong>ジャターユ</strong>の阻止も及ばず、シーターは<strong>ランカー</strong>に幽閉される。ラーマは<strong>カバンダ</strong>を討ち、<strong>スグリーヴァ</strong>と同盟し、<strong>ハヌマーン</strong>がランカーでシーターを発見、指輪を渡し、<strong>アクシャ</strong>を殺してランカーを焼く。猿軍が海を渡り、壮絶な<strong>ランカー大戦</strong>が展開される。<strong>インドラジット</strong>の蛇矢、<strong>クンバカルナ</strong>の出陣、そして最終決戦。<strong>インドラ</strong>の戦車と鎧を得たラーマは<strong>ブラフマーストラ</strong>でラーヴァナの十首を断ち、神々は花の雨を降らせる。火の試練で清められたシーターを伴い、<strong>ヴィビーシャナ</strong>にランカーの王権を託し、ラーマは<strong>プシュパカ</strong>に乗って<strong>アヨーディヤー</strong>へ向かう。韻律は主に<span class="iast">anuṣṭubh</span>、末尾に<span class="iast">mālinī</span>（第102詩節）、<span class="iast">vasantatilaka</span>（第103詩節）、<span class="iast">nārāca</span>（第104詩節）。
+    </div>
+    <div class="key-figures">主要人物：ラーマ（<span class="iast">Rāma</span>）、シーター（<span class="iast">Sītā</span>）、ラクシュマナ（<span class="iast">Lakṣmaṇa</span>）、ダシャラタ（<span class="iast">Daśaratha</span>）、カイケーイー（<span class="iast">Kaikeyī</span>）、バラタ（<span class="iast">Bharata</span>）、ラーヴァナ（<span class="iast">Rāvaṇa</span>）、ハヌマーン（<span class="iast">Hanumān</span>）、スグリーヴァ（<span class="iast">Sugrīva</span>）、ヴィビーシャナ（<span class="iast">Vibhīṣaṇa</span>）、インドラジット（<span class="iast">Indrajit</span>）、クンバカルナ（<span class="iast">Kumbhakarṇa</span>）</div>
+  </div>
+</div>
+
+<div class="colophon-section">
+  <div class="devanagari">
+    श्रीमद्वल्लभदेवविरचितायां रघुपञ्चिकायां<br>
+    प्रथमखण्डे षट्सर्गाः समाप्ताः
+  </div>
+  <div class="note">
+    底本：<span class="iast">The Raghupañcikā of Vallabhadeva, being the earliest commentary on the Raghuvaṃśa of Kālidāsa</span><br>
+    Vol. 1 (Sargas 1–6), critically edited by Dominic Goodall &amp; Harunaga Isaacson<br>
+    Groningen: Egbert Forsten, 2003（Groningen Oriental Studies, XVIII）
+  </div>
+  <div class="note" style="margin-top:1em;">
+    Vol. 2 (Sargas 7–12), critically edited by Csaba Dezső, Dominic Goodall &amp; Harunaga Isaacson<br>
+    Leiden: Brill, 2025（Groningen Oriental Studies, New Series, 5）<br>
+    CC BY-NC-ND 4.0 Open Access
+  </div>
+</div>
+
+<footer>
+  Raghuvaṃśa 対訳プロジェクト ― サンスクリット・日本語対訳（Vallabhadeva Raghupañcikā 付き）
+</footer>

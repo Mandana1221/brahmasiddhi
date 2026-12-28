@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>アルタサングラハと義務論理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Math&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* VOICE everyday learning: a careful study guide for a beginner, calm and exact
+   IDEA a ritual manual read like a logic textbook: every Vedic sentence gets parsed into operator, content and condition
+   PICTURE the two bhāvanās as a working machine: the word's push → the person's act → apūrva → heaven
+   COLOUR white ground; sacrificial-fire orange as the field and for "the person's act"; indigo for "the word / logic"; gold only for the fruit
+   TYPE Zen Kaku Gothic New for headings + Noto Sans / Noto Sans JP for text, Noto Sans Math for formulas
+   LAYOUT orange band: title across top, mechanism full width beneath; then sections each text + table/figure; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121012);--ink:light-dark(#1b1714,#f2ede7);--mut:light-dark(#5d554d,#b6ada3);--line:light-dark(#e7dfd6,#322c29);--fire:light-dark(#c2410c,#ff8a4c);--band:light-dark(#c2410c,#7a2a0c);--ind:light-dark(#2836a8,#aab7ff);--gold:#f4b400;--soft:light-dark(#fff3ea,#1f1815);--isoft:light-dark(#eef0ff,#181a2c);--red:light-dark(#b42318,#ff7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Noto Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);margin:0 0 14px}
+h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 12px}
+h3{font-size:20px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+i,.sk{font-style:italic}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff}
+.hero p{color:#fff;font-size:17.5px}
+.hero .note{font-size:14px;opacity:.92;margin-top:10px}
+.panel{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(10px,2vw,22px);margin-top:22px}
+.bv{display:block;width:100%;height:auto}
+#bvT{display:none;max-width:560px;margin:0 auto}
+@media(max-width:900px){#bvW{display:none}#bvT{display:block}}
+.bv text{fill:var(--ink)}
+.bv .m{fill:var(--mut)}
+.bv .wh{fill:#fff}
+.bv .ar{stroke:var(--ink);stroke-width:2;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;margin-top:10px;color:var(--mut)}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.toc .scroll{display:flex;gap:4px;padding:6px max(5vw,16px)}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:14.5px;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.toc a:hover,.toc a:focus-visible{background:var(--soft);outline:2px solid var(--fire);outline-offset:-2px}
+@media(max-width:900px){nav.toc{position:static}}
+section{border-bottom:1px solid var(--line)}
+.lead{font-size:18px}
+.one{background:var(--isoft);border-left:4px solid var(--ind);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0 18px;max-width:72ch}
+.one strong{color:var(--ind)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--soft);font-size:14px}
+td.f,.f{font-family:"Noto Sans Math","Cambria Math","STIX Two Math",serif;white-space:nowrap}
+.f{color:var(--ind)}
+.fx{font-family:"Noto Sans Math","Cambria Math",serif;color:var(--ind);background:var(--isoft);padding:14px 18px;border-radius:10px;font-size:18px;overflow-x:auto;white-space:nowrap;margin:10px 0 18px}
+.fx small{display:block;font-family:"Noto Sans JP",sans-serif;color:var(--mut);font-size:13.5px;white-space:normal;margin-top:4px}
+.skt{font-style:italic;color:var(--fire)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.asm{font-family:"Noto Sans Math","Cambria Math",serif;font-size:clamp(20px,3vw,30px);line-height:2.2;padding:18px;border-radius:12px;background:var(--soft);overflow-x:auto;white-space:nowrap}
+.asm span{padding:2px 6px;border-radius:6px;border-bottom:4px solid}
+.asm .u1{border-color:#c2410c}.asm .u2{border-color:#2836a8}.asm .u3{border-color:#0f8a7a}.asm .u4{border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:6px solid}
+.card h4{margin:0 0 4px;font-size:17px}
+.card p{font-size:15px;margin:0 0 6px}
+.lad{margin:12px 0 18px}
+.lad .r{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.lad .bar{background:var(--ind);color:#fff;border-radius:6px;padding:6px 10px;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:root[data-theme=dark] .lad .bar{color:#10132a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lad .bar{color:#10132a}}
+.lad .k{font-weight:700;font-size:15px}
+.pan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:14px 0}
+.pan figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pan figcaption{font-size:14.5px}
+.pan svg,.tree svg{width:100%;height:auto;display:block}
+.pan text,.tree text{fill:var(--ink);font-size:14px}
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.tree figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px}
+figcaption{color:var(--mut);font-size:14px;margin-top:6px}
+.ok{color:#0f8a7a;font-weight:700}.ng{color:var(--red);font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+footer{color:var(--mut);font-size:14px}
+a{color:var(--ind)}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12.5px;white-space:normal}.stack td:empty{display:none}td.f{white-space:normal}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>『アルタ・サングラハ』を義務論理で読む</h1>
+<p>ラウガークシ・バースカラの『アルタ・サングラハ』（<i>Arthasaṃgraha</i>）は、プールヴァ・ミーマーンサー（聖典解釈学）の入門書です。中心にあるのは「ヴェーダの文が人に何をさせるのか」を分析する理論です。この理論は、フォン・ウリクトが創始した<strong>現代の義務論理</strong>（〜すべし・〜してよい・〜してはならない、を記号で扱う論理）と、驚くほどよく対応します。</p>
+<p>中心となる仕組みは次の図です。願望法の語尾（<i>liṅ</i>）に宿るヴェーダの「させよう」（言語的 bhāvanā）が、人の「しよう」（実際的 bhāvanā）を生みます。人は祭式を行い、祭式は目に見えない力（<i>apūrva</i>）を残し、それが死後に天界をもたらします（§4–§9）。</p>
+<div class="panel">
+<svg id="bvW" class="bv" viewBox="0 0 1240 380" role="img" aria-label="二つのbhāvanā：liṅが言語的bhāvanāを担い、それが実際的bhāvanāを生み、実際的bhāvanāがapūrvaを経て天界を生む"></svg>
+<svg id="bvT" class="bv" viewBox="0 0 520 1120" role="img" aria-label="二つのbhāvanā（縦長版）"></svg>
+<div class="legend"><span><b style="background:var(--ind)"></b>言語的 bhāvanā（śābdī）＝ 規範の「力」</span><span><b style="background:var(--fire)"></b>実際的 bhāvanā（ārthī）＝ 規範の「内容」となる行為</span><span><b style="background:var(--gold)"></b>果報</span></div>
+</div>
+<p class="note">本文の引用・節番号（§）・訳語は、サイト「原典研究の書庫」の教材<a style="color:#fff" href="arthasamgraha_lesson1.html">『Arthasaṃgraha を読む』全14課</a>（Gajendragadkar &amp; Karmarkar 校訂本，§1–§75）に合わせています。§の番号から各課へ移れます。義務論理による定式化は<strong>現代からの解釈</strong>であって、原典の主張そのものではありません。</p>
+</div>
+</header>
+
+<nav class="toc" aria-label="目次"><div class="scroll">
+<a href="#sym">0 記号</a><a href="#veda">1 ヴェーダの5区分</a><a href="#bhavana">2 二つの bhāvanā</a><a href="#four">3 vidhi の4種</a><a href="#three">4 新規・制限・排除</a><a href="#neg">5 禁止と paryudāsa</a><a href="#rest">6 祭詞・名称・釈義</a><a href="#puzzle">7 現代論理との対照</a><a href="#sum">まとめ</a>
+</div></nav>
+
+<section class="band" id="sym"><div class="wrap">
+<h2>0　この解説で使う記号</h2>
+<p class="lead">義務論理は「〜すべし」を<span class="f">O</span>という記号で書き、論理式として計算できるようにします。初めての方は、この表だけ横に置いて読み進めてください。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>記号</th><th>読み方</th><th>意味</th><th>ミーマーンサーで対応するもの</th></tr></thead>
+<tbody>
+<tr><td class="f">O φ</td><td>φすべし</td><td>義務（obligatory）</td><td>vidhi（命令）。語尾 <i>liṅ</i> の「駆り立て」（<i>pravartanā</i>）</td></tr>
+<tr><td class="f">P φ</td><td>φしてよい</td><td>許可（permitted）。<span class="f">P φ ≡ ¬O¬φ</span></td><td>vidhi なしにすでに「得られている」こと（<i>prāpti</i>）。たとえば欲望（<i>rāga</i>）による</td></tr>
+<tr><td class="f">F φ</td><td>φしてはならない</td><td>禁止（forbidden）。<span class="f">F φ ≡ O¬φ</span></td><td>niṣedha（禁止）。「引き戻し」（<i>nivartanā</i>）</td></tr>
+<tr><td class="f">O(φ / ψ)</td><td>ψのときφすべし</td><td>条件つき義務（フォン・ウリクトの二項義務論理）</td><td>資格（<i>adhikāra</i>）。ψ＝果報を望むこと・機縁・生きていること</td></tr>
+<tr><td class="f">d(φ)</td><td>φを為す</td><td>行為（フォン・ウリクト『規範と行為』の <i>doing</i>）</td><td>実際的 bhāvanā（人の「しよう」）</td></tr>
+<tr><td class="f">f(φ)</td><td>φを控える</td><td>差し控え（<i>forbearance</i>）。できるのにしないこと</td><td>禁止に従って行為から退くこと（<i>nivṛtti</i>）</td></tr>
+<tr><td class="f">a ⇝ b</td><td>aがbを生む</td><td>因果的な産出。論理的な含意 → とは区別する</td><td>祭式 ⇝ apūrva ⇝ 天界</td></tr>
+<tr><td class="f">A ≻ B</td><td>AはBより強い</td><td>規則どうしが衝突したときの優先順位</td><td>6つの根拠の強弱（<i>pāradaurbalya</i>）</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="veda"><div class="wrap">
+<h2>1　ヴェーダは5つに区分される</h2>
+<div class="one"><strong>ひとことで：</strong>ヴェーダのうち、義務論理の演算子（<span class="f">O</span> や <span class="f">F</span>）を持つのは vidhi（命令）と niṣedha（禁止）だけ。残る三つは、行為を特定したり、やる気を与えたりする補助部品です。</div>
+<p>dharma は「ヴェーダによって知らされる、目的をもつ事柄」です（<a href="arthasamgraha_lesson1.html">§2</a>）。知覚や推論では分からず、ヴェーダの文からしか知られません。そのヴェーダは「人によって作られたのではない文」（<span class="skt">apauruṣeyaṃ vākyaṃ vedaḥ</span>）と定義され、5つに区分されます（<a href="arthasamgraha_lesson3.html">§10</a>：<span class="skt">vidhimantranāmadheyaniṣedhārthavādabhedāt pañcavidhaḥ</span>）。この5区分が、そのまま本書の章立てになっています。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>区分</th><th>定義（要旨）</th><th>例</th><th>論理式での役割</th></tr></thead>
+<tbody>
+<tr><td><b>命令</b> <i>vidhi</i><br><a href="arthasamgraha_lesson3.html">§11</a></td><td>まだ知られていない事柄を知らせるヴェーダの部分（<span class="skt">ajñātārthajñāpaka</span>）</td><td><i>agnihotraṃ juhuyāt svargakāmaḥ</i>「天界を望む者は Agnihotra を献供すべし」</td><td class="f">O(…)　演算子そのもの</td></tr>
+<tr><td><b>祭詞</b> <i>mantra</i><br><a href="arthasamgraha_lesson10.html">§49</a></td><td>実行に関わる事柄を思い出させるもの（<span class="skt">prayogasamavetārthasmāraka</span>）</td><td><i>barhir devasadanaṃ dāmi</i>「神々の座である聖草を私は刈る」</td><td>演算子なし。<span class="f">d(φ)</span> の遂行を支える</td></tr>
+<tr><td><b>名称</b> <i>nāmadheya</i><br><a href="arthasamgraha_lesson11.html">§54</a></td><td>命じられる事柄を限定する、祭式の名前</td><td><i>udbhidā yajeta paśukāmaḥ</i>「家畜を望む者は Udbhid で祭るべし」</td><td>演算子なし。<span class="f">φ</span>を指示する固有名</td></tr>
+<tr><td><b>禁止</b> <i>niṣedha</i><br><a href="arthasamgraha_lesson12.html">§62</a></td><td>人を（ある行為から）引き戻す文</td><td><i>na kalañjaṃ bhakṣayet</i>「kalañja を食べるべからず」</td><td class="f">F(…) ≡ O¬(…)</td></tr>
+<tr><td><b>釈義</b> <i>arthavāda</i><br><a href="arthasamgraha_lesson14.html">§72</a></td><td>ほめることか、けなすことか、どちらか一方を目指す文</td><td><i>vāyur vai kṣepiṣṭhā devatā</i>「Vāyu は実に最も速い神である」</td><td>演算子なし。義務の「動機づけ」を担う</td></tr>
+</tbody></table></div>
+<p>現代の言葉でいえば、規範的な「力」をもつのは vidhi と niṣedha だけです。ほかの三区分は、それらと一つの文をなすこと（<i>ekavākyatā</i>）によって初めて意義をもちます。本書は最後に「ヴェーダ全体が dharma を教える」と結びます（<a href="arthasamgraha_lesson14.html">§75</a>）。</p>
+</div></section>
+
+<section class="band" id="bhavana"><div class="wrap">
+<h2>2　二つの bhāvanā：命令文の核は「生じさせる働き」</h2>
+<div class="one"><strong>ひとことで：</strong><i>yajeta</i>（祭るべし）の一語には、二つの働きが表現されています。ヴェーダが人を駆り立てる働き（<span class="f">O</span> の力）と、人が祭式で果報を生じさせようとする働き（<span class="f">d(φ)</span> の内容）です。</div>
+<p>定義（<a href="arthasamgraha_lesson2.html">§5</a>）：「bhāvanā とは、生じさせる者（<i>bhāvayitṛ</i>）がもつ、生じるべきもの（<i>bhavitṛ</i>）の生起に役立つ、特定の働きである」（<span class="skt">bhāvanā nāma bhavitur bhavanānukūlo bhāvayitur vyāpāraviśeṣaḥ</span>）。<i>yajeta</i> は語根 <i>yaj</i> と接尾辞に分かれ、接尾辞はさらに「動詞であること」（<i>ākhyātatva</i>）と「願望法であること」（<i>liṅtva</i>）に分かれます（§4）。</p>
+<div class="cols">
+<div>
+<h3>接尾辞を分解する（§4–§8）</h3>
+<div class="scroll"><table>
+<thead><tr><th>接尾辞の部分</th><th>表すもの</th><th>生じさせる者</th></tr></thead>
+<tbody>
+<tr><td><b><i>liṅtva</i></b>（願望法であること）</td><td><b>言語的 bhāvanā</b> <i>śābdī</i>：人のやる気を生む、ヴェーダの「させよう」＝駆り立て（<i>pravartanā</i>）</td><td>ヴェーダの文（願望法の語そのもの）</td></tr>
+<tr><td><b><i>ākhyātatva</i></b>（動詞であること）</td><td><b>実際的 bhāvanā</b> <i>ārthī</i>：目的への欲求によって生じた、行為を対象とする（心の）働き＝取りかかり（<i>pravṛtti</i>）</td><td>天界を望む人</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>どちらも三つの要素で埋まる（§7・§9）</h3>
+<div class="scroll"><table>
+<thead><tr><th>問い</th><th>言語的 bhāvanā</th><th>実際的 bhāvanā</th></tr></thead>
+<tbody>
+<tr><td><b>何を</b><br><i>sādhya</i></td><td>人のやる気（実際的 bhāvanā）</td><td>天界などの果報</td></tr>
+<tr><td><b>何によって</b><br><i>sādhana</i></td><td><i>liṅ</i> などの知識</td><td>祭式など</td></tr>
+<tr><td><b>どのように</b><br><i>itikartavyatā</i></td><td>釈義が知らせる祭式のすばらしさ（<i>prāśastya</i>）</td><td>前祭（<i>prayāja</i>）などの補助祭式の一群</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<h3>義務論理で書くと</h3>
+<p>例文 <i>darśapūrṇamāsābhyāṃ yajeta svargakāmaḥ</i>「天界を望む者は新月祭・満月祭で祭るべし」は、次のように分解できます。</p>
+<div class="fx">O( d(yāga<sub>darśapūrṇamāsa</sub> ∘ prayāja…) / kāma(svarga) )　かつ　yāga ⇝ apūrva ⇝ svarga
+<small>左：言語的 bhāvanā（O）が、条件「天界を望む」のもとで、前祭などに助けられた祭式を行うこと（d）を求める。右：実際的 bhāvanā の因果構造。祭式の効果は死後に現れるため、そのあいだを「以前になかった力」apūrva がつなぐ。この因果はヴェーダからしか知られない。</small></div>
+<p>第2課が紹介する G&amp;K のたとえ話がよい手がかりです。父 Yajñadatta が息子に「Devadatta、牛を連れて来い」（<i>gām ānaya</i>）と命じるとき、父の「させよう」が言語的 bhāvanā、息子の「連れて来よう」が実際的 bhāvanā です。日常の命令では「させよう」は父の意図です。しかしヴェーダには作者がいない（<i>apauruṣeya</i>）ので、それは<strong>願望法の語そのものに宿る</strong>とされます。</p>
+<p>ここがフォン・ウリクトとの大きな違いです。彼は『規範と行為』（1963）で、規範の要素の一つに「規範を出す者」（<i>authority</i>）を数えました。ミーマーンサーではこの席が<strong>空いている</strong>のです。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>フォン・ウリクトの規範の要素</th><th>意味</th><th>『アルタ・サングラハ』で対応するもの</th></tr></thead>
+<tbody>
+<tr><td>性格 <i>character</i></td><td>義務か、許可か、禁止か</td><td><i>liṅ</i>（駆り立て）／<i>na</i> + <i>liṅ</i>（引き戻し，§64）</td></tr>
+<tr><td>内容 <i>content</i></td><td>求められる行為</td><td>祭式と補助祭式（＝実際的 bhāvanā）</td></tr>
+<tr><td>適用条件 <i>condition of application</i></td><td>どんなときに効力をもつか</td><td>資格（<i>adhikāra</i>，§48）：果報を望むこと、機縁の確知など</td></tr>
+<tr><td>権威者 <i>authority</i></td><td>規範を出す者</td><td><b>いない</b>。作者のないヴェーダ。駆り立ては語そのものに宿る</td></tr>
+<tr><td>主体 <i>subject</i></td><td>規範を受ける者</td><td>資格をもつ者（<i>adhikārin</i>）：例「天界を望む者」</td></tr>
+<tr><td>時機 <i>occasion</i></td><td>いつ行うか</td><td>新月・満月、「毎日」など時を指定する語</td></tr>
+<tr><td>公布 <i>promulgation</i></td><td>規範が知らされること</td><td>ヴェーダの学習。言語的 bhāvanā の「何によって」＝ <i>liṅ</i> の知識</td></tr>
+<tr><td>制裁 <i>sanction</i></td><td>違反への罰</td><td>禁止されたものが「災い（<i>anartha</i>）の原因」になる場合（§71）。vidhi では果報（報酬）が中心</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="four"><div class="wrap">
+<h2>3　vidhi の4種は、一つの規範を組み立てる部品</h2>
+<div class="one"><strong>ひとことで：</strong>vidhi は4種類あります（<a href="arthasamgraha_lesson3.html">§12</a>：発生・適用・資格・実行）。義務論理でいえば、条件つき義務の式 <span class="f">O(φ / ψ)</span> の各部分を、別々の vidhi が埋めていくイメージです。</div>
+<div class="asm"><span class="u1">O</span>( <span class="u1">agnihotra</span> ⊗ <span class="u2">dadhi …</span> ⊗ <span class="u3">順序 ≺</span> / <span class="u4">adhikārin</span> )</div>
+<div class="cards">
+<div class="card" style="border-top-color:#c2410c"><h4>① 発生の vidhi <i>utpatti</i>（§13）</h4><p>祭式の本体だけを知らせる（<span class="skt">karmasvarūpamātrabodhaka</span>）。</p><p>例：<i>agnihotraṃ juhoti</i>「Agnihotra を献供する」</p><p class="f">式の中心 φ を導入する</p></div>
+<div class="card" style="border-top-color:#2836a8"><h4>② 適用の vidhi <i>viniyoga</i>（§14）</h4><p>従属物（<i>aṅga</i>）と主（<i>pradhāna</i>）の関係を知らせる。</p><p>例：<i>dadhnā juhoti</i>「凝乳で献供する」</p><p class="f">φ に部品 ⊗ dadhi を結びつける</p></div>
+<div class="card" style="border-top-color:var(--gold)"><h4>③ 資格の vidhi <i>adhikāra</i>（§48）</h4><p>祭式から生じる果報の所有（享受する者であること）を知らせる。</p><p>例：<i>yajeta svargakāmaḥ</i>「天界を望む者は祭るべし」</p><p class="f">条件 ψ ＝ 誰に果報が帰属するか</p></div>
+<div class="card" style="border-top-color:#0f8a7a"><h4>④ 実行の vidhi <i>prayoga</i>（§40）</h4><p>実行のすばやさ（<i>prāśubhāva</i>）を知らせる。従属物の文と一つの文になった主 vidhi そのもの。</p><p>遅れのなさは決まった順序によって成り立つ。</p><p class="f">部品の順序 ≺ を決める</p></div>
+</div>
+<p>なお、発生の vidhi は祭式だけを命じ、祭式がすでに知られていれば適用の vidhi は従属要素だけを命じます。両方とも知られていなければ、<i>somena yajeta</i>「Soma で祭るべし」のように「Soma をもつ祭式」という<strong>限定されたもの</strong>をまとめて命じます（<a href="arthasamgraha_lesson3.html">§11</a>）。論理的には、規則が新たに加える内容の大きさが、既知の情報によって変わるということです。</p>
+
+<h3>適用を決める6つの根拠：衝突したら前のものが勝つ（§15–§36）</h3>
+<p>ある従属物がどの主に属するかは、6つの根拠で決まります（<a href="arthasamgraha_lesson4.html">§15</a>）。後のものほど弱い。<a href="arthasamgraha_lesson4.html">§19</a> はその理由を述べます。liṅga 以下には適用を示す目に見える語がなく、それを<strong>想定</strong>しなければならない。想定しているあいだに、目に見える śruti によって適用はもう済んでしまう、というのです。</p>
+<div class="lad" role="list">
+<div class="r" role="listitem"><span class="k">śruti</span><div class="bar" style="width:100%">直接の言明（格語尾など）§16–§19</div></div>
+<div class="r" role="listitem"><span class="k">liṅga</span><div class="bar" style="width:86%">語の力（慣用による意味）§20–§21</div></div>
+<div class="r" role="listitem"><span class="k">vākya</span><div class="bar" style="width:72%">一緒に言われること §22–§24</div></div>
+<div class="r" role="listitem"><span class="k">prakaraṇa</span><div class="bar" style="width:58%">両方からの期待 §25–§31</div></div>
+<div class="r" role="listitem"><span class="k">sthāna</span><div class="bar" style="width:44%">位置の一致 §32–§35</div></div>
+<div class="r" role="listitem"><span class="k">samākhyā</span><div class="bar" style="width:30%">名称（語源的な呼び名）§36</div></div>
+</div>
+<div class="fx">śruti ≻ liṅga ≻ vākya ≻ prakaraṇa ≻ sthāna ≻ samākhyā
+<small>現代の「優先順位つきデフォルト論理」と同じ形です。各根拠は「反証されなければ成り立つ」規則で、衝突すると順位で決着します。順位の理由は、直接の言明に届くまでに必要な想定の段数です。</small></div>
+<p><b>例（<a href="arthasamgraha_lesson4.html">§19</a>）：</b><i>aindryā gārhapatyam upatiṣṭhate</i>「Indra の詩節で Gārhapatya 火を礼拝する」。詩節の語の力（liṅga）は Indra を指しています。しかし「Gārhapatya を」という対格の śruti が、詩節を Gārhapatya 火の礼拝に適用します。<span class="f">śruti ≻ liṅga</span> なので、Indra を礼拝するためのものにはなりません。</p>
+
+<h3>実行の順序を決める6つの根拠（§41–§47）</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>根拠</th><th>内容</th><th>本書の例</th></tr></thead>
+<tbody>
+<tr><td><i>śruti</i>（§42）</td><td>順序を述べる言葉</td><td>「veda（草箒）を作ってから vedi（祭壇の窪み）を作る」。Aśvin の杯は読誦順なら3番目だが、「10番目に汲む」という言葉に従う</td></tr>
+<tr><td><i>artha</i> 目的（§43）</td><td>目的に基づく順序。読誦の順序より強い</td><td>「Agnihotra を献供する」「粥を炊く」：粥は献供のためなので、炊くのが先</td></tr>
+<tr><td><i>pāṭha</i> 読誦（§44）</td><td>文の並び順。祭詞の読誦は Brāhmaṇa の読誦より強い</td><td>前祭「samidh に祭る」「Tanūnapāt に祭る」…の順</td></tr>
+<tr><td><i>sthāna</i> 位置（§45）</td><td>真っ先に思い浮かぶもの（<i>upasthiti</i>）から行う</td><td>Sādyaskra 祭では3つの獣祭を Savanīya の場所で一緒に行い、Savanīya を最初に</td></tr>
+<tr><td><i>mukhya</i> 主祭（§46）</td><td>主祭の順に従属物も行う（間隔を等しくするため）</td><td>前祭の残りのギーを、まず Āgneya の供物、次に Indra の凝乳に注ぐ</td></tr>
+<tr><td><i>pravṛtti</i> 開始（§47）</td><td>2番目以降は、最初に行った順序に従う</td><td>Prajāpati の獣たちの奉献・つなぎなどの繰り返し</td></tr>
+</tbody></table></div>
+
+<h3>資格：三種類の祭式は、条件の形が違う（<a href="arthasamgraha_lesson9.html">§48</a>）</h3>
+<p>資格とは「vidhi の文で人の限定語として述べられているもの」です。義務論理では、二項の式 <span class="f">O(φ / ψ)</span> の条件 ψ にあたります。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>種類</th><th>本書の例</th><th>資格（ψ）</th><th>二項義務論理での形</th></tr></thead>
+<tbody>
+<tr><td><b>欲求の祭式</b> <i>kāmya</i></td><td><i>yajeta svargakāmaḥ</i>「天界を望む者は祭るべし」</td><td>果報を望むこと</td><td class="f">O( d(yāga) / kāma(svarga) )</td></tr>
+<tr><td><b>臨時の祭式</b> <i>naimittika</i></td><td>「祭火を設置した者の家を火が焼いたなら、Kṣāmavat なる Agni に8枚の皿の祭餅を供えるべし」</td><td>機縁（<i>nimitta</i>）の確知。果報は罪の消滅</td><td class="f">O( d(iṣṭi) / 火災 )</td></tr>
+<tr><td><b>常住の祭式</b> <i>nitya</i></td><td><i>aharahaḥ saṃdhyām upāsīta</i>「毎日 Saṃdhyā を礼拝すべし」</td><td>清浄で、規定の時に生きていること</td><td class="f">O( d(saṃdhyā) / 清浄 ∧ 規定の時 ∧ 生存 )</td></tr>
+</tbody></table></div>
+<p>§48-d は、人の限定語として<strong>述べられていない</strong>資格もあるとします。学習の vidhi によって得た知識や、祭火の設置によって得た祭火の所有などです。論理的には、どの規範にも暗黙に付く<strong>前提条件</strong>です。</p>
+<p>欲求の祭式は、フォン・ウリクトのいう<b>技術的規範</b>（「小屋を住めるようにしたいなら、暖めるべきだ」）にそっくりです。ただし決定的な違いがあります。「暖めなければ住めない」という因果は経験から知られます。しかし「祭式が天界をもたらす」という因果は、他の認識手段では得られません（§11：<span class="skt">pramāṇāntareṇāprāptam</span>）。だから vidhi は単なる助言ではなく、<strong>それ以外では知りえない知識の源</strong>なのです。</p>
+</div></section>
+
+<section class="band" id="three"><div class="wrap">
+<h2>4　新規・制限・排除の vidhi：命令は「許可の地図」を書き換える</h2>
+<div class="one"><strong>ひとことで：</strong>同じ vidhi の形でも、規則の前に何が「得られて」いたか（<i>prāpti</i>）によって、効果がまったく違います。義務論理でいえば、規則の前後で <span class="f">O・P・F</span> の分布がどう変わるかを見る、ということです。</div>
+<p>本書が引く Kumārila の詩節（<a href="arthasamgraha_lesson10.html">§50</a>）：<span class="skt">vidhir atyantam aprāptau niyamaḥ pākṣike sati / tatra cānyatra ca prāptau parisaṃkhyeti gīyate</span>「まったく得られていないときは（新規の）vidhi、一方の場合に（だけ）得られるときは制限、そこでも他でも（同時に）得られるときは排除と呼ばれる」。</p>
+<div class="pan" id="pan"></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>種類</th><th>規則の前の状態</th><th>規則の効果</th><th>式</th><th>本書の例</th></tr></thead>
+<tbody>
+<tr><td><b>新規の vidhi</b> <i>apūrvavidhi</i>（§50-b）</td><td>他の認識手段ではまったく得られない</td><td>新しい義務を作る</td><td class="f">— ⟹ O(φ / ψ)</td><td><i>yajeta svargakāmaḥ</i>「天界を望む者は祭るべし」</td></tr>
+<tr><td><b>制限の vidhi</b> <i>niyamavidhi</i>（§50-a, c）</td><td>さまざまな手段で達成できる行為で、一つの手段が採られそうなとき</td><td>まだ採られていない別の手段を採らせる</td><td class="f">P(a) ∨ P(b) ⟹ O(a / 脱穀)</td><td><i>vrīhīn avahanti</i>「米を搗く」（爪で剥くのでなく）</td></tr>
+<tr><td><b>排除の vidhi</b> <i>parisaṃkhyāvidhi</i>（§51）</td><td>両方が同時に得られている（欲望による）</td><td>他方を除外する。言われた方は許可のまま</td><td class="f">P(a) ∧ P(b) ⟹ P(a) ∧ F(b)</td><td><i>pañca pañcanakhā bhakṣyāḥ</i>「5つの5本爪の動物は食べてよい」</td></tr>
+</tbody></table></div>
+<p><b>ポイント：</b>制限の vidhi は「言われた方」に <span class="f">O</span> を付けます。排除の vidhi は「言われなかった方」に <span class="f">F</span> を付けます。§51 は、「5つの5本爪」の文は食べることを命じるのではない（食べることは欲望によってすでに得られている）と言います。表面上は同じ形の文なのに、論理形式が反転しているのです。だから解釈者は、まず「すでに何が得られているか」を確定しなければなりません。</p>
+<p>制限の vidhi は祭詞の理解にも使われます。§49 によれば、祭詞の役割は事柄を思い出させるという目に見えるものです。思い出すことは他の方法でもできますが、「祭詞によってのみ思い出すべし」という<strong>制限の vidhi</strong> があるので、祭詞を唱えることは無駄になりません。</p>
+<h3>排除の vidhi の2種と3つの欠陥（§52–§53）</h3>
+<p>排除には、「こそ」（<i>eva</i>）の語で直接表現されたもの（<i>śrautī</i>：<i>atra hy evāvapanti</i>「ここでこそ加える」）と、転義によるもの（<i>lākṣaṇikī</i>：「5つの5本爪」）があります。後者は除外を表す語がないので、3つの欠陥を負います。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>欠陥</th><th>内容</th><th>論理的に言うと</th></tr></thead>
+<tbody>
+<tr><td><i>śrutahāni</i> 述べられたことの放棄</td><td>述べられた「5つの5本爪を食べること」を捨てる</td><td>字面の <span class="f">O(a)</span> を採らない</td></tr>
+<tr><td><i>aśrutakalpanā</i> 述べられていないことの想定</td><td>述べられていない「それ以外を食べないこと」を想定する</td><td>字面にない <span class="f">F(b)</span> を導入</td></tr>
+<tr><td><i>prāptabādha</i> 得られているものの否定</td><td>欲望によって得られていた、それ以外を食べることを否定する</td><td>既存の <span class="f">P(b)</span> を撤回</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="neg"><div class="wrap">
+<h2>5　禁止と paryudāsa：否定 na はどこに掛かるか</h2>
+<div class="one"><strong>ひとことで：</strong>否定 <i>na</i> が接尾辞の意味（<i>liṅ</i> の駆り立て）に掛かれば禁止です。語根の意味（行為の中身）に掛かれば paryudāsa、つまり「〜しないこと」を積極的に命じる vidhi になります。標準的な義務論理ではこの二つが同じ式 <span class="f">O¬φ</span> になってしまうので、行為の論理が必要です。</div>
+<div class="tree" id="tree"></div>
+<div class="cols">
+<div>
+<h3>禁止 niṣedha（§62–§64）</h3>
+<p>原則として、<i>na</i> は語根の意味とは結びつきません。語根の意味は接尾辞の意味の従属物として現れるからです（§63）。そして <i>na</i> の本性は「一緒に言われた語の意味の<strong>反対</strong>を知らせること」です。<i>liṅ</i> と一緒に言われた <i>na</i> は、駆り立ての反対である<strong>引き戻し</strong>（<i>nivartanā</i>）を知らせます（§64）。</p>
+<div class="fx">F d(bhakṣaṇa) ≡ O¬d(bhakṣaṇa)<small>na kalañjaṃ bhakṣayet。従う＝食べるのを控える（f）。</small></div>
+</div>
+<div>
+<h3>paryudāsa（§65–§66）</h3>
+<p>接尾辞の意味と結びつくことに<strong>障害</strong>があるときだけ、<i>na</i> は語根の意味と結びつきます。障害は2つです（§65）。第1は「彼の誓戒は」（<i>tasya vratam</i>）という導入です。<i>vrata</i> は「なすべき事柄」の意味なので、<i>nekṣetodyantam ādityam</i>「昇りゆく太陽を見るべからず」の文意は「太陽についての『見ない』という決意によって実現すべし」になります。何を実現するかは、補足文「これだけの罪から彼は離れる」から知られる<strong>罪の消滅</strong>です（§66）。</p>
+<div class="fx">O d( saṃkalpa(¬īkṣaṇa) )　かつ　saṃkalpa ⇝ 罪の消滅<small>従う＝決意という行為をする。vidhi なので実現されるもの（果報）がある。</small></div>
+</div>
+</div>
+<h3>第2の障害：選択（vikalpa）の恐れ（§67–§68）</h3>
+<p><i>yajatiṣu yeyajāmahaṃ karoti nānuyājeṣu</i>「（すべての）祭式で『ye yajāmahe』を唱える。後祭（<i>anuyāja</i>）では（唱え）ない」。これを禁止と読むと、後祭も祭式なので、同じ行為に命令と禁止が同時に掛かります。</p>
+<div class="fx"><span class="ng">禁止と読むと：</span> O(y / yajati) ∧ F(y / anuyāja) ， anuyāja ⊂ yajati　⟹　anuyāja で O y ∧ O¬y<small>標準義務論理の公理 D（O φ → ¬O¬φ）に反する衝突です。聖典で命じられたものが別の聖典で禁止されるときは選択しかなく、選択は適切でありません。選択では、聖典が一方の場合に権威を失うからです（§68）。また §67-b は、この関係を「特殊規定が一般規定を無効化する」関係とは見なしません。無効化は互いに依存しない聖典のあいだにしか成り立たないからです。</small></div>
+<div class="fx"><span class="ok">paryudāsa と読むと：</span> O(y / yajati ∧ ¬anuyāja)<small>na は転義によって「後祭以外」を表します。「後祭以外の祭式において ye yajāmahe を唱えるべし」という一つの命令になり、選択は生じません（§68-b）。</small></div>
+<p>§69 は、paryudāsa を限定（<i>upasaṃhāra</i>）と区別します。限定は「言及されたものだけに縮める」こと（例：「祭餅を4つに分ける」を「Āgneya の祭餅を4つに分ける」に縮める）です。paryudāsa は「言及されたもの以外」に向けます。</p>
+<h3>選択を受け入れてでも禁止する場合と、「災いの原因」（§70–§71）</h3>
+<p><i>nātirātre ṣoḍaśinaṃ gṛhṇāti</i>「Atirātra では Ṣoḍaśin（杯）を汲まない」は、「Atirātra では Ṣoḍaśin を汲む」と衝突します。しかし paryudāsa に読み替えることができないので、他に道がなく、禁止と読んで選択を受け入れます（<a href="arthasamgraha_lesson13.html">§70</a>）。義務論理でいえば、<span class="f">O</span> と <span class="f">F</span> が衝突したので、両者を <span class="f">P ṣ ∧ P ¬ṣ</span>（どちらでもよい）に弱めて整合させる処理です。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>場合</th><th>禁止されたものは災いの原因か</th><th>理由（§71）</th></tr></thead>
+<tbody>
+<tr><td>選択のための禁止（Ṣoḍaśin）</td><td class="ok">原因ではない</td><td>命令も禁止も祭式のため（<i>kratvartha</i>）</td></tr>
+<tr><td>kalañja を食べること</td><td class="ng">原因である</td><td>(1) 選択がなく、(2) 成立が欲望からだけで、(3) 禁止が人のため（<i>puruṣārtha</i>）</td></tr>
+</tbody></table></div>
+<p>つまり、フォン・ウリクトのいう「制裁」が付く本来の禁止は、条件 (1)〜(3) を満たすものに限られます。現代の言葉でいえば、<span class="f">F φ</span> を「φ ⇝ 災い」と読む還元（アンダーソン流の還元）が成り立つのは、この種類の禁止だけです。</p>
+</div></section>
+
+<section class="band" id="rest"><div class="wrap">
+<h2>6　命令ではない部分：祭詞・名称・釈義</h2>
+<div class="one"><strong>ひとことで：</strong>これらは <span class="f">O</span> を持ちません。しかし「実行中に何を思い出すか」（祭詞）、「どの行為か」（名称）、「なぜやる気になるか」（釈義）を決めるので、規範を正しく働かせるのに不可欠です。</div>
+<div class="cols">
+<div>
+<h3>名前と判断する4つの理由（§54–§61）</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>理由</th><th>例</th><th>なぜ名前か</th></tr></thead>
+<tbody>
+<tr><td>所有の転義を恐れて（§56）</td><td><i>udbhidā yajeta paśukāmaḥ</i></td><td>「Udbhid（鋤）をもつ祭式」と所有の転義で読む無理を避ける</td></tr>
+<tr><td>文の分裂を恐れて（§57）</td><td><i>citrayā yajeta paśukāmaḥ</i></td><td>属性を命じると一つの文が二つに割れる</td></tr>
+<tr><td>それを示す別の典拠（§58–§59）</td><td><i>agnihotraṃ juhoti</i></td><td>形（供物・神格）は別の文で知られる。Agnihotra は名前</td></tr>
+<tr><td>それとの比較表現（§60）</td><td><i>śyenenābhicaran yajeta</i></td><td>「鷹が襲いかかって捕らえるように」という比較は、Śyena が名前でなければ成り立たない</td></tr>
+</tbody></table></div>
+<p>§61 は、5番目の理由を立てる説（Vaiśvadeva の例）を紹介し、実は「別の典拠」で説明できるとします。論理的には、名前は <span class="f">φ</span> を指す<strong>固有名</strong>です。修飾語と読むと命令の内容が増え、行為の同一性が変わってしまいます。</p>
+</div>
+<div>
+<h3>釈義の2種と3種（§73–§74）</h3>
+<p>2種：vidhi の補い（「Vāyu は実に最も速い神である」）と niṣedha の補い（「聖草の上で銀を与えてはならない」に付く「彼は泣いた…」）。3種は次の詩節によります。</p>
+<p><span class="skt">virodhe guṇavādaḥ syād anuvādo 'vadhārite / bhūtārthavādas taddhānād arthavādas tridhā mataḥ</span></p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>種類</th><th>条件</th><th>例</th></tr></thead>
+<tbody>
+<tr><td><i>guṇavāda</i></td><td>他の認識手段と矛盾するとき</td><td><i>ādityo yūpaḥ</i>「祭柱は太陽である」</td></tr>
+<tr><td><i>anuvāda</i></td><td>他の認識手段で確定しているとき</td><td><i>agnir himasya bheṣajam</i>「火は寒さの薬」</td></tr>
+<tr><td><i>bhūtārthavāda</i></td><td>そのどちらでもないとき</td><td><i>indro vṛtrāya vajram udayacchat</i>「Indra は Vṛtra に金剛杵を振り上げた」</td></tr>
+</tbody></table></div>
+<p>釈義は字義どおりの意味を伝えることには目的がなく、転義によって命じられる事柄のすばらしさ（または禁じられる事柄の悪さ）に行き着きます（§72）。義務論理でいえば <span class="f">O</span> の<strong>外側</strong>で、言語的 bhāvanā の「どのように」を供給する部品です。</p>
+</div>
+</div>
+<h3>祭詞（§49・§53末）</h3>
+<p>祭詞は「実行に関わる事柄を思い出させるもの」です。<span class="f">O(d(φ))</span> の φ を実際に行うその場で、φ の要素を思い出させ、<span class="f">d(φ)</span> の遂行を支えます。目に見える果報がありうるのに見えない目的を想定するのは不当だ、というのが原則です。ただし思い出させる働きがありえない祭詞については、他に道がないので、唱えることに見えない目的が想定されます（§53末）。</p>
+</div></section>
+
+<section class="band" id="puzzle"><div class="wrap">
+<h2>7　現代の義務論理の難問と、ミーマーンサーの答え</h2>
+<p class="lead">義務論理には有名な難問がいくつかあります。それらに対して『アルタ・サングラハ』の枠組みが何を言いうるかを、解釈として対照します。</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>難問</th><th>内容</th><th>ミーマーンサー的な扱い（解釈）</th></tr></thead>
+<tbody>
+<tr><td>ヨルゲンセンのジレンマ</td><td>命令文には真偽がないのに、なぜ推論できるのか</td><td>vidhi は「まだ知られていない事柄を知らせる」（§11）。他の認識手段では得られない、目的をもつ事柄を知らせる知識の源なので、推論の対象になる</td></tr>
+<tr><td>ロスの逆説</td><td><span class="f">O(p) → O(p ∨ q)</span>：「手紙を出すべし」から「出すか燃やすべし」が出る</td><td>vidhi は補助祭式・順序・資格まで指定した特定の行為を命じる。「どちらでもよい」は選択として扱われ、聖典が一方の場合に権威を失うので避けられる（§68）</td></tr>
+<tr><td>規範の衝突</td><td><span class="f">O p ∧ O¬p</span> をどう扱うか（公理 D）</td><td>①まず paryudāsa で条件を狭める（§67–§68）。②適用の6根拠の強弱で決着させる（§19 ほか）。③他に道がなければ選択を受け入れる（Ṣoḍaśin，§70）</td></tr>
+<tr><td>違反に条件づけられた義務（チザムの逆説）</td><td>義務に違反した後に何をすべきか</td><td>臨時の祭式（家が焼けたときの祭など）は、出来事を機縁とする <span class="f">O(φ′ / 機縁)</span> で、果報は罪の消滅（§48）。違反を機縁とする償いも同じ形で書ける</td></tr>
+<tr><td>技術的規範</td><td>「Xしたいなら Yすべし」は本当の規範か</td><td>欲求の祭式がまさにこの形。ただし手段と目的の関係が他の認識手段では知りえないので、真の vidhi とされる</td></tr>
+<tr><td>規範の権威者</td><td>規範には出す者が必要か</td><td>作者のないヴェーダには出す者がいない。駆り立ては願望法の語そのものに宿る（§6）</td></tr>
+</tbody></table></div>
+<p>こうした対応に注目して、チャボッターニ（A. Ciabattoni）、フレスキ（E. Freschi）らの研究グループは、ミーマーンサーの解釈規則を公理とする義務論理を作り、証明論的に研究しています（例：“Mīmāṃsā Deontic Logic: Proof Theory and Applications”, TABLEAUX 2015）。</p>
+</div></section>
+
+<section class="band" id="sum"><div class="wrap">
+<h2>まとめ：一文を読むための手順</h2>
+<div class="cards">
+<div class="card" style="border-top-color:var(--ind)"><h4>1. 区分を決める</h4><p>命令・祭詞・名称・禁止・釈義のどれか（§10）。演算子 <span class="f">O / F</span> があるのは命令と禁止だけ。</p></div>
+<div class="card" style="border-top-color:#c2410c"><h4>2. 接尾辞を分解する</h4><p><i>liṅtva</i> ＝ 言語的 bhāvanā（<span class="f">O</span> の力）、<i>ākhyātatva</i> ＝ 実際的 bhāvanā（<span class="f">d(φ)</span>）。それぞれ何を・何によって・どのように、を埋める（§4–§9）。</p></div>
+<div class="card" style="border-top-color:#0f8a7a"><h4>3. 式を組み立てる</h4><p>発生・適用・資格・実行の vidhi で <span class="f">O(φ ⊗ 従属物, 順序 / ψ)</span> を作る。衝突は6根拠の強弱で解く（§12–§48）。</p></div>
+<div class="card" style="border-top-color:var(--gold)"><h4>4. 既存の許可を調べる</h4><p>規則の前に何が得られていたかで、新規（新しい <span class="f">O</span>）・制限（一方に <span class="f">O</span>）・排除（他方に <span class="f">F</span>）を区別する（§50–§53）。</p></div>
+</div>
+<details>
+<summary>もっと読みたい人へ</summary>
+<p>原典の精読：<a href="arthasamgraha_lesson1.html">『Arthasaṃgraha を読む』全14課</a>（原文・語の分解・和訳・G&amp;K の注による解説・確認問題つき）。底本は A. B. Gajendragadkar &amp; R. D. Karmarkar 校訂・英訳本。</p>
+<p>義務論理：G. H. von Wright, “Deontic Logic”, <i>Mind</i> 60 (1951)；同 <i>Norm and Action</i> (1963)。</p>
+<p>両者の架橋：A. Ciabattoni, E. Freschi, F. A. Genco, B. Lellmann, “Mīmāṃsā Deontic Logic: Proof Theory and Applications” (TABLEAUX 2015) と、その後の同グループの論文。</p>
+</details>
+<footer><p><a href="index.html#mimamsa">← 原典研究の書庫へ戻る</a></p><p>注：サンスクリットと和訳の引用は上記の教材によります（訳文は要約している箇所があります）。義務論理の式は理解を助けるための現代的な再構成で、学説として確立した一つの解釈ではありません。</p></footer>
+</div></section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const defs='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>';
+
+/* bhāvanā machine */
+const S={t:'śābdī bhāvanā',s:'言語的 bhāvanā：ヴェーダの「させよう」',c:'var(--ind)',rows:[['何を sādhya','人のやる気（右の箱）'],['何によって sādhana','liṅ などの知識'],['どのように itikartavyatā','釈義が知らせるすばらしさ']]};
+const A={t:'ārthī bhāvanā',s:'実際的 bhāvanā：人の「しよう」',c:'var(--fire)',rows:[['何を sādhya','天界などの果報'],['何によって sādhana','祭式など'],['どのように itikartavyatā','前祭などの補助祭式']]};
+function node(x,y,w,h,a,b,fill,dash,txt){
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${dash?'currentColor':'none'}" stroke-dasharray="${dash?'6 5':''}" stroke-width="2"/>`+
+  `<text x="${x+w/2}" y="${y+h/2-4}" text-anchor="middle" font-size="18" font-weight="700" class="${txt||''}">${esc(a)}</text>`+
+  `<text x="${x+w/2}" y="${y+h/2+20}" text-anchor="middle" font-size="14" class="${txt||'m'}">${esc(b)}</text>`;
+}
+function bbox(x,y,w,h,B,big){
+  const hh=64,rh=(h-hh)/3,fs=big?19:17,ls=big?15:13;
+  let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="var(--bg)" stroke="${B.c}" stroke-width="3"/>`+
+  `<path d="M${x} ${y+14}a14 14 0 0 1 14 -14h${w-28}a14 14 0 0 1 14 14v${hh-14}h-${w}z" fill="${B.c}"/>`+
+  `<text x="${x+18}" y="${y+28}" font-size="${fs}" font-weight="700" font-style="italic" class="wh">${esc(B.t)}</text>`+
+  `<text x="${x+18}" y="${y+52}" font-size="${ls+1}" class="wh">${esc(B.s)}</text>`;
+  B.rows.forEach((r,i)=>{const y0=y+hh+i*rh;
+    if(i)o+=`<line x1="${x+14}" x2="${x+w-14}" y1="${y0}" y2="${y0}" stroke="var(--line)" stroke-width="1.5"/>`;
+    o+=`<text x="${x+18}" y="${y0+rh*0.38}" font-size="${ls}" class="m">${esc(r[0])}</text>`+
+       `<text x="${x+18}" y="${y0+rh*0.38+fs+8}" font-size="${fs}" font-weight="700">${esc(r[1])}</text>`;});
+  return o;
+}
+function arrow(x1,y1,x2,y2,lab,lx,ly,anc){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2.2" marker-end="url(#ah)"/>`+
+  `<text x="${lx}" y="${ly}" text-anchor="${anc||'middle'}" font-size="15" font-weight="700">${esc(lab)}</text>`;
+}
+const W=document.getElementById('bvW'),T=document.getElementById('bvT');
+W.innerHTML=defs+
+  node(10,140,110,100,'liṅ','願望法の接尾辞','var(--isoft)',false)+
+  arrow(122,190,176,190,'促す',149,178)+
+  bbox(180,30,320,320,S)+
+  arrow(502,190,576,190,'生む',539,178)+
+  bbox(580,30,320,320,A)+
+  arrow(902,190,956,190,'生む',929,178)+
+  node(960,140,100,100,'apūrva','見えない力','var(--soft)',true)+
+  arrow(1062,190,1116,190,'死後',1089,178)+
+  node(1120,140,110,100,'svarga','天界','var(--gold)',false,'kk');
+T.innerHTML=defs+
+  node(110,10,300,80,'liṅ','願望法の接尾辞','var(--isoft)',false)+
+  arrow(260,92,260,146,'促す',276,124,'start')+
+  bbox(10,150,500,320,S,true)+
+  arrow(260,472,260,546,'生む',276,514,'start')+
+  bbox(10,550,500,320,A,true)+
+  arrow(260,872,260,926,'残す',276,904,'start')+
+  node(110,930,300,76,'apūrva','見えない力','var(--soft)',true)+
+  arrow(260,1008,260,1030,'',0,0)+
+  node(110,1034,300,76,'svarga','天界','var(--gold)',false,'kk');
+for(const t of document.querySelectorAll('.bv .kk'))t.style.fill='#1b1714';
+
+/* permission maps */
+const P=[
+ {h:'新規の vidhi（§50-b）',ex:'yajeta svargakāmaḥ「天界を望む者は祭るべし」',bl:'まったく得られていない',al:'新しい義務',b:[['祭式','none']],a:[['祭式','O']]},
+ {h:'制限の vidhi（§50-c）',ex:'vrīhīn avahanti「米を搗く」',bl:'一方の場合に得られる',al:'一方を義務に',b:[['搗く','P'],['爪で剥く','P']],a:[['搗く','O'],['爪で剥く','imp']]},
+ {h:'排除の vidhi（§51）',ex:'pañca pañcanakhā bhakṣyāḥ「5つの5本爪は食べてよい」',bl:'両方が同時に得られる',al:'他方を禁止',b:[['5つ','P'],['その他','P']],a:[['5つ','P'],['その他','F']]}
+];
+const tag={none:'—',P:'P',O:'O',F:'F',imp:'(採られない)'};
+function circ(cx,cy,[t,s]){
+  const st={none:'fill="none" stroke="var(--mut)" stroke-dasharray="5 4"',P:'fill="var(--isoft)" stroke="var(--ind)"',O:'fill="var(--fire)" stroke="var(--fire)"',F:'fill="var(--bg)" stroke="var(--red)"',imp:'fill="none" stroke="var(--mut)" stroke-dasharray="3 4"'}[s];
+  let o=`<circle cx="${cx}" cy="${cy}" r="32" ${st} stroke-width="2.5"/>`;
+  if(s==='F')o+=`<line x1="${cx-23}" y1="${cy+23}" x2="${cx+23}" y2="${cy-23}" stroke="var(--red)" stroke-width="3"/>`;
+  o+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" style="font-size:${t.length>3?12.5:14}px;${s==='O'?'fill:#fff;font-weight:700':''}">${esc(t)}</text>`;
+  const col={P:'var(--ind)',O:'var(--fire)',F:'var(--red)'}[s]||'var(--mut)';
+  o+=`<text x="${cx+40}" y="${cy+6}" style="fill:${col};font-weight:700;font-size:${s==='imp'?12:17}px">${esc(tag[s])}</text>`;
+  return o;
+}
+function side(cx,items){return items.length===1?circ(cx,120,items[0]):circ(cx,82,items[0])+circ(cx,162,items[1]);}
+document.getElementById('pan').innerHTML=P.map(p=>`<figure><svg viewBox="0 0 360 210" role="img" aria-label="${esc(p.h)}：規則の前と後">${defs}
+<text x="60" y="22" text-anchor="middle" style="font-weight:700">規則の前</text><text x="60" y="40" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">${esc(p.bl)}</text>
+<text x="250" y="22" text-anchor="middle" style="font-weight:700">規則の後</text><text x="250" y="40" text-anchor="middle" style="font-size:12.5px;fill:var(--mut)">${esc(p.al)}</text>
+${side(60,p.b)}<line x1="150" y1="122" x2="198" y2="122" stroke="currentColor" stroke-width="2.2" marker-end="url(#ah)"/>${side(250,p.a)}</svg>
+<figcaption><b style="color:var(--ink)">${esc(p.h)}</b>　<i>${esc(p.ex)}</i></figcaption></figure>`).join('');
+
+/* negation scope trees */
+const TR=[
+ {h:'禁止（§63–§64）：na が接尾辞の意味に掛かる',c:'var(--red)',n:[['na','反対を知らせる'],['liṅ','駆り立て → 引き戻し'],['kalañja を食べる','語根の意味']],r:'F d(食べる)'},
+ {h:'paryudāsa（§66）：na が語根の意味に掛かる',c:'var(--ind)',n:[['liṅ','駆り立て'],['saṃkalpa','決意する（誓戒 vrata）'],['na + īkṣaṇa','昇りゆく太陽を見ないこと']],r:'O d(決意(¬見る)) ⇝ 罪の消滅'}
+];
+document.getElementById('tree').innerHTML=TR.map(t=>{
+  let o=`<svg viewBox="0 0 340 300" role="img" aria-label="${esc(t.h)}">${defs}`;
+  t.n.forEach((n,i)=>{const y=10+i*92,neg=n[0]==='na';
+    o+=`<rect x="70" y="${y}" width="200" height="62" rx="10" fill="${neg?'var(--bg)':'var(--isoft)'}" stroke="${i===0?t.c:'var(--line)'}" stroke-width="2.5"/>`+
+       `<text x="170" y="${y+27}" text-anchor="middle" style="font-weight:700;font-style:italic;font-size:16px">${esc(n[0])}</text>`+
+       `<text x="170" y="${y+48}" text-anchor="middle" style="font-size:13px;fill:var(--mut)">${esc(n[1])}</text>`;
+    if(i<2)o+=`<line x1="170" y1="${y+64}" x2="170" y2="${y+90}" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><text x="182" y="${y+82}" style="font-size:12.5px;fill:var(--mut)">作用域</text>`;});
+  return o+`</svg><figcaption><b style="color:var(--ink)">${esc(t.h)}</b>　結果：<span class="f">${esc(t.r)}</span></figcaption></figure>`.replace(/^/,'');
+}).map(s=>'<figure>'+s).join('');
+}
+</script>
+</body>
+</html>
