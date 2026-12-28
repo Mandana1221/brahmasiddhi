@@ -43,7 +43,7 @@ def text(b,n,fix):
         s=s.replace(o,w,1)
     tag=None
     for t in TAGS:
-        if t in s: tag=t;s=s.replace(t,'')
+        if re.search(r'(?<!\S)'+t+r'(?!\S)',s): tag=t;s=re.sub(r'(?<!\S)'+t+r'(?!\S)','',s).strip()
     s=re.sub(r'[‖ ]+$',' ‖',s)
     s=re.sub(r'\.{2,}','…',s)
     return s,tag
