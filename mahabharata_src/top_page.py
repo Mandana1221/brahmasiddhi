@@ -22,12 +22,15 @@ news = news[:j] + ''.join(rest) + news[j:]
 n = news[j:].count('<li>')
 news = re.sub(r'ほか\d+件', f'ほか{n}件', news)
 s = s[:a] + news + s[b:]
+PAGES = [(1, 65), (66, 137), (138, 225)]  # build.py が第1巻を分ける範囲
+links1 = '\n'.join(f'    <a href="mahabharata_b01_{k}_bilingual.html" class="new">第1巻 始原の篇（第{a1}〜{min(ch, b1)}章）</a>'
+                   for k, (a1, b1) in enumerate(PAGES, 1) if ch >= a1)
 work = f'''<!--mbh--><div class="work">
   <h3>マハーバーラタ（Mahābhārata）梵和対訳（順次公開中）</h3>
   <p>インド二大叙事詩のもう一つ。プーナ批判校訂版による全18巻の対訳を、訳し終えた章から公開しています。現在、第1巻第1〜{ch}章と、第17・18巻の全章。原文はIAST／デーヴァナーガリーの切り替え、日本語訳のみの表示ができます。</p>
   <div class="links">
     <a href="{KEY}" class="new">目次（全18巻）</a>
-    <a href="mahabharata_b01_1_bilingual.html" class="new">第1巻 始原の篇（第1〜{min(ch,65)}章）</a>
+{links1}
     <a href="mahabharata_b17_bilingual.html" class="new">第17巻 大出立の篇</a>
     <a href="mahabharata_b18_bilingual.html" class="new">第18巻 昇天の篇</a>
   </div>
