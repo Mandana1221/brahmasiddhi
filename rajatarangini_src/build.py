@@ -96,8 +96,9 @@ def article(b,it,fix,mets):
         if fx:
             if note:o.append('      <hr class="separator">')
             o.append('      <div class="note-heading">校訂注</div>')
-            prov=any('--' in o_ or '…' in o_ for _,o_,_ in fx) or re.search('仮に|混入|補った|復元',note)
-            o.append('      <p>'+('欠落・混入のある箇所を訳者の推定で仮に補い、誤記を訂正：' if prov else '電子テキストの誤記と見て訂正：')+'；'.join((f'{n}：' if y>x else '')+f'<span class="iast">{o_.strip()}</span> → <span class="iast">{w.strip()}</span>' for n,o_,w in fx)+'。</p>')
+            lab=('欠落のある箇所を仮に補い、誤記を訂正：' if '仮に' in note else
+                 '電子テキストの誤記を訂正（一部は推定）：' if '訂正は訳者の推定' in note or '訂正は推定' in note else '電子テキストの誤記を訂正：')
+            o.append('      <p>'+lab+'；'.join((f'{n}：' if y>x else '')+f'<span class="iast">{o_.strip()}</span> → <span class="iast">{w.strip()}</span>' for n,o_,w in fx)+'。</p>')
         o.append('    </div>')
     o.append('  </article>')
     return '\n'.join(o)
@@ -185,7 +186,7 @@ def page(b,p,r,items,fix,done):
   <ul>
     <li>各詩節は、左（スマートフォンでは上）にサンスクリット原文、右（下）に和訳を示します。原文は詩脚（<span class="iast">pāda</span>）ごとに改行しています。</li>
     <li>画面上部の「表記」ボタンで、原文の文字をデーヴァナーガリーとローマ字転写（IAST）とに切り替えられます。選択はブラウザに記憶されます。</li>
-    <li>原文は <span class="iast">Stein</span> 校訂本に基づく電子テキストによります。底本に従い、アヴァグラハ（ऽ）は補っていません（例：<span class="iast">kopi</span> = <span class="iast">ko 'pi</span>）。電子テキストの誤記と見られる箇所は、韻律・文意・英訳をもとに訂正し、「校訂注」に示しました（刊本の紙面との照合はしていません）。欠落や前後の詩節の混入がある箇所には、訳者の推定で仮に補ったものがあり、注に記しました。引用の際は刊本をご確認ください。</li>
+    <li>原文は <span class="iast">Stein</span> 校訂本に基づく電子テキストによります。底本に従い、アヴァグラハ（ऽ）は補っていません（例：<span class="iast">kopi</span> = <span class="iast">ko 'pi</span>）。電子テキストの誤記と見られる箇所は訂正し、「校訂注」に示しました。訂正した詩節のうち、文意にかかわるものや疑わしいもの約1,600は、刊本の紙面の画像と照合しました。残りの約600（綴りだけの訂正や、刊本の自動読み取りと一致したもの）は、紙面を一つずつは見ていません。<span class="iast">Stein</span> が英訳（1900年）の注で刊本の本文を改めている箇所では、その読みを採ったものがあります。訂正していない詩節は照合していません。刊本でも欠けている箇所や、刊本の読みでは文意の通らない箇所には、推定で補い改めたものがあり、注に記しました。引用の際は刊本をご確認ください。</li>
     <li>詩節番号の横の韻律名は、音節の長短からプログラムで判定したものです。{"このページの韻律：" + ms + "。" if ms else ""}</li>
     <li>注には、主に <span class="iast">Stein</span> の英訳と注による地名・人物の同定、語の二重の意味（掛詞）などを記します。「注」ボタンで注釈欄を隠せます。</li>
     <li>訳文中の〔　〕は訳者による補い、（　）は語の説明または原語です。</li>
