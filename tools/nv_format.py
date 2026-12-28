@@ -75,7 +75,7 @@ def convert(path, base=''):
     # 様式（.kada など、お手本にあって NV にない規則だけを加える）
     ref = open(os.path.join(HERE, 'taiyaku_format.css'), encoding='utf-8').read()
     css = [l for l in ref.split('\n') if l.startswith(('.kada', 'nav.toc a.chp'))]
-    css += ref[ref.index('/* ニヤーヤ注釈用の追加 */'):].strip().split('\n') + ['.kada .pill{font-size:.68rem}', ':root{--tz:#6A4C9C}', '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tz:#B9A2EE}}', ':root[data-theme="dark"]{--tz:#B9A2EE}', '']
+    css += ref[ref.index('/* ニヤーヤ注釈用の追加 */'):].strip().split('\n') + ['.kada .pill{font-size:.68rem}', '.facts small,.facts i{overflow-wrap:anywhere}', ':root{--tz:#6A4C9C}', '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tz:#B9A2EE}}', ':root[data-theme="dark"]{--tz:#B9A2EE}', '']
     j = s.index('</style>', s.rindex('<style>')); s = s[:j] + '\n' + '\n'.join(css) + s[j:]
     if base:
         root = base.rsplit('/', 2)[0] + '/'
