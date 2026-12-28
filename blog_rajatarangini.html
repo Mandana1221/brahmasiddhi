@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rājataraṅgiṇī — 梗概・対訳プロジェクト</title>
+<style>
+  @font-face {
+    font-family: 'Noto Serif JP';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Noto Serif JP'), local('Noto Serif CJK JP');
+  }
+  @font-face {
+    font-family: 'Noto Serif JP';
+    font-style: normal;
+    font-weight: 700;
+    src: local('Noto Serif JP Bold'), local('Noto Serif CJK JP Bold');
+  }
+
+  :root {
+    --ground: #f6f2ec;
+    --surface: #eee8df;
+    --ink: #2a2520;
+    --ink-secondary: #6b5e52;
+    --ink-tertiary: #9a8d80;
+    --accent: #8b4513;
+    --accent-light: #c4956a;
+    --rule: #d4c9ba;
+    --highlight: #f0e0c8;
+    --card-bg: #fffcf7;
+
+    --ff-display: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+    --ff-body: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'Source Serif 4', Georgia, serif;
+    --ff-label: 'Helvetica Neue', 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #1a1714;
+      --surface: #252119;
+      --ink: #e0d8cc;
+      --ink-secondary: #a89a8a;
+      --ink-tertiary: #7a6e62;
+      --accent: #d4956a;
+      --accent-light: #8b6040;
+      --rule: #3d3529;
+      --highlight: #302818;
+      --card-bg: #211e18;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #1a1714;
+    --surface: #252119;
+    --ink: #e0d8cc;
+    --ink-secondary: #a89a8a;
+    --ink-tertiary: #7a6e62;
+    --accent: #d4956a;
+    --accent-light: #8b6040;
+    --rule: #3d3529;
+    --highlight: #302818;
+    --card-bg: #211e18;
+  }
+  :root[data-theme="light"] {
+    --ground: #f6f2ec;
+    --surface: #eee8df;
+    --ink: #2a2520;
+    --ink-secondary: #6b5e52;
+    --ink-tertiary: #9a8d80;
+    --accent: #8b4513;
+    --accent-light: #c4956a;
+    --rule: #d4c9ba;
+    --highlight: #f0e0c8;
+    --card-bg: #fffcf7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: 15px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+
+  .header {
+    text-align: center;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 3rem;
+  }
+  .header-sanskrit {
+    font-family: var(--ff-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  .header-sub {
+    font-family: var(--ff-label);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+    margin-top: 0.6rem;
+  }
+  .header-jp {
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    color: var(--ink-secondary);
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+  .header-note {
+    font-family: var(--ff-body);
+    font-size: 0.82rem;
+    color: var(--ink-tertiary);
+    margin-top: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .section {
+    margin-bottom: 2.8rem;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .section-label {
+    font-family: var(--ff-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .body-text {
+    font-family: var(--ff-body);
+    font-size: 0.92rem;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+  .body-text p {
+    margin-bottom: 0.7em;
+    text-align: justify;
+    text-justify: inter-ideograph;
+  }
+  .body-text p:last-child { margin-bottom: 0; }
+  .body-text strong {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .body-text em { font-style: italic; }
+  .body-text a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.05em;
+    transition: border-color 0.2s;
+  }
+  .body-text a:hover {
+    border-color: var(--accent);
+  }
+
+  .toc {
+    margin-bottom: 2.8rem;
+  }
+  .toc-head {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .toc-title {
+    font-family: var(--ff-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+  .toc ul {
+    list-style: none;
+    font-family: var(--ff-body);
+    font-size: 0.88rem;
+    line-height: 2;
+  }
+  .toc li { padding-left: 0; }
+  .toc a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .toc a:hover {
+    border-bottom-color: var(--accent);
+  }
+  .toc .toc-sub {
+    font-family: var(--ff-label);
+    font-size: 0.72rem;
+    color: var(--ink-tertiary);
+    margin-left: 0.4em;
+    letter-spacing: 0.04em;
+  }
+
+  .taranga {
+    margin-bottom: 2.8rem;
+    page-break-inside: avoid;
+  }
+  .taranga-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .taranga-num {
+    font-family: var(--ff-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .taranga-title {
+    font-family: var(--ff-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .taranga-verses {
+    font-family: var(--ff-label);
+    font-size: 0.72rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .taranga-meta {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+  }
+  .meta-tag {
+    font-family: var(--ff-label);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    background: var(--highlight);
+    padding: 0.15em 0.55em;
+    border-radius: 2px;
+  }
+
+  .detail-link {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: var(--ff-label);
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.1em;
+    transition: border-color 0.2s;
+  }
+  .detail-link:hover {
+    border-color: var(--accent);
+  }
+
+  .stats {
+    margin-top: 3rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+  }
+  .stats-title {
+    font-family: var(--ff-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+    margin-bottom: 1rem;
+  }
+  .stats-table-wrap {
+    overflow-x: auto;
+  }
+  .stats table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--ff-body);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats th {
+    font-family: var(--ff-label);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+    text-align: left;
+    padding: 0.4em 0.8em 0.4em 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stats th:nth-child(3) { text-align: right; }
+  .stats td {
+    padding: 0.4em 0.8em 0.4em 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  .stats td:nth-child(3) { text-align: right; }
+
+  .refs {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 2rem;
+  }
+  .refs-title {
+    font-family: var(--ff-label);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+    margin-bottom: 1rem;
+  }
+  .refs ul {
+    list-style: none;
+    font-family: var(--ff-body);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--ink-secondary);
+  }
+  .refs li {
+    margin-bottom: 0.4em;
+    padding-left: 1em;
+    text-indent: -1em;
+  }
+  .refs em { font-style: italic; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <div class="header-sanskrit">Rājataraṅgiṇī</div>
+    <div class="header-sub">Kalhaṇa's Chronicle of the Kings of Kaśmīr</div>
+    <div class="header-jp">カルハナ『ラージャタランギニー』梗概と対訳</div>
+    <div class="header-note">全8巻7,826偈｜日本語梗概と梵和対訳（全訳）</div>
+  </header>
+
+  <div class="section">
+    <div class="body-text">
+      <p>12世紀カシミールの詩人カルハナ（Kalhaṇa）が著したサンスクリット韻文年代記『ラージャタランギニー』（王河、Rājataraṅgiṇī）全8巻7,826偈の梗概です。梵和対訳は<a href="rajatarangini_index.html">全8巻の全訳</a>を公開しています。底本は M. A. Stein 校訂本（Bombay, 1892）、英訳は同 Stein 訳（Westminster, 1900）を参照しています。</p>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-head">
+      <div class="toc-title">目次</div>
+    </div>
+    <ul>
+      <li><a href="#overview">作品概要</a></li>
+      <li><a href="#volumes">全8巻一覧</a></li>
+      <li><a href="#t1">第1巻 Prathama-taraṅga 梗概</a> <span class="toc-sub">373偈</span></li>
+      <li><a href="#t2">第2巻 Dvitīya-taraṅga 梗概</a> <span class="toc-sub">171偈</span></li>
+      <li><a href="#t3">第3巻 Tṛtīya-taraṅga 梗概</a> <span class="toc-sub">530偈</span></li>
+      <li><a href="#t4">第4巻 Caturtha-taraṅga 梗概</a> <span class="toc-sub">720偈</span></li>
+      <li><a href="#t5">第5巻 Pañcama-taraṅga 梗概</a> <span class="toc-sub">483偈</span></li>
+      <li><a href="#t6">第6巻 Ṣaṣṭha-taraṅga 梗概</a> <span class="toc-sub">368偈</span></li>
+      <li><a href="#t7">第7巻 Saptama-taraṅga 梗概</a> <span class="toc-sub">1,732偈</span></li>
+      <li><a href="#t8">第8巻 Aṣṭama-taraṅga 梗概</a> <span class="toc-sub">3,449偈</span></li>
+      <li><a href="#refs">参考文献</a></li>
+    </ul>
+  </div>
+
+  <div class="section" id="overview">
+    <div class="section-head">
+      <span class="section-title">作品概要</span>
+    </div>
+    <div class="body-text">
+      <p>『ラージャタランギニー』は、カシミール地方の太古の神話時代から著者カルハナの同時代（1149/50 CE）に至るまでの王統を叙述した韻文史書であり、サンスクリット文学における歴史叙述の最高峰とされる。全8巻（taraṅga「波」）、計7,826偈から成る。カルハナは大宰相チャンパカ（Caṇpaka）の子であり、単なる宮廷詩人ではなく、碑文・勅令・先行文献を渉猟して批判的に史料を扱った点で、前近代インドにおける歴史意識の稀有な証人である。</p>
+      <p>M. A. Stein（マーク・オーレル・スタイン）は1892年に梵文校訂本を、1900年に詳細な注釈付き英訳2巻を刊行し、本作品の学術的研究の基礎を築いた。</p>
+    </div>
+  </div>
+
+  <div class="stats" id="volumes">
+    <div class="stats-title">全8巻一覧</div>
+    <div class="stats-table-wrap">
+    <table>
+      <thead>
+        <tr><th>巻</th><th>サンスクリット名</th><th>偈数</th><th>主要内容</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Prathama-taraṅga</td><td>373</td><td>神話時代〜Gonanda 王朝（Aśoka・Kuṣāṇa 三王・Mihirakula 含む）</td></tr>
+        <tr><td>2</td><td>Dvitīya-taraṅga</td><td>171</td><td>他家から迎えた6王（Pratāpāditya I 世〜Āryarāja）</td></tr>
+        <tr><td>3</td><td>Tṛtīya-taraṅga</td><td>530</td><td>Gonanda 朝の復帰（Meghavāhana・詩人王 Mātṛgupta・Pravarasena II 世）</td></tr>
+        <tr><td>4</td><td>Caturtha-taraṅga</td><td>720</td><td>Kārkoṭa 朝（Lalitāditya・Jayāpīḍa）</td></tr>
+        <tr><td>5</td><td>Pañcama-taraṅga</td><td>483</td><td>Utpala 朝（Avantivarman・Śaṅkaravarman から滅亡まで）</td></tr>
+        <tr><td>6</td><td>Ṣaṣṭha-taraṅga</td><td>368</td><td>Yaśaskara・Parvagupta 家・女王 Diddā</td></tr>
+        <tr><td>7</td><td>Saptama-taraṅga</td><td>1,732</td><td>第一 Lohara 朝（Harṣa 王の栄華と暴政）</td></tr>
+        <tr><td>8</td><td>Aṣṭama-taraṅga</td><td>3,449</td><td>第二 Lohara 朝（Kalhaṇa の同時代史）</td></tr>
+        <tr><td></td><td>計</td><td><strong>7,826</strong></td><td>神話時代〜1149/50 CE</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="taranga" id="t1">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga I</span>
+      <span class="taranga-title">Prathama-taraṅga</span>
+      <span class="taranga-verses">373偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">神話時代</span>
+      <span class="meta-tag">Gonanda 朝</span>
+      <span class="meta-tag">Aśoka</span>
+      <span class="meta-tag">Kuṣāṇa</span>
+      <span class="meta-tag">Mihirakula</span>
+    </div>
+    <div class="body-text">
+      <p>全篇の序巻。冒頭にŚiva 神への帰敬偈が置かれ、過去を語る者は<strong>愛憎（rāga-dveṣa）を離れた</strong>裁き人のようであるべきだと説かれる（v. 7）。Kalhaṇa は、先学の書物11点と『Nīlamata』のほか、寺院建立や寄進の勅令、碑文などを見たと述べ（vv. 14–15）、Suvrata、Kṣemendra、Helārāja らの先行作品にも触れる。</p>
+      <p>カシミール渓谷の起源として、太古の湖 <strong>Satīsaras</strong> に住む悪魔 Jalodbhava を <strong>Kaśyapa</strong> が神々に殺させ、湖を大地とした経緯が語られる（vv. 25–27）。続いて <strong>Gonanda I 世</strong>に始まる王統が叙述され、<strong>Aśoka</strong>（v. 101ff.）、その子 Jalauka、<strong>Kuṣāṇa 三王</strong>（Huṣka・Juṣka・Kaniṣka、v. 168ff.）を経て、Gonanda III 世（v. 185ff.）へと続く。</p>
+      <p>巻の後半では、ナーガの娘をめぐって都とともに滅びる Nara 王、残虐な <strong>Mihirakula</strong>（v. 289ff.）、<strong>Gopāditya</strong>（v. 339ff.）らが語られ、国を追われる盲目の Yudhiṣṭhira I 世で閉じる。Mihirakula は、玄奘『大唐西域記』も仏教の迫害者として伝える Hūṇa（エフタル）の王に当たるとされる。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book1_bilingual.html">第1巻 梵和対訳を読む →</a>
+  </div>
+
+  <div class="taranga" id="t2">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga II</span>
+      <span class="taranga-title">Dvitīya-taraṅga</span>
+      <span class="taranga-verses">171偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">他家の6王</span>
+      <span class="meta-tag">Tuñjīna</span>
+      <span class="meta-tag">Vākpuṣṭā</span>
+      <span class="meta-tag">Saṃdhimati</span>
+    </div>
+    <div class="body-text">
+      <p>全8巻中最も短い巻。Yudhiṣṭhira I 世が去ったのち、Gonanda 家の外から迎えられた6人の王の時代を扱う。他国から来た <strong>Pratāpāditya I 世</strong>（v. 5ff.）と Jalaukas に続いて、<strong>Tuñjīna I 世</strong>と王妃 <strong>Vākpuṣṭā</strong>（v. 11ff.）が、大飢饉から民を救う。</p>
+      <p>巻の後半の中心は、Jayendra 王（v. 63ff.）の大臣 <strong>Saṃdhimati</strong> の物語である。王に疑われて杭にかけられた彼は、よみがえって王 Āryarāja となり（vv. 116–117）、やがて王位を自ら捨てて Śiva への信仰に生きる。巻末近くでは、Gāndhāra で育った Yudhiṣṭhira の末裔 <strong>Meghavāhana</strong> が登場し（v. 145ff.）、その治世は次の第3巻で語られる。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book2_bilingual.html">第2巻 梵和対訳を読む →</a>
+  </div>
+
+  <div class="taranga" id="t3">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga III</span>
+      <span class="taranga-title">Tṛtīya-taraṅga</span>
+      <span class="taranga-verses">530偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">Gonanda 朝の復帰</span>
+      <span class="meta-tag">Meghavāhana</span>
+      <span class="meta-tag">Mātṛgupta</span>
+      <span class="meta-tag">Pravarasena II 世</span>
+    </div>
+    <div class="body-text">
+      <p>Gonanda 家の王統が復帰する巻。Gāndhāra から迎えられた <strong>Meghavāhana</strong>（vv. 2–96）は、灌頂の日から不殺生（ahiṃsā）の掟を国に布告し、諸国の王にも殺生をやめさせるために世界征服に出る。次いで Śreṣṭhasena（別名 Pravarasena I 世、Tuñjīna II 世）の治世と、Hiraṇya が弟 <strong>Toramāṇa</strong> を牢につなぐ争いが語られる。</p>
+      <p>巻の最大の挿話は、詩人 <strong>Mātṛgupta</strong>（vv. 125–323）である。Ujjayinī の王 Vikramāditya に仕えた彼は、その命令書によってカシミールの王位を授かる。のちに Vikramāditya の死を知ると、Toramāṇa の子 <strong>Pravarasena II 世</strong>の引き止めも受けず、王位を捨てて Vārāṇasī へ行き、出家した（vv. 297, 320）。</p>
+      <p>Pravarasena II 世（v. 324ff.）は四方を征服し、都 <strong>Pravarapura</strong>（現 Srinagar）を建てた。プラークリット叙事詩『Setubandha』は、この王に帰されることがある。巻は、女神を妃とした Raṇāditya の物語などを経て、Bālāditya の死による Gonanda 王統の終わりで閉じる。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book3_bilingual.html">第3巻 梵和対訳を読む →</a>
+  </div>
+
+  <div class="taranga" id="t4">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga IV</span>
+      <span class="taranga-title">Caturtha-taraṅga</span>
+      <span class="taranga-verses">720偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">Kārkoṭa 朝</span>
+      <span class="meta-tag">Lalitāditya</span>
+      <span class="meta-tag">Jayāpīḍa</span>
+      <span class="meta-tag">Mārtāṇḍa</span>
+    </div>
+    <div class="body-text">
+      <p>Kārkoṭa 王朝を扱う。初代 Durlabhavardhana、その子 Durlabhaka（別名 Pratāpāditya II 世）に続いて、正義の王 <strong>Candrāpīḍa</strong>（v. 45ff.）と、残忍な弟 Tārāpīḍa の治世が語られる。</p>
+      <p><strong>Lalitāditya-Muktāpīḍa</strong>（v. 126ff.）は四方への大遠征を行い、<strong>Mārtāṇḍa</strong> の太陽神殿を建立した（v. 192）。後半の中心は <strong>Jayāpīḍa</strong>（vv. 402–659）で、学芸を保護した王が、晩年には暴君となる。王朝はその後衰え、Avantivarman の即位（v. 716）によって Utpala 朝に代わる。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book4_bilingual.html">第4巻 梵和対訳を読む →</a>
+  </div>
+
+  <div class="taranga" id="t5">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga V</span>
+      <span class="taranga-title">Pañcama-taraṅga</span>
+      <span class="taranga-verses">483偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">Utpala 朝</span>
+      <span class="meta-tag">Avantivarman</span>
+      <span class="meta-tag">Suyya</span>
+      <span class="meta-tag">Śaṅkaravarman</span>
+    </div>
+    <div class="body-text">
+      <p>Utpala 王朝の創始から滅亡までを扱う。善政の王として描かれる <strong>Avantivarman</strong>（vv. 1–126）が、巻の前半の中心である。その治世に <strong>Suyya</strong> が行った治水（v. 68ff.）は、Vitastā（Jhelum）川の氾濫を防ぎ、渓谷の農地を広げた。</p>
+      <p>その子 <strong>Śaṅkaravarman</strong>（vv. 128–222）は遠征を行ったが、重税で悪名が高く、遠征の帰途に矢を受けて死んだ。Gopālavarman（v. 228ff.）以降は、摂政となった王妃 Sugandhā、Pārtha、Nirjitavarman、Cakravarman らの短い治世が続き、Tantrin の兵士たちが王位を左右する。狂王 Unmattāvanti（v. 414ff.）ののち、バラモンの会議が <strong>Yaśaskara</strong> を王に選んで（vv. 476–477）巻を閉じる。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book5_bilingual.html">第5巻 梵和対訳を読む →</a>
+  </div>
+
+  <div class="taranga" id="t6">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga VI</span>
+      <span class="taranga-title">Ṣaṣṭha-taraṅga</span>
+      <span class="taranga-verses">368偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">Yaśaskara</span>
+      <span class="meta-tag">Parvagupta</span>
+      <span class="meta-tag">女王 Diddā</span>
+      <span class="meta-tag">Lohara 朝へ</span>
+    </div>
+    <div class="body-text">
+      <p>前半は、裁きに優れた <strong>Yaśaskara</strong> の治世（vv. 1–114）と、その子 Saṃgrāmadeva から王位を奪った Parvagupta、その子 <strong>Kṣemagupta</strong>（v. 150ff.）を扱う。</p>
+      <p>巻の核心は<strong>女王 Diddā</strong>（v. 177ff.）である。Lohara の王 Siṃharāja の娘で、Kṣemagupta の妃となった。夫の死後は息子 Abhimanyu の摂政となり、続く3人の孫を次々に除いて、980/1年に自ら王位に就いた（v. 332）。足が不自由であったが、強靭な政治手腕で、1003年の死まで半世紀近く国を動かした。兄弟 Udayarāja の子 <strong>Saṃgrāmarāja</strong> を後継者に選んだことで（v. 355）、王位は Lohara 家に移る。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book6_bilingual.html">第6巻 梵和対訳を読む →</a>
+  </div>
+
+  <div class="taranga" id="t7">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga VII</span>
+      <span class="taranga-title">Saptama-taraṅga</span>
+      <span class="taranga-verses">1,732偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">第一 Lohara 朝</span>
+      <span class="meta-tag">Ananta</span>
+      <span class="meta-tag">Kalaśa</span>
+      <span class="meta-tag">Harṣa</span>
+      <span class="meta-tag">寺院略奪</span>
+    </div>
+    <div class="body-text">
+      <p>第一 Lohara 朝を扱う大巻。Diddā の甥 <strong>Saṃgrāmarāja</strong>（1003–1028年）の治世には、寵臣 Tuṅga が、Ghazna 朝と戦う Śāhi 王 Trilocanapāla の救援に向かう。<strong>Ananta</strong> は妃 Sūryamatī の強い影響のもとで国を治め、1063年に息子 <strong>Kalaśa</strong> を即位させた（v. 233）。だが父子は争い、Ananta は1081年に自ら命を絶ち（v. 452）、Sūryamatī も火に入って殉じた（v. 478）。</p>
+      <p><strong>Harṣa</strong>（1089–1101年）は、第7巻の核心人物である。歌をつくる才をもち、華やかな宮廷を営んだが、浪費を重ね、<strong>devotpāṭana-nāyaka</strong>（「神を引き抜く長」、v. 1091）という役を設けて、国中の神殿から神々の像を奪った。Kalhaṇa はこの王を「トゥルシュカ」（イスラム教徒のトルコ人）と呼ぶ（v. 1095）。重税と Ḍāmara（地方領主）への迫害の末、Uccala・Sussala 兄弟の蜂起によって都を追われ、<strong>行者の小屋に隠れているところを兵士たちに殺された</strong>（v. 1712）。Kalhaṇa の父 Caṇpaka は、この王の重臣であった。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book7_bilingual.html">第7巻 梵和対訳（1）第1–867偈 →</a>
+    <a class="detail-link" href="rajatarangini_book7_part2_bilingual.html">（2）第868–1732偈 →</a>
+  </div>
+
+  <div class="taranga" id="t8">
+    <div class="taranga-head">
+      <span class="taranga-num">Taraṅga VIII</span>
+      <span class="taranga-title">Aṣṭama-taraṅga</span>
+      <span class="taranga-verses">3,449偈</span>
+    </div>
+    <div class="taranga-meta">
+      <span class="meta-tag">同時代史</span>
+      <span class="meta-tag">Uccala</span>
+      <span class="meta-tag">Sussala</span>
+      <span class="meta-tag">Bhikṣācara</span>
+      <span class="meta-tag">Jayasiṃha</span>
+    </div>
+    <div class="body-text">
+      <p>全8巻中最長の巻で、著者 Kalhaṇa の同時代史を記録する。Harṣa を倒した <strong>Uccala</strong>（1101–1111年）は秩序の回復に努めたが、王宮で Tantrin らの一味に暗殺された（v. 303ff.）。Raḍḍa と Salhaṇa の短い治世ののち、弟 <strong>Sussala</strong> が1112年に王となり、<strong>Ḍāmara</strong> との戦いに明け暮れる。</p>
+      <p>1120年、Ḍāmara らは、Harṣa の孫 <strong>Bhikṣācara</strong> を王に立てた。Sussala は翌年に復位したが、1128年に謀られて殺される（v. 1348）。その子 <strong>Jayasiṃha</strong>（1128年即位）は、Bhikṣācara を滅ぼし、Loṭhana や Bhoja らの反乱を、戦いと和解によって収めていく。Kalhaṇa はこの王の治世のうち、1149/50年に筆を置いた（v. 3404）。巻末には、全8巻の王の一覧が置かれる。飢饉、火災、戦乱に苦しむ人々の姿も細かに記され、中世カシミールの社会を知るための重要な史料である。</p>
+    </div>
+    <a class="detail-link" href="rajatarangini_book8_bilingual.html">第8巻 梵和対訳（1）第1–953偈 →</a>
+    <a class="detail-link" href="rajatarangini_book8_part2_bilingual.html">（2）第954–1792偈 →</a>
+    <a class="detail-link" href="rajatarangini_book8_part3_bilingual.html">（3）第1793–2667偈 →</a>
+    <a class="detail-link" href="rajatarangini_book8_part4_bilingual.html">（4）第2668–3449偈 →</a>
+  </div>
+
+  <div class="refs" id="refs">
+    <div class="refs-title">参考文献</div>
+    <ul>
+      <li>Kalhaṇa, <em>Rājataraṅgiṇī</em>, ed. M. A. Stein, Bombay, 1892.</li>
+      <li>Stein, M. A. (trans.), <em>Kalhaṇa's Rājataraṅgiṇī: A Chronicle of the Kings of Kaśmīr</em>, 2 vols., Westminster, 1900.</li>
+    </ul>
+    <p>詩節番号と内容は、<a href="rajatarangini_index.html">本サイトの全訳</a>による。年代は Stein の英訳に従った。</p>
+  </div>
+
+</div>
+</body>
+</html>
