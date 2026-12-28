@@ -8,8 +8,11 @@ if not day:
     import datetime
     d = datetime.datetime.utcnow() + datetime.timedelta(hours=9); day = f'{d.month:02d}/{d.day:02d}'
 KEY = 'mahabharata_complete_bilingual.html'
+DONE = ch >= 225
+NEWS1 = '第1巻「始原の篇」・' if DONE else f'第1巻「始原の篇」第1〜{ch}章（全225章のうち）、'
+WORK1 = '第1巻・第17巻・第18巻の全章' if DONE else f'第1巻第1〜{ch}章と、第17・18巻の全章'
 item = (f'    <li><span class="d">{day}</span>『マハーバーラタ』（Mahābhārata）の<a href="{KEY}">梵和対訳</a>を順次公開中。'
-        f'現在、第1巻「始原の篇」第1〜{ch}章（全225章のうち）、第17巻「大出立の篇」・第18巻「昇天の篇」（全章）。原文はプーナ批判校訂版</li>\n')
+        f'現在、{NEWS1}第17巻「大出立の篇」・第18巻「昇天の篇」（全章）。原文はプーナ批判校訂版</li>\n')
 a = s.index('<section class="news"'); b = s.index('</section>', a)
 news = s[a:b]
 news = re.sub(r'    <li>(?:(?!</li>).)*' + re.escape(KEY) + r'(?:(?!</li>).)*</li>\n', '', news)
@@ -27,7 +30,7 @@ links1 = '\n'.join(f'    <a href="mahabharata_b01_{k}_bilingual.html" class="new
                    for k, (a1, b1) in enumerate(PAGES, 1) if ch >= a1)
 work = f'''<!--mbh--><div class="work">
   <h3>マハーバーラタ（Mahābhārata）梵和対訳（順次公開中）</h3>
-  <p>インド二大叙事詩のもう一つ。プーナ批判校訂版による全18巻の対訳を、訳し終えた章から公開しています。現在、第1巻第1〜{ch}章と、第17・18巻の全章。原文はIAST／デーヴァナーガリーの切り替え、日本語訳のみの表示ができます。</p>
+  <p>インド二大叙事詩のもう一つ。プーナ批判校訂版による全18巻の対訳を、訳し終えた章から公開しています。現在、{WORK1}。原文はIAST／デーヴァナーガリーの切り替え、日本語訳のみの表示ができます。</p>
   <div class="links">
     <a href="{KEY}" class="new">目次（全18巻）</a>
 {links1}
