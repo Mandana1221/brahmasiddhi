@@ -41,7 +41,9 @@ def index_pages(folder, name):
     ix = BeautifulSoup(open(os.path.join(folder, 'nvtp_index.html'), encoding='utf-8').read(), 'lxml'); out = {}
     for a in ix.select(f'a[href^="{name}#"]'):
         t = a.find_previous_sibling('span').get_text()
-        out.setdefault(a['href'].split('#')[1], re.sub(r'^(pp?\.) ', r'\1', t))
+        out.setdefault(a['href'].split('#')[1], re.sub(r'^(pp?\.) ?(約?)', r'\2\1', t))
+    if '_01a' in name: out['n1'] = '約pp.1–36'      # 二つのページにまたがる論題
+    if '_01b' in name: out['n1'] = '約pp.36–117'
     return out
 
 HOW_NOTE = '    <div><b>解説</b>灰色の欄。論の流れ、術語、論敵、典拠の短い説明。「注」は本文についての注記</div>\n'
@@ -197,7 +199,7 @@ def convert(path, base=''):
   <p class="deva-title" lang="sa">{C["deva"]}</p>
   <p class="sub">{C["sub"]}</p>
   <span class="sample">全訳　{chapter}</span>
-  {C["intro"].get(name, "")}
+  {C["intro"][name]}
 </header>
 
 <main>
