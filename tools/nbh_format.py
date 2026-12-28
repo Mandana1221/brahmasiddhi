@@ -7,10 +7,7 @@ from bs4 import BeautifulSoup
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = 'https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap'
 KIND = {'nv': ('NV', 'ヴァールッティカ'), 'nvtt': ('NVTT', 'タートパリヤ・ティーカー'), 'nvtp': ('NVTP', 'タートパリヤ・パリシュッディ')}
-# ページごとの紹介文
-INTRO = {
- 'nbh_zenyaku_01a.html': '<p>「認識手段によって対象が理解されるとき、活動が効果をもつので、認識手段は有意味である」——この一文から『ニヤーヤ・バーシュヤ』は始まります。このページでは，序につづいて，<strong>十六の句義</strong>の真実の知から至福があること（1.1.1），誤った知から苦までが順に除かれて解脱があること（1.1.2），そして<strong>四つの認識手段</strong>（知覚・推論・類比・言葉）の定義（1.1.3–1.1.8）を読みます。</p>',
-}
+from nbh_intro import INTRO
 
 def inner(el): return el.decode_contents().strip()
 def heads(d):
@@ -106,9 +103,9 @@ def convert(path, base=''):
   <div class="eyebrow">ニヤーヤを読む</div>
   <h1>Nyāyabhāṣya</h1>
   <p class="deva-title" lang="sa">न्यायभाष्यम्</p>
-  <p class="sub">ヴァーツヤーヤナ『ニヤーヤ・バーシュヤ』を，原文・和訳でテキスト順に読む</p>
+  <p class="sub">ヴァーツヤーヤナ『ニヤーヤ・バーシュヤ』を、原文・和訳でテキスト順に読む</p>
   <span class="sample">全訳　{chapter}</span>
-  {INTRO.get(name, "")}
+  {INTRO[name]}
 </header>
 
 <main>
@@ -123,10 +120,10 @@ def convert(path, base=''):
 
   <h3>このページの読み方</h3>
   <div class="howto">
-    <div><b>番号</b>各ブロック左上の <span class="ia">NS 1.1.1</span> の形はスートラ，<span class="ia">NBh ad NS 1.1.1</span> の形はそのスートラに対するバーシュヤ。<span class="ia">p.</span> は刊本の頁</div>
-    <div><b>原文</b>デーヴァナーガリー。スートラは金色の線，バーシュヤは青緑の線のブロック。<span class="pg">p.2</span> は刊本の頁の変わり目</div>
-    <div><b>和訳</b>原文の下，点線から後。〔　〕は訳者の補い，（　）は言い換え・原語</div>
-    <div><b>他の注釈へ</b>各スートラの見出しの下のボタンから，同じスートラに対する NV・NVTT・NVTP の訳へ移る</div>
+    <div><b>番号</b>各ブロック左上の <span class="ia">NS 1.1.1</span> の形はスートラ、<span class="ia">NBh ad NS 1.1.1</span> の形はそのスートラに対するバーシュヤ。<span class="ia">p.</span> は刊本の頁</div>
+    <div><b>原文</b>デーヴァナーガリー。スートラは金色の線、バーシュヤは青緑の線のブロック。<span class="pg">p.2</span> は刊本の頁の変わり目</div>
+    <div><b>和訳</b>原文の下、点線から後。〔　〕は訳者の補い、（　）は言い換え・原語</div>
+    <div><b>他の注釈へ</b>各スートラの見出しの下のボタンから、同じスートラに対する NV・NVTT・NVTP の訳へ移る</div>
   </div>
 </section>
 
