@@ -2,7 +2,7 @@
 # 使い方: bash mahabharata_src/publish.sh 翻訳中の巻の訳了章（巻は VOL）
 # ビルド → トップページ更新 → コミット → 作業ブランチと gh-pages へ push
 set -eo pipefail
-VOL=15
+VOL=16
 cd "$(dirname "$0")/.."
 git fetch -q origin gh-pages; git add -A
 git diff --cached --quiet || git commit -qm "マハーバーラタ対訳：第${VOL}巻第$1章まで訳を追加
