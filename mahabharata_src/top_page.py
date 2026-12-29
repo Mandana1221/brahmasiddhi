@@ -8,8 +8,8 @@ if not day:
     import datetime
     d = datetime.datetime.utcnow() + datetime.timedelta(hours=9); day = f'{d.month:02d}/{d.day:02d}'
 KEY = 'mahabharata_complete_bilingual.html'
-CUR, CNAME, CMAX = 3, '森の篇', 299  # 翻訳中の巻。次の巻へ進むときに書き換え、DONE に前の巻を足す
-DONE = [(1, '始原の篇'), (2, '集会の篇')]
+CUR, CNAME, CMAX = 4, 'ヴィラータの篇', 67  # 翻訳中の巻。次の巻へ進むときに書き換え、DONE に前の巻を足す
+DONE = [(1, '始原の篇'), (2, '集会の篇'), (3, '森の篇')]
 if ch >= CMAX: DONE.append((CUR, CNAME))
 NEWS1 = ''.join(f'第{b_}巻「{n_}」・' for b_, n_ in DONE)
 WORK1 = ''.join(f'第{b_}巻・' for b_, _ in DONE) + '第17巻・第18巻の全章'
@@ -34,8 +34,8 @@ PAGES = [(1, 65), (66, 137), (138, 225)]  # build.py が第1巻を分ける範�
 links1 = '\n'.join(f'    <a href="mahabharata_b01_{k}_bilingual.html" class="new">第1巻 始原の篇（第{a1}〜{b1}章）</a>'
                    for k, (a1, b1) in enumerate(PAGES, 1))
 PAGES3 = [(1, 74), (75, 154), (155, 219), (220, 299)]  # build.py が第3巻を分ける範囲
-links3 = '\n'.join(f'    <a href="mahabharata_b03_{k}_bilingual.html" class="new">第3巻 森の篇（第{a1}〜{min(b1, ch)}章）</a>'
-                   for k, (a1, b1) in enumerate(PAGES3, 1) if a1 <= ch)
+links3 = '\n'.join(f'    <a href="mahabharata_b03_{k}_bilingual.html" class="new">第3巻 森の篇（第{a1}〜{b1}章）</a>'
+                   for k, (a1, b1) in enumerate(PAGES3, 1))
 work = f'''<!--mbh--><div class="work">
   <h3>マハーバーラタ（Mahābhārata）梵和対訳（順次公開中）</h3>
   <p>インド二大叙事詩のもう一つ。プーナ批判校訂版による全18巻の対訳を、訳し終えた章から公開しています。現在、{WORK1}{WORK2}。原文はIAST／デーヴァナーガリーの切り替え、日本語訳のみの表示ができます。</p>
@@ -44,6 +44,7 @@ work = f'''<!--mbh--><div class="work">
 {links1}
     <a href="mahabharata_b02_bilingual.html" class="new">第2巻 集会の篇</a>
 {links3}
+    <a href="mahabharata_b04_bilingual.html" class="new">第4巻 ヴィラータの篇{'' if ch >= CMAX else f'（第1〜{ch}章）'}</a>
     <a href="mahabharata_b17_bilingual.html" class="new">第17巻 大出立の篇</a>
     <a href="mahabharata_b18_bilingual.html" class="new">第18巻 昇天の篇</a>
   </div>
