@@ -51,6 +51,9 @@ news = news[:j] + ''.join(rest) + news[j:]
 n = news[j:].count('<li>')
 news = re.sub(r'ほか\d+件', f'ほか{n}件', news)
 s = s[:a] + news + s[b:]
+if CUR == 16 and ch >= CMAX:  # 全18巻完成
+    done = (f'    <li><span class="d">{day}</span>『マハーバーラタ』（Mahābhārata）の<a href="{KEY}">梵和対訳</a>、全18巻・73,816詩節を公開しました。原文はプーナ批判校訂版</li>\n')
+    assert s.count(item) == 1; s = s.replace(item, done)
 alllinks = '\n'.join([links(b, 999) for b in range(1, CUR)] + [links(CUR, ch)])
 work = f'''<!--mbh--><div class="work">
   <h3>マハーバーラタ（Mahābhārata）梵和対訳（順次公開中）</h3>
@@ -62,6 +65,9 @@ work = f'''<!--mbh--><div class="work">
     <a href="mahabharata_b18_bilingual.html" class="new">第18巻 昇天の篇</a>
   </div>
 </div><!--/mbh-->'''
+if CUR == 16 and ch >= CMAX:
+    work = work.replace('（順次公開中）', '')
+    work = re.sub(r'プーナ批判校訂版による全18巻の対訳を.*?の全章。', 'プーナ批判校訂版による全18巻・73,816詩節の対訳です。', work)
 if '<!--mbh-->' in s: s = re.sub(r'<!--mbh-->.*?<!--/mbh-->', lambda m: work, s, flags=re.S)
 else:
     k = s.index('<div class="work">\n  <h3>マハーバーラタ カルナ篇'); s = s[:k] + work + '\n\n' + s[k:]
