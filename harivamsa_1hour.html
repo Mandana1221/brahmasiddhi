@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja" data-view="bi" data-script="iast">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1時間でわかるハリヴァンシャ</title>
+<meta name="description" content="『ハリヴァンシャ』を、図と表で1時間で理解するための大学初年次向け解説。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="iast-fonts.css">
+<style>
+:root{
+  --ground:#f5f2e8;--ground-deep:#ece8da;--surface:#fbf9f3;--panel:#e9e4d4;
+  --text:#2b2922;--text-2:#625c4e;--text-3:#8a826f;
+  --accent:#4e6e52;--accent-2:#3d5a41;--accent-soft:#dce5dc;--accent-line:#a9bfa9;
+  --ref:#9b8968;--border:#cfc5aa;--border-light:#ddd5c0;
+  --mast:#2e3830;--mast-text:#ece8da;--mast-sub:#aebda9;
+  --shadow:0 1px 0 rgba(46,56,48,.06),0 6px 18px -10px rgba(46,56,48,.25);
+}
+:root[data-theme="dark"]{
+  --ground:#171a17;--ground-deep:#121412;--surface:#1d211d;--panel:#232823;
+  --text:#d9d5c8;--text-2:#a39e90;--text-3:#7d7869;
+  --accent:#8cbb90;--accent-2:#a6cfa9;--accent-soft:#25332699;--accent-line:#4a6a4d;
+  --ref:#bba87d;--border:#3a453a;--border-light:#2b332b;
+  --mast:#0f130f;--mast-text:#e0dccf;--mast-sub:#7f9a80;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#171a17;--ground-deep:#121412;--surface:#1d211d;--panel:#232823;
+    --text:#d9d5c8;--text-2:#a39e90;--text-3:#7d7869;
+    --accent:#8cbb90;--accent-2:#a6cfa9;--accent-soft:#25332699;--accent-line:#4a6a4d;
+    --ref:#bba87d;--border:#3a453a;--border-light:#2b332b;
+    --mast:#0f130f;--mast-text:#e0dccf;--mast-sub:#7f9a80;
+    --shadow:0 1px 0 rgba(0,0,0,.3),0 8px 20px -12px rgba(0,0,0,.6);
+  }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:4.2rem}
+body{font-family:'IAST Serif','Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif;background:var(--ground);color:var(--text);line-height:1.8;font-size:16px;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mast{background:var(--mast);color:var(--mast-text);padding:2.6rem 1rem 2.2rem}
+.mast-in{max-width:68rem;margin:0 auto}
+.crumb{font-size:.78rem;letter-spacing:.06em;color:var(--mast-sub)}
+.crumb a{color:var(--mast-sub);text-decoration:none;border-bottom:1px solid transparent}
+.crumb a:hover{border-bottom-color:currentColor}
+.mast h1{font-size:clamp(1.6rem,4.4vw,2.35rem);font-weight:700;letter-spacing:.12em;line-height:1.35;margin:.9rem 0 .35rem;text-wrap:balance}
+.mast h1 small{display:block;font-size:.55em;letter-spacing:.2em;font-weight:600;color:var(--mast-sub);margin-top:.35rem}
+.mast .skt{font-family:'IAST Serif','Noto Serif',Georgia,serif;font-style:italic;color:var(--mast-sub);letter-spacing:.04em}
+.mast .intro{max-width:44rem;margin-top:1rem;font-size:.93rem;line-height:1.95;color:#d6d2c4}
+:root[data-theme="dark"] .mast .intro{color:#bdb8aa}
+.stats{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.1rem;font-size:.82rem;color:var(--mast-sub)}
+.stats b{font-size:1.25rem;color:var(--mast-text);font-variant-numeric:tabular-nums;margin-right:.2rem;font-weight:600}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+footer.foot{max-width:68rem;margin:3rem auto 0;padding:2rem 1rem 3rem;border-top:1px solid var(--border-light);font-size:.82rem;color:var(--text-3);line-height:1.9}
+.navrow{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 1.2rem}
+.pill{display:inline-block;padding:.32rem .85rem;border:1px solid var(--border);border-radius:999px;text-decoration:none;color:var(--accent);font-size:.82rem;background:var(--surface)}
+.pill:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.wrap.read{max-width:52rem}
+.lesson{margin-top:3.4rem}
+.lh{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap;padding-bottom:.5rem;border-bottom:2px solid var(--accent)}
+.lh .ln{font-size:.78rem;font-weight:700;letter-spacing:.18em;color:var(--accent)}
+.lh h2{font-size:1.4rem;letter-spacing:.06em;text-wrap:balance}
+.lh .tm{margin-left:auto;font-size:.78rem;color:var(--text-3);border:1px solid var(--border);border-radius:999px;padding:.1rem .7rem}
+.goal{margin:1rem 0 1.2rem;padding:.7rem 1rem;background:var(--accent-soft);border-radius:8px;font-size:.9rem;line-height:1.85}
+.goal b{color:var(--accent-2)}
+h3.s{font-size:1.06rem;color:var(--accent-2);margin:2rem 0 .6rem;letter-spacing:.04em}
+.read p{line-height:2.05;margin-bottom:.95rem;text-wrap:pretty}
+.fig{margin:1.2rem 0 1.6rem;border:1px solid var(--border-light);border-radius:12px;background:var(--surface);padding:1rem}
+.fig .cap{font-size:.8rem;color:var(--text-3);margin-top:.6rem;line-height:1.7}
+.fig .ttl{font-size:.88rem;font-weight:600;color:var(--text-2);margin-bottom:.6rem}
+.sc{overflow-x:auto}
+.tw{overflow-x:auto;margin:1rem 0 1.6rem;border:1px solid var(--border-light);border-radius:10px;background:var(--surface)}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75}
+.t th{background:#4e6e52;color:#fff;font-weight:600;text-align:left;padding:.5rem .75rem;white-space:nowrap}
+.t td{padding:.5rem .75rem;border-top:1px solid var(--border-light);vertical-align:top}
+.t tr:nth-child(odd) td{background:color-mix(in srgb,var(--panel) 40%,transparent)}
+.t .nm{font-weight:600;color:var(--accent-2);white-space:nowrap}
+.t .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t .sk{font-family:'IAST Serif','Noto Serif',serif;font-style:italic;color:var(--text-3)}
+.bar{display:block;height:.7rem;border-radius:0 4px 4px 0;background:var(--accent);min-width:2px}
+.bar.f{background:#a8834e}
+.lg{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.8rem;color:var(--text-2);margin-top:.6rem}
+.lg i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-.1rem;margin-right:.35rem}
+.strip{display:flex;height:2.6rem;border-radius:6px;overflow:hidden;gap:2px;background:var(--surface)}
+.strip div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem;font-weight:600}
+.core{background:var(--accent)}.frame{background:#a8834e}
+.sl{display:grid;grid-template-columns:4.5rem repeat(8,minmax(2.6rem,1fr));gap:3px;font-family:'IAST Serif','Noto Serif',serif;min-width:28rem}
+.sl div{padding:.35rem .2rem;text-align:center;border-radius:4px;background:var(--panel);font-size:.92rem}
+.sl .h{background:transparent;color:var(--text-3);font-family:inherit;font-size:.72rem;text-align:right;padding-right:.5rem}
+.sl .k{background:var(--accent);color:#fff}
+.sl .hd{background:transparent;color:var(--text-3);font-size:.72rem}
+.flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;justify-content:center;font-size:.85rem}
+.flow .st{background:var(--accent);color:#fff;padding:.45rem .8rem;border-radius:8px;text-align:center;line-height:1.45}
+.flow .st small{display:block;font-size:.76em;opacity:.9}
+.flow .st.w{background:#a9432f}.flow .st.g{background:#a8834e}
+.flow .ar{color:var(--text-3)}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(14.5rem,1fr));gap:.8rem;margin:1rem 0 1.4rem}
+.bk{border:1px solid var(--border-light);border-radius:10px;background:var(--surface);padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.bk .no{font-size:.72rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+.bk h4{font-size:1rem}
+.bk p{font-size:.86rem;line-height:1.85;margin:0;color:var(--text-2)}
+.bk .key{font-size:.8rem;color:var(--text-3);border-top:1px dashed var(--border-light);padding-top:.35rem;margin-top:auto}
+.bk a{font-size:.8rem}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:.6rem;margin:1rem 0 1.4rem}
+.num{border:1px solid var(--border-light);border-radius:10px;background:var(--surface);padding:.7rem .9rem}
+.num b{display:block;font-size:1.45rem;color:var(--accent-2);font-variant-numeric:tabular-nums;line-height:1.3}
+.num span{font-size:.8rem;color:var(--text-2);line-height:1.6;display:block}
+.num a{font-size:.72rem;color:var(--text-3)}
+.q{border:1px solid var(--border-light);border-radius:10px;background:var(--surface);margin-bottom:.6rem}
+.q summary{cursor:pointer;padding:.7rem 1rem;font-size:.93rem;line-height:1.7;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q summary::before{content:'Q';font-weight:700;color:var(--accent);margin-right:.6rem}
+.q div{padding:0 1rem .8rem 2.1rem;font-size:.9rem;line-height:1.85;color:var(--text-2)}
+.q div b{color:var(--accent-2)}
+.think{border-left:4px solid #a8834e;background:var(--surface);border-radius:0 10px 10px 0;padding:.8rem 1rem;margin:1rem 0 1.4rem;font-size:.92rem;line-height:1.9}
+.think b{color:var(--warm)}
+.toc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.5rem;margin:1.6rem 0 0}
+.toc2 a{display:flex;justify-content:space-between;gap:.6rem;padding:.6rem .9rem;border:1px solid var(--border-light);border-radius:8px;background:var(--surface);text-decoration:none;color:var(--text);font-size:.88rem}
+.toc2 a span{color:var(--text-3);font-size:.78rem;white-space:nowrap}
+.toc2 a:hover{border-color:var(--accent)}
+svg.rel{display:block;width:100%;min-width:640px;height:auto;font-family:'Noto Serif JP',serif}
+.rel .rg{fill:none;stroke:var(--border);stroke-dasharray:5 4;stroke-width:1.2}
+.rel .rgt{fill:var(--text-3);font-size:13px;letter-spacing:.08em}
+.rel .nd rect{fill:var(--ground);stroke:var(--border);stroke-width:1.2}
+.rel .nd.k rect{stroke:var(--accent);stroke-width:2.2}
+.rel .nd.e rect{stroke:var(--foe);stroke-width:2.2}
+.rel .nd text{fill:var(--text);font-size:14px;text-anchor:middle;dominant-baseline:central}
+.rel .fam{stroke:var(--text-3);stroke-width:1.3;fill:none}
+.rel .ally{stroke:var(--accent);stroke-width:2.2;fill:none}
+.rel .foe{stroke:var(--foe);stroke-width:2.2;fill:none;stroke-dasharray:6 4}
+.rel .el{font-size:12px;fill:var(--text-2)}
+.rel .el.a{fill:var(--accent-2)}.rel .el.f{fill:var(--foe)}
+:root{--foe:#a9432f;--warm:#8a6a3c}
+:root[data-theme="dark"]{--foe:#d77a64;--warm:#d0ac78}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--foe:#d77a64;--warm:#d0ac78}}
+@media (max-width:640px){.lh .tm{margin-left:0}}
+</style>
+</head>
+
+<body>
+<header class="mast" id="top"><div class="mast-in">
+<div class="crumb"><a href="index.html">原典研究の書庫</a> ／ <a href="harivamsa_complete_bilingual.html">ハリヴァンシャ 梵和対訳</a></div>
+<h1>1時間でわかるハリヴァンシャ<small>図と表で読む、クリシュナの家系と生涯</small></h1><div class="skt">Harivaṃśa · an introduction in six lessons</div>
+<p class="intro">大学1年生を想定した入門解説です。6つのレッスン（合計約60分）で、作品の成り立ち、人物関係、あらすじ、主な論点、後の時代への広がりまでを図と表でたどります。</p>
+</div></header><main class="wrap read">
+<div class="goal"><b>この解説のねらい</b>：インドの古典『ハリヴァンシャ』について、①どんな作品か、②だれが出てくるか、③何が起こるか、④どこが考えどころになるか、⑤どう受け継がれたか——を、およそ1時間でひと通りつかむことです。各レッスンは独立して読めます。原文と日本語訳は<a href="harivamsa_complete_bilingual.html">対訳</a>で確かめられます。</div>
+<nav class="toc2" aria-label="レッスン一覧">
+<a href="#l1">1 ハリヴァンシャとは何か<span>10分</span></a>
+<a href="#l2">2 登場人物と関係<span>10分</span></a>
+<a href="#l3">3 三巻のあらすじ<span>15分</span></a>
+<a href="#l4">4 読みどころと論点<span>10分</span></a>
+<a href="#l5">5 受容と広がり<span>10分</span></a>
+<a href="#l6">6 まとめと確認テスト<span>5分</span></a>
+</nav>
+
+<section class="lesson" id="l1"><div class="lh"><span class="ln">LESSON 1</span><h2>ハリヴァンシャとは何か</h2><span class="tm">約10分</span></div>
+<p>『ハリヴァンシャ』は「ハリの家系（ハリ＋ヴァンシャ）」という意味の、サンスクリット語で書かれた韻文の物語です。ハリはヴィシュヌ神の別名で、ここでは、その神が人間として生まれた<b>クリシュナ</b>を指します。大叙事詩『マハーバーラタ』の<b>補遺（キラ）</b>と位置づけられ、『マハーバーラタ』自身が、巻末に置かれる篇としてその名を挙げています（<a href="mahabharata_b01_1_bilingual.html#v2-69">第1巻2章69節</a>）。</p>
+<div class="tw"><table class="t">
+<tr><th></th><th>マハーバーラタ</th><th>ハリヴァンシャ</th></tr>
+<tr><td class="nm">規模</td><td>18巻・約10万詩節と伝えられる</td><td>3巻・118章（批判校訂版で6,073詩節）</td></tr>
+<tr><td class="nm">中心の筋</td><td>王族の従兄弟どうしの大戦争</td><td>クリシュナの誕生と生涯</td></tr>
+<tr><td class="nm">クリシュナの姿</td><td>パーンダヴァを助ける、大人の王族・策士</td><td>牛飼いの村の少年から、都を築く英雄まで</td></tr>
+<tr><td class="nm">語り手と聞き手</td><td>ヴァイシャンパーヤナがジャナメージャヤ王に語る</td><td>同じ二人の対話の続き</td></tr>
+</table></div>
+<p>『マハーバーラタ』のクリシュナは、すでに大人になってから登場します。では、どこで生まれ、どう育ったのか。『ハリヴァンシャ』は、その問いに答える作品です。まとまった形でクリシュナの幼少期を語る、最も古い作品の一つと考えられています。</p>
+
+<h3 class="s">本文はどうやって成り立ったか</h3>
+<p>作者は、伝統的には『マハーバーラタ』と同じ聖仙ヴィヤーサとされます。実際には長い時間をかけて形を整えたとみられ、成立の時期は、<b>紀元後の数世紀のうち</b>に置く説が多いものの、はっきりとは決まっていません。</p>
+<p>写本によって分量が大きく違うことも特徴です。広く流布した本文は約1万6千詩節に及びますが、インドのプーナ（プネー）で P. L. ヴァイディヤが多数の写本を比べて作った<b>批判校訂版</b>（1969〜71年）は、後から加わったと判断した部分を外し、三分の一あまりの分量になりました。このサイトの対訳は、この批判校訂版によります。</p>
+<div class="fig"><div class="ttl">全三巻の分量（幅＝詩節数）</div>
+<div class="strip" role="img" aria-label="第1巻2443、第2巻3425、第3巻205詩節"><div class="frame" style="flex:2443">1</div><div class="core" style="flex:3425">2</div><div class="frame" style="flex:205">3</div></div>
+<div class="lg"><span><i style="background:var(--accent)"></i>クリシュナの生涯（第2巻）</span><span><i style="background:#a8834e"></i>その前史と未来（第1・3巻）</span></div>
+<div class="cap">第2巻だけで全体の約56％を占める。第3巻はわずか5章。</div></div>
+<div class="tw"><table class="t">
+<tr><th>巻</th><th>巻名</th><th class="r">章</th><th class="r">詩節</th><th>分量</th></tr>
+<tr><td class="nm">第1巻</td><td>ハリの家系の篇<br><span class="sk">Harivaṃśaparvan</span></td><td class="r">45</td><td class="r">2,443</td><td style="width:34%"><span class="bar f" style="width:71.3%"></span></td></tr>
+<tr><td class="nm">第2巻</td><td>ヴィシュヌの篇<br><span class="sk">Viṣṇuparvan</span></td><td class="r">68</td><td class="r">3,425</td><td style="width:34%"><span class="bar" style="width:100%"></span></td></tr>
+<tr><td class="nm">第3巻</td><td>未来の篇<br><span class="sk">Bhaviṣyaparvan</span></td><td class="r">5</td><td class="r">205</td><td style="width:34%"><span class="bar f" style="width:6%"></span></td></tr>
+<tr><td class="nm">計</td><td></td><td class="r">118</td><td class="r">6,073</td><td></td></tr>
+</table></div>
+
+<h3 class="s">韻律：シュローカを体で覚える</h3>
+<p>大部分は、二つの大叙事詩と同じ<b>シュローカ</b>という韻律で書かれています。1詩節＝8音節×4（＝32音節）で、各8音節を「パーダ（足）」と呼びます。偶数番目のパーダは、5・6・7音節目が「短・長・短」になるのが決まりです。下は、ヤヤーティ王が欲望について歌う名高い詩節です。</p>
+<div class="fig"><div class="ttl">22章37節を音節に分ける</div><div class="sc"><div class="sl"><div class="hd"></div><div class="hd">1</div><div class="hd">2</div><div class="hd">3</div><div class="hd">4</div><div class="hd">5</div><div class="hd">6</div><div class="hd">7</div><div class="hd">8</div><div class="h">第1パーダ</div><div class="">na</div><div class="">jā</div><div class="">tu</div><div class="">kā</div><div class="">maḥ</div><div class="">kā</div><div class="">mā</div><div class="">nām</div><div class="h">第2パーダ</div><div class="">u</div><div class="">pa</div><div class="">bho</div><div class="">ge</div><div class="k">na</div><div class="k">śām</div><div class="k">ya</div><div class="">ti</div><div class="h">第3パーダ</div><div class="">ha</div><div class="">vi</div><div class="">ṣā</div><div class="">kṛṣ</div><div class="">ṇa</div><div class="">vart</div><div class="">me</div><div class="">va</div><div class="h">第4パーダ</div><div class="">bhū</div><div class="">ya</div><div class="">e</div><div class="">vā</div><div class="k">bhi</div><div class="k">var</div><div class="k">dha</div><div class="">te</div></div></div>
+<div class="cap">na jātu kāmaḥ kāmānām upabhogena śāmyati / haviṣā kṛṣṇavartmeva bhūya evābhivardhate —「欲望は、もろもろの欲望を楽しむことによって、けっして鎮まることはない。供物によって火が〔増す〕ように、なお、いっそう増すばかりである」。緑の3音節が偶数パーダの決まった型（短・長・短）。<a href="harivamsa_b1_bilingual.html#v22-37">原文と訳を見る</a></div></div>
+<div class="think"><b>考えてみよう</b>　長い物語に、後から「主人公の子ども時代」が書き足されることは、現代の作品にもある。読者や聞き手は、なぜ英雄の幼いころを知りたくなるのだろうか。</div>
+</section>
+
+<section class="lesson" id="l2"><div class="lh"><span class="ln">LESSON 2</span><h2>登場人物と関係</h2><span class="tm">約10分</span></div>
+<p>名前の多い作品ですが、<b>クリシュナから見た関係</b>で整理するとわかりやすくなります。生まれた家（ヤドゥの一族）、育った家（牛飼いの村）、築いた家（ドゥヴァーラカーの妃と子孫）、そして戦った相手です。</p>
+<div class="fig"><div class="ttl">主要人物の関係図</div><div class="sc"><svg class="rel" viewBox="0 0 900 510" role="img" aria-labelledby="relt"><title id="relt">主要人物の関係図</title><rect class="rg" x="14" y="14" width="576" height="232" rx="12"/><text class="rgt" x="28" y="38">ヤドゥの一族（マトゥラー）</text><rect class="rg" x="604" y="14" width="282" height="232" rx="12"/><text class="rgt" x="618" y="38">牛飼いの村</text><rect class="rg" x="14" y="292" width="190" height="204" rx="12"/><text class="rgt" x="28" y="316">外の敵</text><rect class="rg" x="216" y="292" width="190" height="204" rx="12"/><text class="rgt" x="230" y="316">妃と子孫</text><rect class="rg" x="460" y="292" width="426" height="204" rx="12"/><text class="rgt" x="474" y="316">ショーニタプラ</text><path class="fam" d="M142 72 H178 M282 72 H318 M160 72 V173 M300 72 V173 M510 89 V173"/><path class="fam" d="M727 72 H763 M745 72 V173"/><path class="fam" d="M300 367 V396 M300 430 V445"/><path class="fam" d="M740 367 V405 H620 V445 M672 462 H724"/><path class="foe" d="M352 190 H458"/><text class="el f" x="405" y="182" text-anchor="middle">討伐（76章）</text><path class="ally" d="M320 207 V228 H745 V207"/><text class="el a" x="476" y="222">誕生の夜に取り替え</text><path class="ally" d="M300 207 V333"/><text class="el a" x="308" y="274">結婚（87・88章）</text><path class="foe" d="M262 207 L125 333"/><text class="el f" x="172" y="268" text-anchor="end">十八度の戦い（82章）</text><path class="foe" d="M274 207 L161 432"/><text class="el f" x="28" y="396">討伐（91章）</text><path class="foe" d="M345 207 L730 333"/><text class="el f" x="632" y="284">千の腕を断つ（112章）</text><path class="ally" d="M612 350 H708"/><text class="el a" x="660" y="342" text-anchor="middle">守護</text><path class="ally" d="M352 459 H568"/><path class="ally" d="M352 465 H568"/><text class="el a" x="434" y="452" text-anchor="middle">恋と結婚</text><text class="el " x="640" y="400">娘</text><text class="el " x="697" y="455" text-anchor="middle">友</text><g class="nd "><rect x="38.0" y="55" width="104" height="34" rx="7"/><text x="90" y="72">ローヒニー</text></g><g class="nd "><rect x="178.0" y="55" width="104" height="34" rx="7"/><text x="230" y="72">ヴァスデーヴァ</text></g><g class="nd "><rect x="318.0" y="55" width="104" height="34" rx="7"/><text x="370" y="72">デーヴァキー</text></g><g class="nd "><rect x="458.0" y="55" width="104" height="34" rx="7"/><text x="510" y="72">ウグラセーナ</text></g><g class="nd k"><rect x="108.0" y="173" width="104" height="34" rx="7"/><text x="160" y="190">バララーマ</text></g><g class="nd k"><rect x="248.0" y="173" width="104" height="34" rx="7"/><text x="300" y="190">クリシュナ</text></g><g class="nd e"><rect x="458.0" y="173" width="104" height="34" rx="7"/><text x="510" y="190">カンサ</text></g><g class="nd "><rect x="623.0" y="55" width="104" height="34" rx="7"/><text x="675" y="72">ナンダ</text></g><g class="nd "><rect x="763.0" y="55" width="104" height="34" rx="7"/><text x="815" y="72">ヤショーダー</text></g><g class="nd "><rect x="665.0" y="173" width="160" height="34" rx="7"/><text x="745" y="190">エーカーナンシャー</text></g><g class="nd e"><rect x="53.0" y="333" width="112" height="34" rx="7"/><text x="109" y="350">ジャラーサンダ</text></g><g class="nd e"><rect x="57.0" y="423" width="104" height="34" rx="7"/><text x="109" y="440">ナラカ</text></g><g class="nd "><rect x="248.0" y="333" width="104" height="34" rx="7"/><text x="300" y="350">ルクミニー</text></g><g class="nd "><rect x="248.0" y="396" width="104" height="34" rx="7"/><text x="300" y="413">プラデュムナ</text></g><g class="nd k"><rect x="248.0" y="445" width="104" height="34" rx="7"/><text x="300" y="462">アニルッダ</text></g><g class="nd "><rect x="508.0" y="333" width="104" height="34" rx="7"/><text x="560" y="350">シヴァ神</text></g><g class="nd e"><rect x="708.0" y="333" width="104" height="34" rx="7"/><text x="760" y="350">バーナ</text></g><g class="nd k"><rect x="568.0" y="445" width="104" height="34" rx="7"/><text x="620" y="462">ウシャー</text></g><g class="nd "><rect x="724.0" y="445" width="116" height="34" rx="7"/><text x="782" y="462">チトラレーカー</text></g></svg></div>
+<div class="lg"><span><i style="background:var(--accent)"></i>味方・結びつき（実線）</span><span><i style="background:#a9432f"></i>対立・敵対（破線）</span><span><i style="background:var(--text-3)"></i>家族関係（細線）</span></div>
+<div class="cap">太枠は物語の中心人物。デーヴァキーは、<a href="harivamsa_b1_bilingual.html#v27-25">27章</a>の系譜ではカンサのおじデーヴァカの娘、<a href="harivamsa_b2_1_bilingual.html#v46-15">46章</a>では「父の姉妹」とされ、いずれにしてもカンサの近い親族にあたる。</div></div>
+<div class="tw"><table class="t">
+<tr><th>人物</th><th>立場</th><th>ひとことで</th></tr>
+<tr><td class="nm">クリシュナ</td><td>ヤドゥの一族</td><td>人として生まれたヴィシュヌ。肌の色が黒い。円盤を武器とする</td></tr>
+<tr><td class="nm">バララーマ</td><td>クリシュナの兄</td><td>鋤と杵の怪力の英雄。酒を好み、怒ると手がつけられない</td></tr>
+<tr><td class="nm">ヴァスデーヴァ</td><td>二人の父</td><td>赤子を取り替えて息子を救う</td></tr>
+<tr><td class="nm">デーヴァキー</td><td>クリシュナの母</td><td>生まれた子を六人、カンサに殺される</td></tr>
+<tr><td class="nm">ナンダとヤショーダー</td><td>牛飼いの夫婦</td><td>クリシュナの育ての親</td></tr>
+<tr><td class="nm">カンサ</td><td>マトゥラーの暴君</td><td>魔族カーラネーミの生まれ変わり。予言を恐れて罪を重ねる</td></tr>
+<tr><td class="nm">ジャラーサンダ</td><td>マガダの王</td><td>カンサの舅。大軍で何度も攻め寄せる</td></tr>
+<tr><td class="nm">ルクミニー</td><td>クリシュナの妃</td><td>婚礼の前にさらわれた、ヴィダルバの王女</td></tr>
+<tr><td class="nm">バーナ</td><td>魔族の王</td><td>千の腕をもち、シヴァ神に守られる</td></tr>
+<tr><td class="nm">インドラ</td><td>神々の王</td><td>クリシュナに敗れ、助けられ、樹を奪われる、少し損な役まわり</td></tr>
+</table></div>
+<p>一人の人物が、いくつもの名で呼ばれることに注意しましょう。名には由来の物語があることが多く、名前を追うだけでも作品の見どころをたどれます。</p>
+<div class="tw"><table class="t">
+<tr><th>クリシュナの呼び名</th><th>由来</th><th>章</th></tr>
+<tr><td class="nm">ヴァースデーヴァ</td><td>「ヴァスデーヴァの子」。父の名と一字違い</td><td>—</td></tr>
+<tr><td class="nm">ダーモーダラ</td><td>「腹に縄のある者」。いたずらをして臼に縛られた</td><td><a href="harivamsa_b2_1_bilingual.html#s51">51章</a></td></tr>
+<tr><td class="nm">ゴーヴィンダ</td><td>「牛を得る者」。牛たちの主としてインドラに灌頂された</td><td><a href="harivamsa_b2_1_bilingual.html#v62-43">62章43節</a></td></tr>
+<tr><td class="nm">ケーシャヴァ</td><td>馬の魔物ケーシンを倒し、ナーラダに名づけられた</td><td><a href="harivamsa_b2_1_bilingual.html#v67-58">67章58節</a></td></tr>
+</table></div>
+</section>
+
+<section class="lesson" id="l3"><div class="lh"><span class="ln">LESSON 3</span><h2>三巻のあらすじ</h2><span class="tm">約15分</span></div>
+<p>まず、第2巻のクリシュナの生涯を一本の線でつかみましょう。舞台は、北インドのマトゥラーとその近くの森から、西の海辺へと移ります。</p>
+<div class="fig"><div class="ttl">クリシュナの歩んだ道</div><div class="flow">
+<div class="st">マトゥラー<small>誕生（48章）</small></div><span class="ar">→</span>
+<div class="st g">牛飼いの村<small>49〜52章</small></div><span class="ar">→</span>
+<div class="st g">ヴリンダーヴァナ<small>53〜69章</small></div><span class="ar">→</span>
+<div class="st w">マトゥラー<small>カンサ討伐（76章）</small></div><span class="ar">→</span>
+<div class="st">ドゥヴァーラカー<small>新しい都（84章〜）</small></div><span class="ar">→</span>
+<div class="st w">ショーニタプラ<small>バーナとの戦い（110章〜）</small></div></div>
+<div class="cap">赤は大きな戦いの起こる場所。</div></div>
+<div class="books">
+<div class="bk"><div class="no">第一巻・1〜19章</div><h4>世界の始まりと太陽の王統</h4><p>創造、大地の乳を搾ったプリトゥ王、太陽の王統。父祖の祀りの意味と、生まれ変わっても前の生を忘れない兄弟の話。</p><div class="key">名場面：大地の乳搾り（6章）</div><a href="harivamsa_b1_bilingual.html#s1">対訳を読む →</a></div>
+<div class="bk"><div class="no">第一巻・20〜29章</div><h4>月の王統とクリシュナの一族</h4><p>月の神ソーマに始まる王統。老いを息子に渡したヤヤーティ王を経て、ヴリシュニとアンダカの家系へ。宝珠スヤマンタカの謎。</p><div class="key">名場面：ヤヤーティの歌（22章）</div><a href="harivamsa_b1_bilingual.html#s20">対訳を読む →</a></div>
+<div class="bk"><div class="no">第一巻・30〜45章</div><h4>ヴィシュヌ、地上へ</h4><p>「神はなぜ人の胎に入ったのか」。神々と魔族の大戦争と、軍勢の重さに苦しむ大地の訴え。ヴィシュヌは人として生まれることを決める。</p><div class="key">名場面：大地の女神の訴え（42章）</div><a href="harivamsa_b1_bilingual.html#s30">対訳を読む →</a></div>
+<div class="bk"><div class="no">第二巻・46〜64章</div><h4>牛飼いの村の少年</h4><p>赤子の取り替えで救われたクリシュナが、村で育つ。毒蛇の頭で踊り、山を持ち上げて大雨を防ぎ、秋の月夜に娘たちと踊る。</p><div class="key">名場面：ゴーヴァルダナ山（61章）</div><a href="harivamsa_b2_1_bilingual.html#s46">対訳を読む →</a></div>
+<div class="bk"><div class="no">第二巻・65〜78章</div><h4>カンサの最期</h4><p>都に呼ばれた兄弟が、狂象と力士を倒す。クリシュナは桟敷に跳び上がってカンサを討つが、王位は受け取らない。</p><div class="key">名場面：競技場の対決（74〜76章）</div><a href="harivamsa_b2_1_bilingual.html#s65">対訳を読む →</a></div>
+<div class="bk"><div class="no">第二巻・79〜105章</div><h4>海辺の都の英雄</h4><p>大軍に攻められ、西の海辺に都を築く。ルクミニーの略奪、ナラカの討伐、天の樹。さらわれた長男の帰還と、アルジュナの見た奇跡。</p><div class="key">名場面：ムチュクンダの洞穴（85章）</div><a href="harivamsa_b2_2_bilingual.html#s79">対訳を読む →</a></div>
+<div class="bk"><div class="no">第二巻・106〜113章</div><h4>夢の恋とバーナの戦い</h4><p>夢で結ばれたウシャーと、クリシュナの孫アニルッダ。その恋が、クリシュナとシヴァという二柱の大神の戦いを招く。</p><div class="key">名場面：千の腕を断つ円盤（112章）</div><a href="harivamsa_b2_2_bilingual.html#s106">対訳を読む →</a></div>
+<div class="bk"><div class="no">第三巻・114〜118章</div><h4>未来の篇</h4><p>末の世の乱れと、その後に来る正しい時代の予言。ジャナメージャヤ王の馬の祭祀が汚され、王は「時」の力の前に怒りを静める。</p><div class="key">名場面：末の世のしるし（116・117章）</div><a href="harivamsa_b3_bilingual.html#s114">対訳を読む →</a></div>
+</div>
+<h3 class="s">数字で見るハリヴァンシャ</h3>
+<div class="nums">
+<div class="num"><b>8人目</b><span>カンサの死となると予言された、デーヴァキーの子</span><a href="harivamsa_b2_1_bilingual.html#v46-15">46章15節</a></div>
+<div class="num"><b>7夜</b><span>インドラが降らせ、クリシュナが山で防いだ大雨</span><a href="harivamsa_b2_1_bilingual.html#v61-61">61章61節</a></div>
+<div class="num"><b>64日</b><span>兄弟がヴェーダを学び終えるのにかかった日数</span><a href="harivamsa_b2_2_bilingual.html#v79-5">79章5節</a></div>
+<div class="num"><b>18度</b><span>ジャラーサンダとの戦いの数</span><a href="harivamsa_b2_2_bilingual.html#v82-27">82章27節</a></div>
+<div class="num"><b>16,000人</b><span>クリシュナが、八人の妃のほかに娶った女たち</span><a href="harivamsa_b2_2_bilingual.html#v88-43">88章43節</a></div>
+<div class="num"><b>1,000の腕</b><span>円盤に断たれたバーナの腕</span><a href="harivamsa_b2_2_bilingual.html#v112-104">112章104節</a></div>
+</div>
+</section>
+
+<section class="lesson" id="l4"><div class="lh"><span class="ln">LESSON 4</span><h2>読みどころと論点</h2><span class="tm">約10分</span></div>
+<p>この作品を読むときの鍵は、クリシュナが<b>神であると同時に人である</b>ことです。語り手も聞き手も彼が神だと知っていますが、物語の中の村人たちは知りません。このずれが、おかしみと驚きを生みます。考えどころとなる場面を表にまとめました。</p>
+<div class="tw"><table class="t">
+<tr><th>場面</th><th>何が起こるか</th><th>問われていること</th></tr>
+<tr><td class="nm">大地の重荷<br><a href="harivamsa_b1_bilingual.html#s41">41〜43章</a></td><td>人々が正しく栄えた結果、大地が軍勢の重さに苦しみ、神々は戦争を計画する</td><td>戦争は「必要なもの」として説明できるのか</td></tr>
+<tr><td class="nm">娘の身代わり<br><a href="harivamsa_b2_1_bilingual.html#s48">48章</a></td><td>クリシュナを救うため、牛飼いの娘が代わりにカンサの手に渡る</td><td>一人を救うために、別の一人を差し出してよいか（娘は女神として天に昇る）</td></tr>
+<tr><td class="nm">山の祭り<br><a href="harivamsa_b2_1_bilingual.html#s59">59〜62章</a></td><td>クリシュナが、インドラの祭りをやめて山と牛を祀ろうと説く</td><td>人は何を神として敬うのか。古い神と新しい信仰の関係</td></tr>
+<tr><td class="nm">カンサの母の嘆き<br><a href="harivamsa_b2_1_bilingual.html#s77">77・78章</a></td><td>暴君の死を、妻たちと母が深く悲しむ</td><td>正しい討伐であっても、残された者の悲しみは残る</td></tr>
+<tr><td class="nm">ルクミニーの略奪<br><a href="harivamsa_b2_2_bilingual.html#s87">87・88章</a></td><td>クリシュナが、婚礼を前にした王女をさらう</td><td>英雄の結婚として語られるが、彼女自身の気持ちはどこに書かれているか</td></tr>
+</table></div>
+<div class="think"><b>考えてみよう</b>　クリシュナは「わたしたちの最高の暮らしは牛です」と言い、遠い天の神よりも、身近な牛と山を祀ろうと説く（<a href="harivamsa_b2_1_bilingual.html#v59-21">59章21節</a>）。暮らしと信仰の結びつきについて、この場面から何が読み取れるだろうか。</div>
+<h3 class="s">王にならない英雄</h3>
+<p>カンサを倒したクリシュナは、国を手に入れることもできました。しかし、王冠を老王ウグラセーナに返します。王位を望んで争う『マハーバーラタ』の従兄弟たちと比べると、際立った違いです。</p>
+<div class="fig" style="border-left:4px solid #a8834e"><p style="margin:0">「まさにそのわたしは、森を行く者として、喜んで、牛たちの中で、牛飼いたちとともに、意のままに歩む象のように、歩き回るでしょう。」</p><div class="cap"><a href="harivamsa_b2_1_bilingual.html#v78-35">78章35節</a>（王位を断るクリシュナ）</div></div>
+<h3 class="s">書かれていないことにも目を向ける</h3>
+<p>後の時代のクリシュナ物語でよく知られていても、この批判校訂版の本文には出てこないものがあります。たとえば、クリシュナの恋人として名高い牛飼いの娘<b>ラーダーは登場しません</b>。秋の月夜の踊り（<a href="harivamsa_b2_1_bilingual.html#s63">63章</a>）でも、娘たちの一人だけが特別に名指しされることはありません。「クリシュナの物語」が、時代とともに育っていったことがわかります。</p>
+</section>
+
+<section class="lesson" id="l5"><div class="lh"><span class="ln">LESSON 5</span><h2>受容と広がり</h2><span class="tm">約10分</span></div>
+<p>牛飼いの村のクリシュナは、のちのインドで最も愛される神の姿の一つになりました。『ハリヴァンシャ』は、その物語を伝える早い時期の作品として、文学・信仰・美術の大きな流れの源の一つとなっています。</p>
+<div class="fig"><div class="ttl">クリシュナ物語の広がり（主なもの）</div><div class="flow">
+<div class="st">『ハリヴァンシャ』<small>サンスクリット</small></div><span class="ar">→</span>
+<div class="st g">プラーナ文献<small>信仰の物語へ</small></div>
+<div class="st g">ジャイナ教<small>独自の語り直し</small></div>
+<div class="st g">東南アジア<small>ジャワ・カンボジア</small></div>
+<div class="st g">絵画<small>ムガル朝の写本など</small></div></div>
+<div class="cap">矢印は、題材や物語が受け継がれたおおよその流れを示す。それぞれの作品が『ハリヴァンシャ』だけにもとづくわけではない。</div></div>
+<div class="tw"><table class="t">
+<tr><th>地域・伝統</th><th>作品</th><th>特徴</th></tr>
+<tr><td class="nm">プラーナ文献</td><td>『ヴィシュヌ・プラーナ』第5巻</td><td>クリシュナの生涯を、ほぼ同じ筋立てで語る</td></tr>
+<tr><td class="nm">プラーナ文献</td><td>『バーガヴァタ・プラーナ』第10巻</td><td>牛飼いの娘たちの愛を、神への信愛（バクティ）として深く描く。後世への影響が最も大きい</td></tr>
+<tr><td class="nm">ジャイナ教</td><td>ジナセーナ『ハリヴァンシャ・プラーナ』（8世紀）</td><td>同じ題をもつ別の作品。クリシュナの一族の物語を、ジャイナ教の立場から語る</td></tr>
+<tr><td class="nm">ジャワ島</td><td>パヌルー『カカウィン・ハリワンサ』（12世紀）</td><td>古ジャワ語の詩。クリシュナとルクミニーの結婚を題材とする</td></tr>
+<tr><td class="nm">カンボジア</td><td>アンコール・ワットの浮き彫り</td><td>クリシュナとバーナの戦いを描いた場面がある</td></tr>
+<tr><td class="nm">ムガル朝インド</td><td>挿絵入りの写本（16世紀末）</td><td>アクバル帝の宮廷で、『ハリヴァンシャ』の場面が絵に描かれた</td></tr>
+<tr><td class="nm">近代ヨーロッパ</td><td>ラングロワによるフランス語訳（1834〜35年）</td><td>ヨーロッパに早くから紹介された、サンスクリット文学の一つ</td></tr>
+</table></div>
+<p>毒蛇カーリヤの頭で踊る姿や、ゴーヴァルダナ山を片手で支える姿は、彫刻や絵画で好まれる題材です。クリシュナの誕生を祝う祭り「ジャンマーシュタミー」は、今もインド各地で盛大に行われています。</p>
+<div class="think"><b>考えてみよう</b>　『ハリヴァンシャ』の牛飼いの少年は、後の文学では「愛される神」として描かれるようになった。同じ人物の、どの面が強調されるかによって、物語の印象はどう変わるだろうか。</div>
+</section>
+
+<section class="lesson" id="l6"><div class="lh"><span class="ln">LESSON 6</span><h2>まとめと確認テスト</h2><span class="tm">約5分</span></div>
+<div class="tw"><table class="t">
+<tr><th>観点</th><th>押さえておきたいこと</th></tr>
+<tr><td class="nm">作品</td><td>『マハーバーラタ』の補遺。「ハリの家系」の意。全3巻118章</td></tr>
+<tr><td class="nm">成立</td><td>長い時間をかけて成長。批判校訂版は、流布本の三分の一あまりの分量</td></tr>
+<tr><td class="nm">筋</td><td>創造と系譜 → 神の降下 → 誕生 → 牛飼いの村 → カンサ討伐 → 海辺の都 → バーナの戦い → 末の世の予言</td></tr>
+<tr><td class="nm">主題</td><td>人として生きる神。大地の重荷をおろすこと。越えられない「時」の力</td></tr>
+<tr><td class="nm">受容</td><td>プラーナ、ジャイナ教文学、東南アジア、絵画へと広がるクリシュナ物語の、早い時期の一つ</td></tr>
+</table></div>
+<h3 class="s">確認テスト（クリックで答えが開きます）</h3>
+<details class="q"><summary>「ハリヴァンシャ」とはどういう意味？</summary><div><b>「ハリの家系」</b>。ハリはヴィシュヌ神の別名で、ここではクリシュナを指します。</div></details>
+<details class="q"><summary>『マハーバーラタ』とはどういう関係？</summary><div>その<b>補遺（キラ）</b>です。本編では大人として登場するクリシュナの、一族の由来と生い立ちを語ります。</div></details>
+<details class="q"><summary>ヴィシュヌが人間に生まれることになったのはなぜ？</summary><div>増えすぎた王たちの軍勢に苦しむ<b>大地の重荷をおろすため</b>（<a href="harivamsa_b1_bilingual.html#s41">41</a>〜<a href="harivamsa_b1_bilingual.html#s45">45章</a>）。魔族がカンサらに生まれ変わっていたことも理由です。</div></details>
+<details class="q"><summary>生まれたばかりのクリシュナは、どうやって助かった？</summary><div>父ヴァスデーヴァが、同じ夜に生まれた<b>牛飼いヤショーダーの娘と取り替えた</b>からです（<a href="harivamsa_b2_1_bilingual.html#s48">48章</a>）。</div></details>
+<details class="q"><summary>クリシュナがゴーヴァルダナ山を持ち上げたのはなぜ？</summary><div>祭りをやめられて怒った<b>インドラの大雨から、村人と牛を守るため</b>です（<a href="harivamsa_b2_1_bilingual.html#s61">61章</a>）。</div></details>
+<details class="q"><summary>カンサを倒した後、王になったのはだれ？</summary><div>カンサの父<b>ウグラセーナ</b>。クリシュナは「王国を望まない」と言って、王冠を返しました（<a href="harivamsa_b2_1_bilingual.html#s78">78章</a>）。</div></details>
+<details class="q"><summary>カーラヤヴァナを倒したのは、だれの力？</summary><div>洞穴で眠っていた太古の王<b>ムチュクンダ</b>。その眼から出た火が焼きつくしました（<a href="harivamsa_b2_2_bilingual.html#s85">85章</a>）。</div></details>
+<details class="q"><summary>バーナとの戦いのきっかけは？</summary><div>バーナの娘<b>ウシャーと、クリシュナの孫アニルッダの恋</b>。アニルッダが捕らえられ、クリシュナが助けに向かいました（<a href="harivamsa_b2_2_bilingual.html#s107">107</a>〜<a href="harivamsa_b2_2_bilingual.html#s113">113章</a>）。</div></details>
+<h3 class="s">用語集</h3>
+<div class="tw"><table class="t">
+<tr><th>用語</th><th>意味</th></tr>
+<tr><td class="nm">パルヴァン / アディヤーヤ</td><td>巻（篇） / 章。全3パルヴァン・118アディヤーヤから成る</td></tr>
+<tr><td class="nm">キラ</td><td>補遺。本編に付け加えられた部分</td></tr>
+<tr><td class="nm">ヴァンシャ</td><td>家系、王統。もとは「竹」の意で、節を重ねて伸びるところからの比喩とされる</td></tr>
+<tr><td class="nm">ダイティヤ / ダーナヴァ</td><td>神々と敵対する魔族。アスラとも呼ばれる</td></tr>
+<tr><td class="nm">ヤドゥ / ヴリシュニ / アンダカ</td><td>クリシュナの一族と、その分かれた家の名</td></tr>
+<tr><td class="nm">プラードゥルバーヴァ</td><td>神が地上などに姿を現すこと。この対訳では「現れ」と訳す。後に一般的になる語が「アヴァターラ（化身）」</td></tr>
+<tr><td class="nm">ユガ</td><td>世界の時代。正しいクリタ・ユガから、乱れたカリ・ユガまで四つがめぐる</td></tr>
+<tr><td class="nm">灌頂</td><td>頭に水などを注いで、王などの位に就ける儀式</td></tr>
+<tr><td class="nm">批判校訂版</td><td>多数の写本を比較して作られた学術的な本文。プーナのバンダルカル東洋研究所版（1969〜71年）</td></tr>
+</table></div>
+<h3 class="s">さらに読む</h3>
+<p><a href="harivamsa_guide.html">読みやすい要約ガイド</a>（各巻のあらすじを詳しく）／<a href="harivamsa_synopsis.html">全118章の目次と内容梗概</a>／<a href="harivamsa_kadan.html">巻ごとの目次・詳しい科段</a>／<a href="harivamsa_complete_bilingual.html">全三巻の梵和対訳</a>（原文と日本語訳、デーヴァナーガリー表示・和訳のみ表示に対応）</p>
+</section>
+
+</main><footer class="foot"><div class="navrow"><a class="pill" href="harivamsa_guide.html">読みやすい要約ガイド</a><a class="pill" href="harivamsa_synopsis.html">目次と内容梗概</a><a class="pill" href="harivamsa_kadan.html">詳しい科段</a><a class="pill" href="harivamsa_complete_bilingual.html">全三巻の対訳</a><a class="pill" href="index.html">原典研究の書庫</a></div>本文の引用・章番号は、プーナ批判校訂版の本文と、本サイトの日本語訳によります。成立や受容についての説明は、本文の外の、一般的な解説です。</footer>
+<script>(function(){var R=document.documentElement;try{var t=localStorage.getItem('rmy-theme');if(t)R.setAttribute('data-theme',t)}catch(e){}})();</script>
+</body>
+</html>
