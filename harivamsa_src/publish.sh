@@ -1,11 +1,10 @@
 #!/bin/bash
 # 使い方: bash harivamsa_src/publish.sh （gh-pages の作業ツリーで実行）
-set -eo pipefail
+set -eo pipefail; export PYTHONDONTWRITEBYTECODE=1
 cd "$(dirname "$0")/.."
 C=$(python3 harivamsa_src/check.py); [ -z "$C" ] || { echo "$C"; exit 1; }
-python3 harivamsa_src/build.py
-N=$(ls harivamsa_src/ja | tail -1 | sed 's/^0*//;s/\.txt//')
-MSG="ハリヴァンシャ対訳：第${N}章まで公開
+python3 harivamsa_src/kadan.py
+MSG="ハリヴァンシャ対訳・科段を更新
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QNku3wBvcqqmV6HSrpCjQR"

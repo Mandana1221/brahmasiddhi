@@ -10,8 +10,12 @@ rng='全3巻118章・6,073詩節を公開しました' if full else f'を順次�
 item=f'    <li><span class="d">{d.month:02d}/{d.day:02d}</span>『ハリヴァンシャ』（Harivaṃśa、『マハーバーラタ』の補遺、クリシュナの生涯）の<a href="{KEY}">梵和対訳</a>{"、" if full else ""}{rng}。原文はプーナ批判校訂版</li>\n'
 s=open('index.html',encoding='utf-8').read()
 a=s.index('<section class="news"');b=s.index('</section>',a);news=s[a:b]
-news=re.sub(r'    <li>(?:(?!</li>).)*'+re.escape(KEY)+r'(?:(?!</li>).)*</li>\n','',news)
-i=news.index('<ul>\n')+5;news=news[:i]+item+news[i:]
+item2=f'    <li><span class="d">{d.month:02d}/{d.day:02d}</span>『ハリヴァンシャ』（Harivaṃśa）全3巻の<a href="harivamsa_kadan.html">巻ごとの目次と詳しい科段</a>を公開。大きな区分・段・章・章の中の項に分け、各項に話者、原文の冒頭句、対訳へのリンクを付けた</li>\n'
+i=news.index('<ul>\n')+5
+for it,key in((item,KEY),(item2,'harivamsa_kadan.html')):
+    if it.split('</span>',1)[1] in news: continue   # 同じ項目がすでにあれば、日付も順番も動かさない
+    news=re.sub(r'    <li>(?:(?!</li>).)*'+re.escape(key)+r'(?:(?!</li>).)*</li>\n','',news)
+    news=news[:i]+it+news[i:]
 j=news.index('<ul>\n',news.index('class="more"'))+5
 te=news.index('  </ul>',i);top=news[i:te].splitlines(True);assert all(x.startswith('    <li>') for x in top)
 rest=news[j:];re_end=rest.index('  </ul>');more=rest[:re_end].splitlines(True)
@@ -29,6 +33,7 @@ work=f'''<!--hv--><div class="work">
   <p>『マハーバーラタ』の補遺とされる、クリシュナの家系と生涯の物語。プーナ批判校訂版による全3巻118章の対訳{"です" if full else f"を、訳し終えた章から公開しています。現在、第1〜{last}章"}。原文はIAST／デーヴァナーガリーの切り替え、日本語訳のみの表示ができます。</p>
   <div class="links">
     <a href="{KEY}" class="new">目次（全3巻）</a>
+    <a href="harivamsa_kadan.html" class="new">巻ごとの目次・詳しい科段</a>
 {chr(10).join(ln)}
   </div>
 </div><!--/hv-->'''
