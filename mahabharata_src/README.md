@@ -31,3 +31,7 @@
 - `python3 mahabharata_src/kadan.py` で、対訳ページと、巻ごとの科段 `mahabharata_bNN_kadan.html`、一覧 `mahabharata_kadan.html` をまとめて作る（publish.sh からも呼ばれる）。
 - 小篇と段の区分は `kadan/巻.txt`（`=開始章|小篇名|原語名|要旨`、`-開始章|段の見出し`）。章の見出しは `ja*.txt` の要旨。
 - 章の中の区切り・話者の印・見出しは機械で決めている。体裁は `kadan/kadan.css`・`kadan.js`。
+
+## 入門・要約ガイド・内容梗概
+- `python3 mahabharata_src/intro.py` で `mahabharata_1hour.html`・`mahabharata_guide.html`・`mahabharata_synopsis.html` を作る。本文は `intro/hour.txt`・`intro/guide.txt`、梗概は `ja*.txt` の章の要旨と `kadan/*.txt` の小篇から取る。
+- 引用と章の要旨は訳文から自動で入るので、訳を直したら実行し直す。

@@ -146,6 +146,9 @@ def index():
   </p>
 
   <p class="intro" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:-1rem">
+    <a href="mahabharata_1hour.html" {P}>1時間でわかるマハーバーラタ（入門）</a>
+    <a href="mahabharata_guide.html" {P}>読みやすい要約ガイド</a>
+    <a href="mahabharata_synopsis.html" {P}>目次と内容梗概（全1,995章）</a>
     <a href="mahabharata_kadan.html" {P}>巻ごとの目次・詳しい科段</a>
     <a href="fc2_mahabharata_guide.html" {P}>読解ガイド</a>
     <a href="fc2_mahabharata_characters.html" {P}>人物事典</a>
