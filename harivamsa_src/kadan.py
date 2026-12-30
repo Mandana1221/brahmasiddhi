@@ -244,7 +244,7 @@ def kpage(b):
 </body>
 </html>
 ''',cnt,G
-SRCH={1:'プリトゥ、宝珠',2:'カーリヤ、ルクミニー',3:'カリ、インドラ'}
+SRCH={1:'プリトゥ、宝珠',2:'カーリヤ、ルクミニー',3:'ユガ、インドラ'}
 def kindex(C):
     s=''
     for b,(cnt,G) in C.items():
