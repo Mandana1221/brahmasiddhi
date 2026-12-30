@@ -5,7 +5,7 @@ for f in sorted(glob.glob(os.path.dirname(os.path.abspath(__file__))+'/ja/*.txt'
     for l in open(f,encoding='utf-8'):
         if l.startswith('#'): l='#|'+l.split('|',1)[1]
         k=l.split('|')[0]
-        if re.search(r'[A-Za-zÀ-ʯḀ-ỿ\u0400-\u04ff\uac00-\ud7af\u0900-\u097f]',l): print(os.path.basename(f),k,'文字',l[:60])
+        if re.search(r'[A-Za-zÀ-ʯḀ-ỿ\u0400-\u04ff\uac00-\ud7af\u0900-\u097f]',l.split('|',1)[1]): print(os.path.basename(f),k,'文字',l[:60])
         if k.rstrip('abcdefgh').isdigit():
             if int(k.rstrip('abcdefgh'))<last: print(os.path.basename(f),k,'順番')
             last=int(k.rstrip('abcdefgh'))
