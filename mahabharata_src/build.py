@@ -58,7 +58,7 @@ def page(b,p):
     body='\n'.join(f'<section class="sarga" id="s{c}"><header class="sh"><div class="sh-num">{c}</div><div><h2>第{c}章<span class="skt">adhyāya {c}</span></h2><p class="sum">{e(JA[b][c][0])}</p><p class="meta">{len(SK[b][c])}詩節 ・ <a href="#top">巻のはじめへ</a></p></div></header><div class="verses">\n'+'\n'.join(verse(b,c,n,JA[b][c][1][n]) for n in SK[b][c])+'\n</div></section>' for c in ch)
     i=have.index((b,p));nav=''
     if i: nav+=f'<a class="pill" href="{fn(*have[i-1])}">← {lab(*have[i-1])}</a>'
-    nav+=f'<a class="pill" href="{INDEX}">全十八巻の一覧</a><a class="pill" href="fc2_mahabharata_guide.html">読解ガイド</a><a class="pill" href="fc2_mahabharata_characters.html">人物事典</a><a class="pill" href="fc2_mahabharata_toc.html">全篇・全章 目次</a>'
+    nav+=f'<a class="pill" href="{INDEX}">全十八巻の一覧</a><a class="pill" href="mahabharata_b{b:02}_kadan.html">この巻の目次・詳しい科段</a><a class="pill" href="fc2_mahabharata_guide.html">読解ガイド</a><a class="pill" href="fc2_mahabharata_characters.html">人物事典</a><a class="pill" href="fc2_mahabharata_toc.html">全篇・全章 目次</a>'
     if i+1<len(have): nav+=f'<a class="pill" href="{fn(*have[i+1])}">{lab(*have[i+1])} →</a>'
     return f'''<!DOCTYPE html>
 <html lang="ja" data-view="bi" data-script="iast">
@@ -106,6 +106,7 @@ def index():
         name=f'<a href="{fn(b,ps[0])}">{ja}</a>' if ps else ja
         ex=''
         if len(ps)>1: ex='<div class="parts">'+' ・ '.join(f'<a href="{fn(b,p)}">第{PARTS[b][p][0]}〜{PARTS[b][p][1]}章</a>' for p in ps)+'</div>'
+        ex+=f'<div class="parts"><a href="mahabharata_b{b:02}_kadan.html">目次・詳しい科段</a></div>'
         if b==8: ex+='<div class="parts">南伝版による対訳：<a href="karna_parva_synopsis.html">カルナ篇 全101章</a></div>'
         st='全訳' if n==NCH[b] else f'第{max(JA[b])}章まで' if n else ''
         li.append(f'''    <li class="kanda-item{'' if ps else ' todo'}">
@@ -145,6 +146,7 @@ def index():
   </p>
 
   <p class="intro" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:-1rem">
+    <a href="mahabharata_kadan.html" {P}>巻ごとの目次・詳しい科段</a>
     <a href="fc2_mahabharata_guide.html" {P}>読解ガイド</a>
     <a href="fc2_mahabharata_characters.html" {P}>人物事典</a>
     <a href="fc2_mahabharata_toc.html" {P}>全篇・全章 目次</a>

@@ -10,7 +10,7 @@ git diff --cached --quiet || git commit -qm "マハーバーラタ対訳：第${
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01QNku3vQh3eErYzKwHoQEML"
 git merge -q --no-edit origin/gh-pages
-L=$(python3 mahabharata_src/build.py); echo "$L" | grep "第${VOL}巻"
+L=$(python3 mahabharata_src/kadan.py); echo "$L" | grep "第${VOL}巻"
 python3 -W ignore mahabharata_src/top_page.py "$1"
 git add -A
 git diff --cached --quiet || git commit -qm "マハーバーラタ対訳：第${VOL}巻第$1章まで公開

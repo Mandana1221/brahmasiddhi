@@ -26,3 +26,8 @@
 全巻の人名と決まった言い回しは、第14〜18巻の訳語にそろえてある。規則は `unify.py`（原文の語を条件にした置き換え）にまとめた。
 訳を足したり直したりしたら `python3 mahabharata_src/unify.py --write` を実行し、続けて `check.py` で点検する。
 引用のかぎ括弧は全巻とも外側が『　』、その中が「　」、さらに中が〈　〉。文体（「〜をもつ／〜の」、です・ます）は統一の対象にしていない。
+
+## 目次・詳しい科段
+- `python3 mahabharata_src/kadan.py` で、対訳ページと、巻ごとの科段 `mahabharata_bNN_kadan.html`、一覧 `mahabharata_kadan.html` をまとめて作る（publish.sh からも呼ばれる）。
+- 小篇と段の区分は `kadan/巻.txt`（`=開始章|小篇名|原語名|要旨`、`-開始章|段の見出し`）。章の見出しは `ja*.txt` の要旨。
+- 章の中の区切り・話者の印・見出しは機械で決めている。体裁は `kadan/kadan.css`・`kadan.js`。
