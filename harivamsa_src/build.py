@@ -139,6 +139,7 @@ def index():
     <a href="harivamsa_guide.html" {P}>読みやすい要約ガイド</a>
     <a href="harivamsa_synopsis.html" {P}>目次と内容梗概（全118章）</a>
     <a href="harivamsa_kadan.html" {P}>巻ごとの目次・詳しい科段</a>
+    <a href="harivamsa_app_complete_bilingual.html" {P}>付録（異文）の梵和対訳</a>
     <a href="mahabharata_complete_bilingual.html" {P}>マハーバーラタ 梵和対訳</a>
   </p>
 
