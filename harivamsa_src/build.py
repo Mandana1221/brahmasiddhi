@@ -48,7 +48,7 @@ def page(b,p):
     body='\n'.join(f'<section class="sarga" id="s{c}"><header class="sh"><div class="sh-num">{c}</div><div><h2>第{c}章<span class="skt">adhyāya {c}</span></h2><p class="sum">{e(JA[b][c][0])}</p><p class="meta">{len(SK[c])}詩節 ・ <a href="#top">巻のはじめへ</a></p></div></header><div class="verses">\n'+'\n'.join(verse(c,n,JA[b][c][1][n]) for n in SK[c])+'\n</div></section>' for c in ch)
     i=have.index((b,p));nav=''
     if i: nav+=f'<a class="pill" href="{fn(*have[i-1])}">← {lab(*have[i-1])}</a>'
-    nav+=f'<a class="pill" href="{INDEX}">全三巻の一覧</a><a class="pill" href="harivamsa_b{b}_kadan.html">この巻の目次・詳しい科段</a><a class="pill" href="mahabharata_complete_bilingual.html">マハーバーラタ 梵和対訳</a>'
+    nav+=f'<a class="pill" href="{INDEX}">全三巻の一覧</a><a class="pill" href="harivamsa_b{b}_kadan.html">この巻の目次・詳しい科段</a><a class="pill" href="harivamsa_guide.html">読みやすい要約ガイド</a><a class="pill" href="harivamsa_synopsis.html">目次と内容梗概</a><a class="pill" href="mahabharata_complete_bilingual.html">マハーバーラタ 梵和対訳</a>'
     if i+1<len(have): nav+=f'<a class="pill" href="{fn(*have[i+1])}">{lab(*have[i+1])} →</a>'
     return f'''<!DOCTYPE html>
 <html lang="ja" data-view="bi" data-script="iast">
@@ -135,6 +135,9 @@ def index():
   </p>
 
   <p class="intro" style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:-1rem">
+    <a href="harivamsa_1hour.html" {P}>1時間でわかるハリヴァンシャ（入門）</a>
+    <a href="harivamsa_guide.html" {P}>読みやすい要約ガイド</a>
+    <a href="harivamsa_synopsis.html" {P}>目次と内容梗概（全118章）</a>
     <a href="harivamsa_kadan.html" {P}>巻ごとの目次・詳しい科段</a>
     <a href="mahabharata_complete_bilingual.html" {P}>マハーバーラタ 梵和対訳</a>
   </p>

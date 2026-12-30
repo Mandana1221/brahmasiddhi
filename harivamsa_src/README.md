@@ -20,3 +20,9 @@
 - `python3 harivamsa_src/kadan.py` で、対訳ページと、巻ごとの科段 `harivamsa_bN_kadan.html`、一覧 `harivamsa_kadan.html` をまとめて作る（publish.sh からも呼ばれる）。仕組みと体裁はマハーバーラタの科段と同じ。
 - 大きな区分と段は `kadan/巻.txt`（`=開始章|区分名||要旨`、`-開始章|段の見出し`）。章の見出しは `ja/章.txt` の要旨。
 - 章の中の区切りと見出しは機械で決めている。話者は訳文の〔〜は言った。〕と機械の判定により、`kadan/speakers.txt` に書いたものはそれを優先する。
+
+## 読みもの3ページ（yomimono.py）
+
+`harivamsa_1hour.html`（1時間でわかる）、`harivamsa_guide.html`（要約ガイド）、`harivamsa_synopsis.html`（目次と内容梗概）を作る。
+本文は `yomimono/1hour.html` と `yomimono/guide.html` を直す。梗概は `ja/章.txt` の1行目をそのまま使う。
+`[[章|文字]]`、`[[章-詩節|文字]]` は対訳へのリンクになる。体裁（css）はラーマーヤナの同じ3ページから写したもの。
