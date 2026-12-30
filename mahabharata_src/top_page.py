@@ -60,6 +60,9 @@ work = f'''<!--mbh--><div class="work">
   <p>インド二大叙事詩のもう一つ。プーナ批判校訂版による全18巻の対訳を、訳し終えた章から公開しています。現在、{WORK1}{WORK2}。原文はIAST／デーヴァナーガリーの切り替え、日本語訳のみの表示ができます。</p>
   <div class="links">
     <a href="{KEY}" class="new">目次（全18巻）</a>
+    <a href="mahabharata_1hour.html" class="new">1時間でわかるマハーバーラタ（入門）</a>
+    <a href="mahabharata_guide.html" class="new">読みやすい要約ガイド</a>
+    <a href="mahabharata_synopsis.html" class="new">目次と内容梗概（全1,995章）</a>
     <a href="mahabharata_kadan.html" class="new">巻ごとの目次・詳しい科段</a>
 {alllinks}
     <a href="mahabharata_b17_bilingual.html" class="new">第17巻 大出立の篇</a>
