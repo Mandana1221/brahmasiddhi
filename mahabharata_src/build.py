@@ -37,12 +37,15 @@ def load(b):
         a,z=set(SK[b][c]),set(v);assert a==z,(b,c,'訳がない',sorted(a-z),'余分',sorted(z-a))
     return d
 JA={b:load(b) for b in range(1,19)}
+# 他の著作との対応（related.json）：{'巻.章.詩節':[リンクのHTML,…]}
+REL=json.load(open(f'{H}/related.json',encoding='utf-8'))
 def verse(b,c,n,t):
+    r=REL.get(f'{b}.{c}.{n}');r='<span class="ja ttrel" style="grid-column:-2/-1;font-size:.82rem;line-height:1.8;overflow-wrap:anywhere">'+'<br>'.join(r)+'</span>' if r else ''
     ls=SK[b][c][n];sp=''
     if ls[0][0]=='' and ls[0][1] in SPK: sp=f'<span class="spk">{SPK[ls[0][1]]}</span>'
     elif ls[0][0]=='' and len(ls)>1: sys.exit(f'speakers.txt にない話者: {b}.{c}.{n} {ls[0][1]}')
     sk=''.join(f'<span class="p">{e(x.replace("; "," "))}</span>' for _,x in ls)
-    return f'<div class="v" id="v{c}-{n}"><a class="vn" href="#v{c}-{n}">{b}.{c}.{n}</a><div class="sk" lang="sa-Latn">{sk}</div><p class="ja">{sp}{e(t,False)}</p></div>'
+    return f'<div class="v" id="v{c}-{n}"><a class="vn" href="#v{c}-{n}">{b}.{c}.{n}</a><div class="sk" lang="sa-Latn">{sk}</div><p class="ja">{sp}{e(t,False)}</p>{r}</div>'
 FONT='''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Serif+Devanagari:wght@400;600&family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap">
