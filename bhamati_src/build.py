@@ -297,15 +297,30 @@ def deva(b):
         if n in PRATS.get(b['k'],()): x='<b>'+x+'</b>'
         o.append(('<br>' if b['k']=='M' and o else ' ' if o else '')+x)
     return re.sub(r'(?<=[०-९])\s*।\s*(?=[०-९])','.',''.join(o)) if b['k'] in G and b['k'] else ''.join(o)
-def rng(b):
+# 刊本（Nirnaya Sagar Press 1938）の頁。文ごとの頁は pages.tsv
+PG={l.split('\t')[0]:[tuple(map(int,(x+'-'+x).split('-')[:2])) for x in l.split('\t')[1].split()] for l in open(here+'/pages.tsv',encoding='utf-8') if l[0]!='#'}
+for k in PG: assert len(PG[k])==len(src.sents(S[k][1])),(k,'頁の数')
+IA='https://archive.org/details/the.-brahmasutra.-sankara.-bhasya.with.-bhamati.-kalpataru.and.-parimala'
+def pgs(bs):
+    f=lambda b,j:PG[{'M':'1-1','':'1-2'}.get(b['k'],b['k'])][int(b['u'][j][0])]
+    return f(bs[0],0)[0],f(bs[-1],-1)[1]
+def pfmt(a,z):
+    z={234:235,280:281}.get(z,z)
+    return f'p.{a}' if a==z else f'p.{a}–{z}'
+def leaf(p): return p+63 if p<=233 else p+61 if p<=279 else p+59   # スキャンの画像番号（p.234–235・280–281 は画像がない）
+def plink(b):
+    a,z=pgs([b]); t=pfmt(a,z)
+    return f'刊本 {t}（画像欠）' if a in (234,280) else f'<a href="{IA}/page/n{leaf(a)}/mode/1up" title="刊本の画像（Internet Archive）">刊本 {t}</a>'
+def rng(b): return rng0(b)+'・'+pfmt(*pgs([b]))
+def rng0(b):
     a,z=int(b['u'][0][0]),int(b['u'][-1][0])
     if b['k']=='M': v=(a+1)//2; return f'第{v}偈'
     if b['k']: a,z=NUM[b['k']][a]-1,NUM[b['k']][z]-1
     return f'文{a+1}' if a==z else f'文{a+1}–{z+1}'
 def srng(bs):
-    r=[rng(b) for b in bs]
-    if len(r)==1:return r[0]
-    return r[0].split('–')[0]+'–'+re.sub(r'^(文|第)','',r[-1].split('–')[-1])
+    r=[rng0(b) for b in bs]; pp='・'+pfmt(*pgs(bs))
+    if len(r)==1:return r[0]+pp
+    return r[0].split('–')[0]+'–'+re.sub(r'^(文|第)','',r[-1].split('–')[-1])+pp
 PILL={'p':('g','反論'),'s':('c','定説')}
 pill=lambda p:f'<span class="pill {PILL[p][0]}">{PILL[p][1]}</span>' if p in PILL else ''
 tg=lambda p:f'<span class="tg {p}">{PILL[p][1]}</span>' if p in PILL else ''
@@ -555,15 +570,15 @@ for i,d in enumerate(PARTS,1):
   <dl class="facts">
     <div><dt>本文</dt><dd>Vācaspatimiśra（ヴァーチャスパティ・ミシュラ）『バーマティー』<br><small>9〜10世紀ごろの学者。この書から、不二一元論の「バーマティー学派」の名が出た</small></dd></div>
     <div><dt>何の注釈か</dt><dd>シャンカラ『ブラフマ・スートラ注解』への注釈<br><small>訳文の太字「　」は、おもに『注解』の言葉の引用</small></dd></div>
-    <div><dt>底本</dt><dd>Advaita Sharada（シュリンゲーリ）のデータ<br><small><a href="{SITE}{g['url']}">{'1-1・1-2' if i==1 else g['url']}</a>。GRETIL のデータとつき合わせ、くずれた所を直した。刊本とは照合していない</small></dd></div>
-    <div><dt>番号</dt><dd>「文」の番号<br><small>刊本の頁ではない。底本のデータの{g['t'].split('・')[0]}の部分を、句点で区切って数えたもの</small></dd></div>
+    <div><dt>底本</dt><dd>Advaita Sharada（シュリンゲーリ）のデータ<br><small><a href="{SITE}{g['url']}">{'1-1・1-2' if i==1 else g['url']}</a>。GRETIL のデータとつき合わせ、くずれた所を直した。本文の読みは、刊本とは照合していない</small></dd></div>
+    <div><dt>番号</dt><dd>「文」の番号と、刊本の頁（p.）<br><small>「文」は、底本のデータの{g['t'].split('・')[0]}の部分を、句点で区切って数えたもの。「p.」は、Anantakṛṣṇa Śāstrī 編・Bhārgav Śāstrī 再編の Nirnaya Sagar Press 版（第2版、ボンベイ 1938）の頁</small></dd></div>
     <div><dt>和訳</dt><dd>このページのためにサンスクリットから訳したもの<br><small>［　］は訳者の補い，（　）は言い換え・原語</small></dd></div>
     <div><dt>この対訳</dt><dd>{d['n']}のブロック<br><small>論の切れ目で分けた。省いた所のない全文の訳</small></dd></div>
   </dl>
 
   <h3>このページの読み方</h3>
   <div class="howto">
-    <div><b>番号</b>「科段」は<a href="../bhamati_kadan.html#{kid}">詳しい科段</a>の同じ箇所へのリンク，<span class="pg">文55–60</span> は底本の中の位置</div>
+    <div><b>番号</b>「科段」は<a href="../bhamati_kadan.html#{kid}">詳しい科段</a>の同じ箇所へのリンク，<span class="pg">文55–60</span> は底本の中の位置，<span class="pg">p.</span> は刊本（1938年版）の頁。各段の「刊本 p.」を押すと、その頁の画像（Internet Archive）が開く</div>
     <div><b>原文</b>デーヴァナーガリー。太字は、おもに『注解』からの引用句</div>
     <div><b>色の札</b><span class="pill g">反論</span> は論敵の主張や予想される反論，<span class="pill c">定説</span> は著者の答え</div>
     <div><b>解説</b>灰色の欄。論の流れ，術語，論敵を短く説明した</div>
@@ -597,7 +612,7 @@ for i,d in enumerate(PARTS,1):
             ex='<div class="exp"><span class="lbl">解説</span>'+''.join(f'<p>{x}</p>' for x in b['ex'])+'</div>' if b['ex'] else ''
             nt=''.join(f'<p class="nt">{x}</p>' for x in b['nt'])
             o.append(f'''<div class="mula{' sutra' if b['k']=='M' else ''}" id="{b['id']}">
-  <span class="ref">Bhāmatī <a class="cx" href="../bhamati_kadan.html#{kid}-{j}-{m}">科段 {no}.{j}.{m}</a> <span class="pgref">{rng(b)}</span></span>
+  <span class="ref">Bhāmatī <a class="cx" href="../bhamati_kadan.html#{kid}-{j}-{m}">科段 {no}.{j}.{m}</a> <span class="pgref">{rng0(b)}・{plink(b)}</span></span>
   <p class="g">{pill(b['p'])} {b['t']}</p>
   <div class="src deva" lang="sa">{deva(b)}</div>
   <div class="tr">{tr}</div>
@@ -607,7 +622,7 @@ for i,d in enumerate(PARTS,1):
     nxt=f'次の冊は「{PARTS[i]["title"]}」。' if i<N else 'これで、『バーマティー』の全巻が終わる。'
     o.append(f'''
 <footer class="wrap">
-  <p><strong>テキストについて</strong>　原文は Advaita Sharada（Sringeri, <a href="{SITE}{'1-1' if not d['src'] else g['url']}/">{SITE}{'1-1' if not d['src'] else g['url']}/</a>、2027-01-01 取得）のデータを底本とし、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a>（Sansknet Project 入力、CC BY-NC-SA 4.0）のデータとつき合わせて、くずれた所を直した。意味にかかわる直しは注に記した。引用符や空白のつけ方はそのつどそろえた。刊本とは照合していないので、引用のさいは刊本を確かめてほしい。</p>
+  <p><strong>テキストについて</strong>　原文は Advaita Sharada（Sringeri, <a href="{SITE}{'1-1' if not d['src'] else g['url']}/">{SITE}{'1-1' if not d['src'] else g['url']}/</a>、2027-01-01 取得）のデータを底本とし、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a>（Sansknet Project 入力、CC BY-NC-SA 4.0）のデータとつき合わせて、くずれた所を直した。意味にかかわる直しは注に記した。引用符や空白のつけ方はそのつどそろえた。刊本の頁（p.）は、Nirnaya Sagar Press 版（第2版、1938）の<a href="{IA}">スキャン</a>の文字データと底本とを機械でつき合わせて付けた。頁の変わり目では、前後にずれていることがある。本文の読みは刊本と照合していないので、引用のさいは刊本を確かめてほしい。</p>
   <p>和訳と解説はこのページのためにサンスクリットから作成した。{nxt}</p>
 </footer>
 </main>
@@ -637,7 +652,7 @@ wr('bhamati_taiyaku/index.html',head(IB,'Bhāmatī 対訳 — 目次',f'ヴァ�
 </table>
 """ for k,ht in [('','序論：附託の論')]+[(k,g['h']) for k,g in sorted(G.items()) if k])}
 <h2>テキストについて</h2>
-<p class="lede">原文は、Advaita Sharada（Sringeri, <a href="{SITE}1-1/">{SITE}1-1/</a>、2027-01-01 取得）のデータを底本とし、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a> のデータ（Sansknet Project 入力、CC BY-NC-SA 4.0）と全文をつき合わせて、くずれた所を直しました。意味にかかわる直しは、それぞれの段の注に記しました。「範囲」は刊本の頁ではなく、底本のデータを、序論と規則ごとに句点ごとに区切って数えた、文の番号です。刊本とは照合していません。</p>
+<p class="lede">原文は、Advaita Sharada（Sringeri, <a href="{SITE}1-1/">{SITE}1-1/</a>、2027-01-01 取得）のデータを底本とし、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a> のデータ（Sansknet Project 入力、CC BY-NC-SA 4.0）と全文をつき合わせて、くずれた所を直しました。意味にかかわる直しは、それぞれの段の注に記しました。「範囲」の「文」は、底本のデータを、序論と規則ごとに句点ごとに区切って数えた番号です。「p.」は刊本の頁で、Anantakṛṣṇa Śāstrī 編・Bhārgav Śāstrī 再編 <i>The Brahmasūtra Śāṅkara Bhāṣya with the commentaries Bhāmatī, Kalpataru and Parimala</i>（第2版、Nirnaya Sagar Press、ボンベイ 1938）によります。頁は、<a href="{IA}">Internet Archive のスキャン</a>の文字データと底本とを機械でつき合わせて付け、判定のむずかしい所は画像で確かめました。頁の変わり目では、前後にずれていることがあります。スキャンに p.234–235 と p.280–281 が欠けているため、その前後は頁の幅を広めに示しました。本文の読みは、刊本とは照合していません。</p>
 </main>
 </body>
 </html>
@@ -687,12 +702,12 @@ for ad,(at,ask,ag,col) in AD.items():
         ps=pos; ks=[f'{ad}-{n}' for n in range(lo,hi+1)]; kid='k'+pid.replace('.','-')
         y=[];ty=[]
         for m,k in enumerate(ks,1):
-            su,t,g=TOC[k]; pos+=size[k]
-            if k in TREE: y.append(f'<li class="d3" id="{kid}-{m}"><details open><summary><span class="no">{pid}.{m}</span><span class="tt">{t}</span><span class="sx"><span>規則 {pid}.{su}　{'対訳あり（途中まで）' if k in END else '全文対訳あり'}</span></span><span class="dv" lang="sa">{sk(k)}</span></summary><p class="gi">{g}</p><ul>{"".join(TREE[k][0])}</ul></details></li>')
+            su,t,g=TOC[k]; pos+=size[k]; pp=pfmt(PG[k][0][0],PG[k][-1][1])
+            if k in TREE: y.append(f'<li class="d3" id="{kid}-{m}"><details open><summary><span class="no">{pid}.{m}</span><span class="tt">{t}</span><span class="sx"><span>規則 {pid}.{su}・{pp}　{'対訳あり（途中まで）' if k in END else '全文対訳あり'}</span></span><span class="dv" lang="sa">{sk(k)}</span></summary><p class="gi">{g}</p><ul>{"".join(TREE[k][0])}</ul></details></li>')
             else: y.append(f'<li class="d3 leaf" id="{kid}-{m}"><div class="row"><span class="no">{pid}.{m}</span><span class="tt">{t}</span><span class="sx"><span>規則 {pid}.{su}</span></span><span class="dv" lang="sa">{sk(k)}</span></div><p class="gi">{g}</p></li>')
-            ty.append(f'<li><a href="#{kid}-{m}"><span>{pid}.{m}　{t}</span><em>{su}</em></a></li>')
+            ty.append(f'<li><a href="#{kid}-{m}"><span>{pid}.{m}　{t}</span><em>{su}・{pp}</em></a></li>')
         w.append(f'<li class="d2" id="{kid}"><details open><summary><span class="no">{pid}</span><span class="tt">{pt}</span><span class="sx"><span>{len(ks)}論題</span></span><span class="dv" lang="sa">{["प्रथमः","द्वितीयः","तृतीयः","चतुर्थः"][int(pid[2])-1]} पादः</span></summary><ul>{"".join(y)}</ul></details></li>')
-        tw.append(f'<section><h3><a href="#{kid}"><span>{pid}　{pt}</span><em>規則</em></a></h3><ul>{"".join(ty)}</ul></section>')
+        tw.append(f'<section><h3><a href="#{kid}"><span>{pid}　{pt}</span><em>規則・頁</em></a></h3><ul>{"".join(ty)}</ul></section>')
         subs.append([kid,pid,round(ps/tot*100,3),round(pos/tot*100,3),pt,col,'k'+ad]); jump.append((kid,f'{pid} {pt}'))
     li.append(f'<li class="d1" id="k{ad}"><details open><summary><span class="no">{ad}</span><span class="tt">{at}</span><span class="sx"><span>規則 {ad}.1–{ad}.4</span></span><span class="dv" lang="sa">{ask}</span></summary><p class="gi">{ag}</p><ul>{"".join(w)}</ul></details></li>')
     for k in TREE:
@@ -713,7 +728,7 @@ wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァー�
 <p class="crumb"><a href="index.html#vacaspati">← 資料一覧</a>　｜　<a href="bhamati_taiyaku/index.html">対訳</a>　｜　<a href="bhamati_kaidai/index.html">図解</a>　｜　<a href="vivarana_kadan.html">もう一つの学派の書『ヴィヴァラナ』</a></p>
 <h1>Bhāmatī<span class="dv" lang="sa">भामती</span></h1>
 <p class="lede">ヴァーチャスパティ・ミシュラ（Vācaspatimiśra、9〜10世紀ごろ）『バーマティー』の目次と詳しい科段です。シャンカラの『ブラフマ・スートラ注解』の全体に付けられた注釈で、序論と、4章16節・全191論題から成ります。序論（附託の論）と第1章〜第4章の全部{PT}は、段落ごとの見出し（あわせて{nblk}項）まで入れ子にして、対訳の該当箇所へリンクしています。全巻の対訳がそろっています。</p>
-<p class="src">底本：Advaita Sharada（Sringeri）のデータ。論題の区切りと原語の名はこのデータによる。規則の番号は GRETIL のデータと、広く行われている数え方による。題と説明はこのページのために立てたもの。</p>
+<p class="src">底本：Advaita Sharada（Sringeri）のデータ。論題の区切りと原語の名はこのデータによる。規則の番号は GRETIL のデータと、広く行われている数え方による。題と説明はこのページのために立てたもの。頁（p.）は Nirnaya Sagar Press 版（第2版、1938）。</p>
 <div class="map"><div class="lab" id="l0"></div><div class="tier" id="t1"></div><div class="tier sub" id="t2"></div><div class="lab" id="lb"></div><div id="rows"></div>
 <p class="cap">帯の幅は本文の文字数に比例。上の段は章、下の段は節（パーダ）。序論は全体の約{round(a/tot*100)}％</p></div>
 </div></header>
@@ -724,9 +739,9 @@ wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァー�
 <h2 class="kh">詳しい科段</h2>
 <div class="key"><span><span class="tg p">反論</span>論敵の主張・予想される反論</span><span><span class="tg s">定説</span>著者の答え</span><span>印のない項は、両方を含む項や、著者の地の説明</span></div>
 <ul id="tree">{''.join(li)}</ul>
-<div class="foot"><p>「文」の番号は、刊本の頁ではなく、底本のデータを、序論と規則ごとに句点ごとに区切って数えたものです。「規則」の番号は『ブラフマ・スートラ』の規則の番号で、版によって一つ二つずれることがあります。</p>
+<div class="foot"><p>「文」の番号は、底本のデータを、序論と規則ごとに句点ごとに区切って数えたものです。「p.」は刊本（Anantakṛṣṇa Śāstrī 編・Bhārgav Śāstrī 再編、第2版、Nirnaya Sagar Press、ボンベイ 1938）の頁で、<a href="{IA}">Internet Archive のスキャン</a>の文字データと底本とを機械でつき合わせて付けました。頁の変わり目では、前後にずれていることがあります。「規則」の番号は『ブラフマ・スートラ』の規則の番号で、版によって一つ二つずれることがあります。</p>
 <p>論題ごとの短い説明は、『ブラフマ・スートラ』の論題をシャンカラの解釈に沿って紹介したものです。『バーマティー』の議論そのものは、その下の段落ごとの見出しと対訳を見てください。</p>
-<p>テキスト：<a href="{SITE}1-1/">Advaita Sharada</a>（2027-01-01 取得）、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a>（CC BY-NC-SA 4.0）。刊本とは照合していません。</p></div>
+<p>テキスト：<a href="{SITE}1-1/">Advaita Sharada</a>（2027-01-01 取得）、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a>（CC BY-NC-SA 4.0）。本文の読みは、刊本とは照合していません。</p></div>
 </main>
 {scr}</script>
 </body>
