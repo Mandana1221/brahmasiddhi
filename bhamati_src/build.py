@@ -21,7 +21,10 @@ EM=[("परं परमहङ्कारास्पद","परस्पर�
 ("यत्र यद्यपि ब्रह्मस्वरूपज्ञानस्य","अत्र यद्यपि ब्रह्मस्वरूपज्ञानस्य"),("स्वाभाविकत्वे वा सर्वज्ञासर्वशक्ति","स्वाभाविकत्वे वासर्वज्ञासर्वशक्ति"),("वैशेषिककादय","वैशेषिकादय"),("ब्रह्मावगतेर्निवृत्तिर","ब्रह्मावगतेर्निर्वृत्तिर"),
 ("ब्रह्मघ्नश्च तद्वारणविधि","ब्रह्मघ्नश्च तद्धारणविधि"),("निषेधतद्वारणायोश्च","निषेधतद्धारणयोश्च"),("यथास्थाणुर्वा पुरुषो वेतिस्थाणौ","यथा स्थाणुर्वा पुरुषो वेति स्थाणौ"),("पुर्वसूत्रसङ्गति","पूर्वसूत्रसङ्गति"),
 # 第3規則
-("सर्वविषयतातदन्वितं","सर्वविषयता, तदन्वितं"),("भेदभिन्नस्यवेदस्येत्यादिः","भेदभिन्नस्य वेदस्येत्यादिः"),("यत्राशक्तस्तदय","यत्राशक्तास्तदय"),("मविच्छिन्नामिच्छन्ते वेद","मविच्छिन्नामिच्छन्तो वेद")]
+("सर्वविषयतातदन्वितं","सर्वविषयता, तदन्वितं"),("भेदभिन्नस्यवेदस्येत्यादिः","भेदभिन्नस्य वेदस्येत्यादिः"),("यत्राशक्तस्तदय","यत्राशक्तास्तदय"),("मविच्छिन्नामिच्छन्ते वेद","मविच्छिन्नामिच्छन्तो वेद"),
+# 第4規則
+("'यतो वा इमानि भूतानि”","“यतो वा इमानि भूतानि”"),("किञ्चिदहीनं जीहासति","किञ्चिदहीनं जिहासति"),("तत्त्वसक्षात्कारः","तत्त्वसाक्षात्कारः"),("पुरुषार्थस्यदुःख","पुरुषार्थस्य दुःख"),("त्येतावन्मात्रस्यस्ववाक्य","त्येतावन्मात्रस्य स्ववाक्य"),
+("ज्ञानेन विषेयेण","ज्ञानेन विषयेण"),("इत्यत्र विदर्शनमुक्तम्","इत्यत्र निदर्शनमुक्तम्"),("'यूपे पशुं बध्नाति”","“यूपे पशुं बध्नाति”"),("'ब्रह्म वेद ब्रह्मैव भवति”","“ब्रह्म वेद ब्रह्मैव भवति”")]
 used=set()
 def clean(t):
     for a,b in EM:
@@ -32,7 +35,8 @@ def clean(t):
 PRAT=set([24,34,37,42,48,49,104,112,116,119,124,131,143,146,157,164,211,221,256,298,303,307,309,349,359,365,367,386,391,398,399,400,402,410,412,415,422,424,426,434,442,445,449,458,465,467,470,474,476,478,481,492,496,504,506,508,510,514,522,536,541,548,551,557,560,562,565,568,571,574,577,578,582,584,597])
 PRAT3=set([1,12,14,23,28,30,47,55,67,73,79,84,90,130,132,243,258,267,273,282,284,287,288,291,297,300,311,316,318,324,327,342,347,356,358,360,362,364,366,383,385,396,399,410,416,417,419,427,429,432,436,439,443,452,458,460,468,473,485,498,510,513,516,522,526,529,531,534,535,538,544,551,553,566,576,581,583,587,590,594])
 PRAT4=set([1,3,4,17,19,20,21,25,27,39,53,56,59,61,72,74,75,79,81,88,90,92,94,99,105,106,112,115,118,120,122,124,126,129,132,138,145,148,151,160,162,164,172,173,175,179,188,190,193])
-PRATS={'':PRAT,'1-3':PRAT3,'1-4':PRAT4,'1-5':{0,3,7,12,15,19,22,24,26,33,35,38,70}}
+PRATS={'':PRAT,'1-3':PRAT3,'1-4':PRAT4,'1-5':{0,3,7,12,15,19,22,24,26,33,35,38,70},
+'1-6':{1,15,20,26,28,31,35,37,39,42,45,47,58,60,81,97,105,107,115,126,133,135,169,171,175,177,184,186,196,199,202}}
 SPLIT={'1-3':{212:'तत्किमिदानीम'},'1-2':{198:' हन्त ',258:'अन्ये तु',295:'तदिदमुक्तम्',540:'अविद्यावत्पुरुष'}}
 def units(k):
     """(番号, 文, 段落の頭か)。番号 n.5 は文の途中で分けた後半"""
@@ -74,11 +78,12 @@ SRCS=list(dict.fromkeys(d['src'] for d in PARTS))
 for k in SRCS:
     if k: setnum(k)
 seen={k:[] for k in U}
+END={d['src']:int(d['end']) for d in PARTS if 'end' in d}  # 途中まで公開している節の、最後の文
 for i,b in enumerate(allb):
-    nx=next((c['s'] for c in allb[i+1:] if c['k']==b['k']),1e9)
+    nx=next((c['s'] for c in allb[i+1:] if c['k']==b['k']),END.get(b['k'],1e9-1)+1)
     b['u']=[u for u in U[b['k']] if b['s']<=u[0]<nx]; assert b['u'],b['t']; seen[b['k']]+=[u[0] for u in b['u']]
 assert seen['']==[u[0] for u in U['']], '原文にもれ'
-for k in SRCS: assert seen[k]==[u[0] for u in U[k]], (k,'原文にもれ')
+for k in SRCS: assert seen[k]==[u[0] for u in U[k] if u[0]<=END.get(k,1e9)], (k,'原文にもれ')
 assert seen['M']==[u[0] for u in U['M'] if u[0]>=1]
 def deva(b):
     o=[]
@@ -119,12 +124,14 @@ for i,d in enumerate(PARTS,1):
 # 論題ごとのまとまり：名まえ・科段の番号・id
 G={'':dict(t='序論・附託の論',no='0',id='k0',sec='1-2',url='1-2'),'1-3':dict(t='第1規則',no='1.1.1',id='k1-1-1',sec='1-3',url='1-3',h='第1規則（1.1.1）：ブラフマンを知ろうとすること'),
 '1-4':dict(t='第2規則',no='1.1.2',id='k1-1-2',sec='1-4',url='1-4',h='第2規則（1.1.2）：世界の生まれるもと'),
+'1-6':dict(t='第4規則',no='1.1.4',id='k1-1-4',sec='1-6',url='1-6',h='第4規則（1.1.4）：聖典の言葉の一致'),
 '1-5':dict(t='第3規則',no='1.1.3',id='k1-1-3',sec='1-5',url='1-5',h='第3規則（1.1.3）：聖典のもと、聖典によって')}
 cnt={}
 for d in PARTS:
     g=G[d['src']]; cnt[d['src']]=q=cnt.get(d['src'],0)+1; d['loc']=q; d['kid']=f"{g['id']}-{q}"; d['no']=f"{g['no']}.{q}"; d['g']=g
 def grp(k): return [(i,d) for i,d in enumerate(PARTS,1) if d['src']==k]
-NEXT='第4規則「聖典の言葉の一致」'
+NEXT='第5規則からの論題「世界の原因は、考えるものである」' if not END else '第4規則の続き'
+RN='第1〜第4規則'; PT='（第4規則は途中まで）' if END else ''
 for i,d in enumerate(PARTS,1):
     t=d['title']; kid=d['kid']; no=d['no']; g=d['g']
     allr=srng([b for s in d['sec'] for b in s['b'] if b['k']==d['src']])
@@ -205,7 +212,7 @@ for i,d in enumerate(PARTS,1):
 {ex}{nt}
 </div>''')
         o.append('</section>')
-    nxt=f'次の冊は「{PARTS[i]["title"]}」。' if i<N else f'次の冊（準備中）からは、{NEXT}の注釈に入る。'
+    nxt=f'次の冊は「{PARTS[i]["title"]}」。' if i<N else f'次の冊（準備中）からは、{NEXT}{'の対訳' if END else 'の注釈'}に入る。'
     o.append(f'''
 <footer class="wrap">
   <p><strong>テキストについて</strong>　原文は Advaita Sharada（Sringeri, <a href="{SITE}{'1-1' if not d['src'] else g['url']}/">{SITE}{'1-1' if not d['src'] else g['url']}/</a>、2027-01-01 取得）のデータを底本とし、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a>（Sansknet Project 入力、CC BY-NC-SA 4.0）のデータとつき合わせて、くずれた所を直した。意味にかかわる直しは注に記した。引用符や空白のつけ方はそのつどそろえた。刊本とは照合していないので、引用のさいは刊本を確かめてほしい。</p>
@@ -222,21 +229,21 @@ assert used=={a for a,_ in EM},{a for a,_ in EM}-used
 IB=rd('vivarana_taiyaku/index.html')
 rowsof=lambda k:''.join(f'<tr><td><a href="part{i:02d}.html">{i}</a></td><td><a href="part{i:02d}.html">{d["title"]}</a></td><td>{d["sub"]}</td><td>{d["n"]}</td><td>{srng([b for s in d["sec"] for b in s["b"] if b["k"]==d["src"]])}</td><td class="kdc"><a href="../bhamati_kadan.html#{d["kid"]}">{d["no"]}</a></td></tr>\n' for i,d in grp(k))
 a0,z0=1,len(grp('')); span=lambda k:f'第{grp(k)[0][0]}冊' if len(grp(k))==1 else f'第{grp(k)[0][0]}–{grp(k)[-1][0]}冊'
-wr('bhamati_taiyaku/index.html',head(IB,'Bhāmatī 対訳 — 目次',f'ヴァーチャスパティ・ミシュラ『バーマティー』の分冊対訳の目次。序論（附託の論）と第1〜第3規則の全文、第1–{N}冊を公開。')+f'''
+wr('bhamati_taiyaku/index.html',head(IB,'Bhāmatī 対訳 — 目次',f'ヴァーチャスパティ・ミシュラ『バーマティー』の分冊対訳の目次。序論（附託の論）と{RN}{PT}の全文、第1–{N}冊を公開。')+f'''
 </head>
 <body>
 <main>
 <p class="back"><a href="../index.html#vacaspati">← 資料一覧</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a>　｜　<a href="../bhamati_kaidai/index.html">図解</a></p>
 <h1>Bhāmatī 対訳</h1>
 <p class="lede">ヴァーチャスパティ・ミシュラ（9〜10世紀ごろ）『バーマティー』を、本文の順に分冊で対訳するものです。デーヴァナーガリーの原文、和訳、解説を並べています。シャンカラの『ブラフマ・スートラ注解』の全体への注釈で、不二一元論の二大学派の一つ「バーマティー学派」の名のもとになりました。もう一つの学派のもとになった書は<a href="../vivarana_taiyaku/index.html">『パンチャパーディカーヴィヴァラナ』</a>です。</p>
-<p class="st"><b>公開状況</b>　序論（附託の論、アディヤーサ・バーシュヤへの注釈）の全文を{span('')}、第1規則「それから、それゆえ、ブラフマンの探究が」への注釈の全文を{span('1-3')}、第2規則「これの生まれなどが、そこから」への注釈の全文を{span('1-4')}、第3規則「聖典をもととするから」への注釈の全文を{span('1-5')}として公開しました。省いた所のない全文の訳です。このあと、{NEXT}の注釈から、順に公開していきます。全191論題の一覧は<a href="../bhamati_kadan.html">目次と詳しい科段</a>にあります。</p>
+<p class="st"><b>公開状況</b>　序論（附託の論、アディヤーサ・バーシュヤへの注釈）の全文を{span('')}、第1規則「それから、それゆえ、ブラフマンの探究が」への注釈の全文を{span('1-3')}、第2規則「これの生まれなどが、そこから」への注釈の全文を{span('1-4')}、第3規則「聖典をもととするから」への注釈の全文を{span('1-5')}、第4規則「しかし、それは、一致しているから」への注釈{'の、はじめの部分' if END else 'の全文'}を{span('1-6')}として公開しました。省いた所のない全文の訳です。このあと、{NEXT}から、順に公開していきます。全191論題の一覧は<a href="../bhamati_kadan.html">目次と詳しい科段</a>にあります。</p>
 {''.join(f"""<h2>{span(k)}　{ht}</h2>
 <table>
 <thead><tr><th>冊</th><th>題</th><th>内容</th><th>段</th><th>範囲</th><th>科段</th></tr></thead>
 <tbody>
 {rowsof(k)}</tbody>
 </table>
-""" for k,ht in [('','序論：附託の論')]+[(k,g['h']) for k,g in G.items() if k])}
+""" for k,ht in [('','序論：附託の論')]+[(k,g['h']) for k,g in sorted(G.items()) if k])}
 <h2>テキストについて</h2>
 <p class="lede">原文は、Advaita Sharada（Sringeri, <a href="{SITE}1-1/">{SITE}1-1/</a>、2027-01-01 取得）のデータを底本とし、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a> のデータ（Sansknet Project 入力、CC BY-NC-SA 4.0）と全文をつき合わせて、くずれた所を直しました。意味にかかわる直しは、それぞれの段の注に記しました。「範囲」は刊本の頁ではなく、底本のデータを、序論と規則ごとに句点ごとに区切って数えた、文の番号です。刊本とは照合していません。</p>
 </main>
@@ -289,7 +296,7 @@ for ad,(at,ask,ag,col) in AD.items():
         y=[];ty=[]
         for m,k in enumerate(ks,1):
             su,t,g=TOC[k]; pos+=size[k]
-            if k in TREE: y.append(f'<li class="d3" id="{kid}-{m}"><details open><summary><span class="no">{pid}.{m}</span><span class="tt">{t}</span><span class="sx"><span>規則 {pid}.{su}　全文対訳あり</span></span><span class="dv" lang="sa">{sk(k)}</span></summary><p class="gi">{g}</p><ul>{"".join(TREE[k][0])}</ul></details></li>')
+            if k in TREE: y.append(f'<li class="d3" id="{kid}-{m}"><details open><summary><span class="no">{pid}.{m}</span><span class="tt">{t}</span><span class="sx"><span>規則 {pid}.{su}　{'対訳あり（途中まで）' if k in END else '全文対訳あり'}</span></span><span class="dv" lang="sa">{sk(k)}</span></summary><p class="gi">{g}</p><ul>{"".join(TREE[k][0])}</ul></details></li>')
             else: y.append(f'<li class="d3 leaf" id="{kid}-{m}"><div class="row"><span class="no">{pid}.{m}</span><span class="tt">{t}</span><span class="sx"><span>規則 {pid}.{su}</span></span><span class="dv" lang="sa">{sk(k)}</span></div><p class="gi">{g}</p></li>')
             ty.append(f'<li><a href="#{kid}-{m}"><span>{pid}.{m}　{t}</span><em>{su}</em></a></li>')
         w.append(f'<li class="d2" id="{kid}"><details open><summary><span class="no">{pid}</span><span class="tt">{pt}</span><span class="sx"><span>{len(ks)}論題</span></span><span class="dv" lang="sa">{["प्रथमः","द्वितीयः","तृतीयः","चतुर्थः"][int(pid[2])-1]} पादः</span></summary><ul>{"".join(y)}</ul></details></li>')
@@ -306,14 +313,14 @@ nblk=len(allb); nsec=sum(len(d['sec']) for d in PARTS)
 scr=KB[KB.rindex('<script>'):KB.rindex('</script>')]
 scr=re.sub(r'\{const parts=.*?\n',lambda m:'{const parts='+json.dumps(parts,ensure_ascii=False)+',sub='+json.dumps(subs,ensure_ascii=False)+';\n',scr,count=1)
 bar=KB[KB.index('<div class="bar">'):KB.index('<nav class="jump"')]
-wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァーチャスパティ・ミシュラ『バーマティー』の目次と詳しい科段。序論（附託の論）と全191論題の一覧。序論と第1〜第3規則は段落ごとの見出しまで入れ子で示し、対訳へリンクする。')+f'''
+wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァーチャスパティ・ミシュラ『バーマティー』の目次と詳しい科段。序論（附託の論）と全191論題の一覧。序論と第1〜第4規則は段落ごとの見出しまで入れ子で示し、対訳へリンクする。')+f'''
 <style>.rw{{grid-template-columns:4em minmax(0,1fr) 13em}}</style>
 </head>
 <body>
 <header><div class="w">
 <p class="crumb"><a href="index.html#vacaspati">← 資料一覧</a>　｜　<a href="bhamati_taiyaku/index.html">対訳</a>　｜　<a href="bhamati_kaidai/index.html">図解</a>　｜　<a href="vivarana_kadan.html">もう一つの学派の書『ヴィヴァラナ』</a></p>
 <h1>Bhāmatī<span class="dv" lang="sa">भामती</span></h1>
-<p class="lede">ヴァーチャスパティ・ミシュラ（Vācaspatimiśra、9〜10世紀ごろ）『バーマティー』の目次と詳しい科段です。シャンカラの『ブラフマ・スートラ注解』の全体に付けられた注釈で、序論と、4章16節・全191論題から成ります。序論（附託の論）と第1〜第3規則は、段落ごとの見出し（あわせて{nblk}項）まで入れ子にして、対訳の該当箇所へリンクしています。第4規則から後は、いまのところ論題の一覧で、対訳を公開するごとに、詳しい科段を加えていきます。</p>
+<p class="lede">ヴァーチャスパティ・ミシュラ（Vācaspatimiśra、9〜10世紀ごろ）『バーマティー』の目次と詳しい科段です。シャンカラの『ブラフマ・スートラ注解』の全体に付けられた注釈で、序論と、4章16節・全191論題から成ります。序論（附託の論）と第1〜第4規則{PT}は、段落ごとの見出し（あわせて{nblk}項）まで入れ子にして、対訳の該当箇所へリンクしています。第5規則から後は、いまのところ論題の一覧で、対訳を公開するごとに、詳しい科段を加えていきます。</p>
 <p class="src">底本：Advaita Sharada（Sringeri）のデータ。論題の区切りと原語の名はこのデータによる。規則の番号は GRETIL のデータと、広く行われている数え方による。題と説明はこのページのために立てたもの。</p>
 <div class="map"><div class="lab" id="l0"></div><div class="tier" id="t1"></div><div class="tier sub" id="t2"></div><div class="lab" id="lb"></div><div id="rows"></div>
 <p class="cap">帯の幅は本文の文字数に比例。上の段は章、下の段は節（パーダ）。序論は全体の約{round(a/tot*100)}％</p></div>
@@ -325,8 +332,8 @@ wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァー�
 <h2 class="kh">詳しい科段</h2>
 <div class="key"><span><span class="tg p">反論</span>論敵の主張・予想される反論</span><span><span class="tg s">定説</span>著者の答え</span><span>印のない項は、両方を含む項や、著者の地の説明</span></div>
 <ul id="tree">{''.join(li)}</ul>
-<div class="foot"><p>「文」の番号は、刊本の頁ではなく、底本のデータを、序論と規則ごとに句点ごとに区切って数えたものです。第4規則より後の右端の番号は『ブラフマ・スートラ』の規則の番号で、版によって一つ二つずれることがあります。</p>
-<p>第4規則より後の説明は、『ブラフマ・スートラ』の論題をシャンカラの解釈に沿って短く紹介したもので、『バーマティー』の本文をすべて読んだうえでの要約ではありません。対訳を進めながら改めていきます。</p>
+<div class="foot"><p>「文」の番号は、刊本の頁ではなく、底本のデータを、序論と規則ごとに句点ごとに区切って数えたものです。第5規則より後の右端の番号は『ブラフマ・スートラ』の規則の番号で、版によって一つ二つずれることがあります。</p>
+<p>第5規則より後の説明は、『ブラフマ・スートラ』の論題をシャンカラの解釈に沿って短く紹介したもので、『バーマティー』の本文をすべて読んだうえでの要約ではありません。対訳を進めながら改めていきます。</p>
 <p>テキスト：<a href="{SITE}1-1/">Advaita Sharada</a>（2027-01-01 取得）、<a href="https://gretil.sub.uni-goettingen.de/">GRETIL</a>（CC BY-NC-SA 4.0）。刊本とは照合していません。</p></div>
 </main>
 {scr}</script>
@@ -369,7 +376,7 @@ wr('bhamati_kaidai/index.html',head(ZI,'Bhāmatī の図解','『バーマティ
 <body><main>
 <p class="crumb"><a href="../index.html#vacaspati">← 資料一覧</a>　｜　<a href="../bhamati_taiyaku/index.html">対訳</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a></p>
 <h1>Bhāmatī の図解</h1>
-<p>ヴァーチャスパティ・ミシュラ（Vācaspatimiśra）『バーマティー』の議論を、図と表で整理したものです。本文にある「第1冊 b3」などの印は、対訳の該当箇所へのリンクです。いまは序論（附託の論）と第1〜第3規則の分を公開しています。対訳の進みに合わせて加えていきます。</p>
+<p>ヴァーチャスパティ・ミシュラ（Vācaspatimiśra）『バーマティー』の議論を、図と表で整理したものです。本文にある「第1冊 b3」などの印は、対訳の該当箇所へのリンクです。いまは序論（附託の論）と{RN}{PT}の分を公開しています。対訳の進みに合わせて加えていきます。</p>
 <div class="tw"><table>
 <thead><tr><th>#</th><th>題</th><th>対訳</th><th>主な内容</th></tr></thead>
 <tbody>
