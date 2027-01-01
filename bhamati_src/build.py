@@ -289,7 +289,7 @@ wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァー�
 </html>
 ''')
 # ======== 図解 ========
-ZB=rd('vivarana_kaidai/zu02.html'); ZI=rd('pancapadika_kaidai/index.html')
+ZB=rd('vivarana_kaidai/zu02.html').replace('</style>','.tw+p,.tw+.caveat,.tw+.qa,.tw+.pv,.fig+p,.hint+p,.hint+.tw,.hint+.qa,.grid2+.qa,.flow+.steps{margin-top:14px}</style>',1); ZI=rd('pancapadika_kaidai/index.html')
 zs=sorted(glob.glob(here+'/zu*.html')); Z=[]
 for p in zs:
     t=open(p,encoding='utf-8').read(); m=dict(re.findall(r'^#(\w+) (.*)$',t,re.M)); m['body']=re.sub(r'^#\w+ .*\n','',t,flags=re.M); m['f']=os.path.basename(p); Z.append(m)
