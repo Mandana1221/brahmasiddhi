@@ -17,3 +17,7 @@
       python3 bc.py .. ../.. && python3 buildzu.py . ../css ../.. && python3 bc.py .. ../..
 
 - 本文側のページは `sp_of_block.json`（bc.py が書き出す）を使って注へリンクするので、注を直したあとに作り直す
+
+## ローマ字版（`brahmasiddhi_translit/`）
+
+- 対訳ページの原文から `python3 brahmasiddhi_src/translit.py` で作る（KH と IAST、本文と注の4ファイル）

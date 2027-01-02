@@ -15,6 +15,7 @@ def clean(t):
     t=re.sub(r'\s*!',ex,t).replace('--','—').replace('–','—')
     t=re.sub(r'([%s])- ([%s])'%(DV,DV),r'\1\2',t)
     t=t.replace('पुर सर','पुरःसर').replace('। ।','।')
+    t=re.sub('ं्(?=[क-ह])','ं',t).replace('अौ','औ')
     return re.sub(r' {2,}',' ',t).strip()
 nz=lambda s:re.sub(r'\s*([,;।॥])',r'\1',s).replace('— ','—').replace('-','')
 ids=sorted(U)
