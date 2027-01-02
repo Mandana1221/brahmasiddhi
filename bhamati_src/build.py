@@ -338,6 +338,28 @@ def vline(b):
     L=bvars(b)
     if not L: return ''
     return '<div class="kv"><b>刊本との異読</b>'+''.join(f'<p><span class="deva" lang="sa">{html.escape(v["w"])}</span>　刊本：<span class="deva" lang="sa">{html.escape(v["p"])}</span>{"（直した）" if v["fix"] else ""}{"　"+v["note"] if v["note"] else ""}</p>' for v in L)+'</div>'
+# 相互リンク（rel_links.py が作る rel.tsv）
+REL=[l.rstrip('\n').split('\t') for l in open(here+'/rel.tsv',encoding='utf-8') if l[0]!='#']
+RINL=[l.rstrip('\n').split('\t') for l in open(here+'/rel_inline.tsv',encoding='utf-8') if l[0]!='#']
+RW={'tatparyacandrika_taiyaku':('ヴィヤーサティールタ『タートパリヤチャンドリカー』','Tātparyacandrikā','マドヴァ派（二元論）の書。『ブラフマ・スートラ』の論題ごとに、『バーマティー』の立て方を紹介し、批判する。「注釈」とあるのは、この書への注釈『プラカーシャ』。'),
+'nyayamrta_taiyaku':('ヴィヤーサティールタ『ニヤーヤームリタ』','Nyāyāmṛta','マドヴァ派の書。「世界はいつわりである」という不二一元論の説を、一つずつ批判する。'),
+'advaitasiddhi_taiyaku':('マドゥスーダナ『アドヴァイタシッディ』','Advaitasiddhi','『ニヤーヤームリタ』への、不二一元論の側の答え。'),
+'nyayamakaranda_taiyaku':('アーナンダボーダ『ニヤーヤ・マカランダ』','Nyāyamakaranda','不二一元論の書。多くは『バーマティー』の名を挙げないが、ほぼ同じ文がいくつも見つかる。'),
+'tattvapradipika_taiyaku':('チトスカ『タットヴァ・プラディーピカー』','Tattvapradīpikā','不二一元論の書。'),
+'vivarana_taiyaku':('プラカーシャートマン『ヴィヴァラナ』','Pañcapādikāvivaraṇa','もう一つの学派のもとになった書。本文に『バーマティー』の名はなく、二つの学派の分かれる所を結んだ。'),
+'pancapadika_taiyaku':('パドマパーダ『パンチャパーディカー』','Pañcapādikā','『ヴィヴァラナ』のもとの書。二つの学派の分かれる所を結んだ。'),
+'bhattalankara_taiyaku':('『バーッターランカーラ』','Bhāṭṭālaṅkāra','ミーマーンサーの書。'),
+'vbhusanasara_taiyaku':('『ヴァイヤーカラナ・ブーシャナサーラ』','Vaiyākaraṇabhūṣaṇasāra','文法学の書と、その注釈。'),
+'.':('『ヴィディラサーヤナドゥーシャナ』','Vidhirasāyanadūṣaṇa','ミーマーンサーの書。')}
+RORD=list(RW)
+def ru(s,f,i): return (KURL if s=='K' else '../')+f+('#'+i if i else '')
+KURL='https://keikataoka1969-boop.github.io/kadambari/'
+def ra(s): return ' target="_blank" rel="noopener"' if s=='K' else ''
+def rline(i,b):
+    me=f"{i}.{b['id'][1:]}"; L=[r for r in REL if me in r[5].split(',')]
+    if not L: return ''
+    L.sort(key=lambda r:RORD.index(r[1]))
+    return '<div class="exp"><span class="lbl">この箇所を引く文献・かかわる文献</span><p>'+'<br>'.join(f'〔関連〕<a href="{ru(r[0],r[2],r[3])}"{ra(r[0])}>{RW[r[1]][0]}{html.escape(r[4],False)}</a>（{r[6]}）' for r in L)+'</p></div>'
 def srng(bs):
     r=[rng0(b) for b in bs]; pp='・'+pfmt(*pgs(bs))
     if len(r)==1:return r[0]+pp
@@ -641,7 +663,7 @@ for i,d in enumerate(PARTS,1):
   <p class="g">{pill(b['p'])} {b['t']}</p>
   <div class="src deva" lang="sa">{deva(b)}</div>
   <div class="tr">{tr}</div>
-{ex}{nt}{vline(b)}
+{ex}{nt}{vline(b)}{rline(i,b)}
 </div>''')
         o.append('</section>')
     nxt=f'次の冊は「{PARTS[i]["title"]}」。' if i<N else 'これで、『バーマティー』の全巻が終わる。'
@@ -665,7 +687,7 @@ wr('bhamati_taiyaku/index.html',head(IB,'Bhāmatī 対訳 — 目次',f'ヴァ�
 </head>
 <body>
 <main>
-<p class="back"><a href="../index.html#vacaspati">← 資料一覧</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a>　｜　<a href="../bhamati_kaidai/index.html">図解</a>　｜　<a href="kanpon.html">刊本との異読</a></p>
+<p class="back"><a href="../index.html#vacaspati">← 資料一覧</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a>　｜　<a href="../bhamati_kaidai/index.html">図解</a>　｜　<a href="kanpon.html">刊本との異読</a>　｜　<a href="kanren.html">この書を引く文献</a></p>
 <h1>Bhāmatī 対訳</h1>
 <p class="lede">ヴァーチャスパティ・ミシュラ（9〜10世紀ごろ）『バーマティー』を、本文の順に分冊で対訳するものです。デーヴァナーガリーの原文、和訳、解説を並べています。シャンカラの『ブラフマ・スートラ注解』の全体への注釈で、不二一元論の二大学派の一つ「バーマティー学派」の名のもとになりました。もう一つの学派のもとになった書は<a href="../vivarana_taiyaku/index.html">『パンチャパーディカーヴィヴァラナ』</a>です。</p>
 <p class="st"><b>公開状況</b>　序論（附託の論、アディヤーサ・バーシュヤへの注釈）の全文を{span('')}、第1規則「それから、それゆえ、ブラフマンの探究が」への注釈の全文を{span('1-3')}、第2規則「これの生まれなどが、そこから」への注釈の全文を{span('1-4')}、第3規則「聖典をもととするから」への注釈の全文を{span('1-5')}、第4規則「しかし、それは、一致しているから」への注釈の全文を{span('1-6')}、第5〜第11規則（「見た」とあるから）への注釈の全文を{span('1-7')}、第12〜第19規則（喜びから成るもの）への注釈の全文を{span('1-8')}、第20・第21規則（太陽の中の人）への注釈の全文を{span('1-9')}、第22規則（「虚空」）を{span('1-10')}、第23規則（「息」）を{span('1-11')}、第24〜第27規則（「光」）を{span('1-12')}、第28〜第31規則（「私は息である」）を{span('1-13')}、第1章第2節（全7論題、「心から成るもの」から「すべての人に宿る火」まで）を第32–40冊として、第1章第3節の全43規則（全13論題、「天と地を織りこむもの」から「眠りと死のときの自己」まで）を第41–64冊、第1章第4節の全28規則（全8論題、「未開展のもの」から「ほかの原因説」まで）を第65–79冊、第2章第1節の全37規則（全13論題、「伝承の書との対立」から「原因の性質がすべてそろう」まで）を第80–99冊、第2章第2節の全45規則（全8論題、「根本物質には組み立てられない」から「個我が生まれることはない」まで）を第100–131冊、第2章第3節の全53規則（全17論題、「虚空は生まれたか」から「個我は神の部分か」まで）を第132–155冊、第2章第4節の全22規則（全9論題、「感官も生まれた」から「名と形を作る者」まで）を第156–166冊、第3章第1節の全27規則（死後の旅と、ふたたび生まれるまで）を第167–175冊、第3章第2節の全41規則（夢・眠り・「そうではない」・果報を与えるもの）を第176–190冊、第3章第3節の全66規則（念想のまとめ方・六つの証拠・自己は身体とは別か）を第191–239冊、第3章第4節の全52規則（知だけで解脱できるか・出家・つとめの役目）を第240–259冊、第4章第1節の全19規則（くりかえし・「私」として思う・罪と功徳の消えること）を第260–276冊、第4章第2節の全21規則（死ぬとき、身体の中で何がおこるか）を第277–287冊、第4章第3節の全16規則（神の世界への、光の道）を第288–296冊、第4章第4節の全22規則（解き放たれた人の、あり方）と著者の結びの詩を第297–304冊として公開。これで、全巻の対訳がそろいました。省いた所のない全文の訳です。全191論題の一覧は<a href="../bhamati_kadan.html">目次と詳しい科段</a>にあります。</p>
@@ -725,6 +747,53 @@ wr('bhamati_taiyaku/kanpon.html',head(IB,'Bhāmatī 刊本との異読','ヴァ�
 <div class="tw"><table class="v">{TH}<tbody>
 {chr(10).join(vrow(v) for v in ALLV if not v['note'])}
 </tbody></table></div></details>
+</main>
+</body>
+</html>
+""")
+# ======== この書を引く文献（対応表） ========
+BT={f"{i}.{x['id'][1:]}":(i,x) for i,d in enumerate(PARTS,1) for s in d['sec'] for x in s['b']}
+def rbl(r):
+    i,x=BT[r]; return f'<a href="part{i:02d}.html#{x["id"]}">第{i}冊「{x["t"]}」</a>'
+def rsec(w):
+    L=[r for r in REL if r[1]==w]; n,sk_,ds=RW[w]
+    return f'''<h2 id="{w.split('_')[0].strip('.') or 'vidhirasayana'}">{n}（<i>{sk_}</i>）　{len(L)}件</h2>
+<p class="lede">{ds}</p>
+<div class="tw"><table class="v"><thead><tr><th>相手の段</th><th>『バーマティー』の段</th><th>対応の種類</th><th>内容</th></tr></thead><tbody>
+'''+'\n'.join(f'<tr><td><a href="{ru(r[0],r[2],r[3])}"{ra(r[0])}>{html.escape(r[4].strip(),False)}</a></td><td>{"<br>".join(rbl(x) for x in r[5].split(","))}</td><td>{r[6]}</td><td>{r[7]}</td></tr>' for r in L)+'</tbody></table></div>'
+RC={}
+for r in REL:
+    for x in r[5].split(','): RC.setdefault(x,[]).append(r)
+RTOP=sorted(RC,key=lambda x:(-len(RC[x]),BT[x][0]))[:8]
+IW={'tatparyacandrika_kaidai':'『タートパリヤチャンドリカー』の図解','nyayamrta_kaidai':'『ニヤーヤームリタ』の図解','samkhyatattvakaumudi-guide.html':'ヴァーチャスパティ『サーンキヤ・タットヴァ・カウムディー』の図解（著者の紹介）','samkhyatattvakaumudi-taiyaku.html':'同じ書の対訳（著者の紹介）','tattvaprakasa-taiyaku.html':'『タットヴァ・プラカーシャ』の対訳の解説','bhattalankara_kaidai':'『バーッターランカーラ』の図解','vidhirasayanadusana_guide.html':'『ヴィディラサーヤナドゥーシャナ』の図解','tattvapradipika_kaisetsu_4.html':'『タットヴァ・プラディーピカー』第4章の解説','kusumanjali_zenyaku.html':'ウダヤナ『クスマーンジャリ』の対訳のノート（バナナの幹の例）'}
+def irow(r):
+    k=r[1].split('/')[0]; m=re.search(r'(\d+)\.html',r[1]) if '/' in r[1] else None
+    to=re.search(r'part(\d+)\.html#b(\d+)',r[4])
+    return f'<li><a href="{ru(r[0],r[1],"")}"{ra(r[0])}>{IW[k]}{m[1].lstrip("0") if m else ""}</a> → '+(rbl(f'{int(to[1])}.{to[2]}') if to else '<a href="index.html">対訳の目次</a>')+'</li>'
+wr('bhamati_taiyaku/kanren.html',head(IB,'Bhāmatī この書を引く文献','ヴァーチャスパティ・ミシュラ『バーマティー』に言及する文献と、対訳の段ごとの対応表。').replace('</style>','table{width:100%}.tw{overflow-x:auto}table.v td,table.v th{white-space:normal;overflow-wrap:anywhere;vertical-align:top;text-align:left!important}table.v td.c{white-space:nowrap}ul.k{padding-left:1.3em;line-height:1.9}@media(max-width:640px){.v thead{display:none}.v tr{display:block;padding:10px 0;border-bottom:1px solid #d9c9a3}.v td{display:block;border:0!important;padding:2px 0!important;text-align:left!important}}</style>',1)+f"""
+</head>
+<body>
+<main>
+<p class="back"><a href="index.html">← 対訳の目次</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a>　｜　<a href="../bhamati_kaidai/index.html">図解</a>　｜　<a href="../index.html#vacaspati">資料一覧</a></p>
+<h1>この書を引く文献</h1>
+<p class="lede">このサイトのリンク集にある対訳のうち、『バーマティー』か著者ヴァーチャスパティ・ミシュラの説にふれるもの、ほぼ同じ文のあるものを、段ごとに結びました。全部で{len(REL)}件です。どちらの欄からも、その箇所が開きます。相手の対訳の段の下にも、ここへもどるリンクがあります。</p>
+<p class="lede">{'・'.join(f'<a href="#{w.split("_")[0].strip(".") or "vidhirasayana"}">{RW[w][0]}</a>（{sum(r[1]==w for r in REL)}件）' for w in RORD)}</p>
+<h2>よく引かれる所</h2>
+<div class="tw"><table class="v"><thead><tr><th>『バーマティー』の段</th><th style="white-space:nowrap">件数</th><th>引く、またはかかわる文献</th></tr></thead><tbody>
+{chr(10).join(f'<tr><td>{rbl(x)}</td><td class="c">{len(RC[x])}件</td><td>{"、".join(dict.fromkeys(RW[r[1]][0].split("『")[1].rstrip("』") for r in RC[x]))}</td></tr>' for x in RTOP)}
+</tbody></table></div>
+<h2>対応の種類</h2>
+<ul class="k">
+<li><b>名を挙げて引く</b>：相手の原文が書名か著者名を挙げ、原文にも同じ文がある。</li>
+<li><b>名を挙げる。内容が対応</b>：名を挙げているが、同じ文は見つからない。内容の合う段を選んだ。</li>
+<li><b>注釈が名を挙げて引く</b>・<b>注釈が名を挙げる。内容が対応</b>：名を挙げるのが、本文ではなく、その注釈であるもの。</li>
+<li><b>原文が一致、または引用</b>：名は挙げていないが、ほぼ同じ文がある。どちらも、より古い書から引いている場合もありうる。</li>
+<li><b>見出し・解説が名を挙げる。内容が対応</b>：原文に名はなく、このサイトの見出しか解説がふれているもの。</li>
+</ul>
+<p class="lede">同じ文があるかどうかは機械でしらべ、どの段に当たるかは内容を読んで決めました。網羅したものではありません。同じ著者のほかの書（ニヤーヤ学の『タートパリヤ・ティーカー』など）への言及は、入れていません。</p>
+{chr(10).join(map(rsec,RORD))}
+<h2>図解・作品の紹介などでふれるページ</h2>
+<ul class="k">{''.join(map(irow,RINL))}</ul>
 </main>
 </body>
 </html>
@@ -798,7 +867,7 @@ wr('bhamati_kadan.html',head(KB,'Bhāmatī 目次・詳しい科段','ヴァー�
 </head>
 <body>
 <header><div class="w">
-<p class="crumb"><a href="index.html#vacaspati">← 資料一覧</a>　｜　<a href="bhamati_taiyaku/index.html">対訳</a>　｜　<a href="bhamati_kaidai/index.html">図解</a>　｜　<a href="vivarana_kadan.html">もう一つの学派の書『ヴィヴァラナ』</a></p>
+<p class="crumb"><a href="index.html#vacaspati">← 資料一覧</a>　｜　<a href="bhamati_taiyaku/index.html">対訳</a>　｜　<a href="bhamati_kaidai/index.html">図解</a>　｜　<a href="bhamati_taiyaku/kanren.html">この書を引く文献</a>　｜　<a href="vivarana_kadan.html">もう一つの学派の書『ヴィヴァラナ』</a></p>
 <h1>Bhāmatī<span class="dv" lang="sa">भामती</span></h1>
 <p class="lede">ヴァーチャスパティ・ミシュラ（Vācaspatimiśra、9〜10世紀ごろ）『バーマティー』の目次と詳しい科段です。シャンカラの『ブラフマ・スートラ注解』の全体に付けられた注釈で、序論と、4章16節・全191論題から成ります。序論（附託の論）と第1章〜第4章の全部{PT}は、段落ごとの見出し（あわせて{nblk}項）まで入れ子にして、対訳の該当箇所へリンクしています。全巻の対訳がそろっています。</p>
 <p class="src">底本：Advaita Sharada（Sringeri）のデータ。論題の区切りと原語の名はこのデータによる。規則の番号は GRETIL のデータと、広く行われている数え方による。題と説明はこのページのために立てたもの。頁（p.）は Nirnaya Sagar Press 版（第2版、1938）。</p>
