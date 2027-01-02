@@ -63,7 +63,7 @@ open(O+'/brahmasiddhi_kaidai/index.html','w').write('''<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+JP:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>%s</style></head>
 <body><main>
-<p class="crumb"><a href="../index.html">← 資料一覧</a>　｜　<a href="../brahmasiddhi_taiyaku/index.html">対訳（全16冊）</a>　｜　<a href="../brahmasiddhi-kadan.html">目次と詳しい科段</a></p>
+<p class="crumb"><a href="../index.html">← 資料一覧</a>　｜　<a href="../brahmasiddhi_taiyaku/index.html">対訳（全16冊）</a>　｜　<a href="../brahmasiddhi-kadan.html">目次と詳しい科段</a>　｜　<a href="../brahmasiddhi_sankhapani_kaidai/index.html">シャンカパーニ注の図解</a></p>
 <h1>Brahmasiddhi の図解</h1>
 <p>マンダナミシュラ（Maṇḍanamiśra）『ブラフマ・シッディ』の議論を、八つの図解にまとめました。問い・反論・答えの流れを、図と表で示します。本文にある「第N冊 bM」は、対訳の該当箇所へのリンクです。予備知識がなくても、1から順に読めるように書いています。</p>
 <div class="tw"><table>

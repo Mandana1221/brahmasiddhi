@@ -3,6 +3,7 @@
 import json,re,sys,html,os
 from indic_transliteration import sanscript as sc
 S,C,O=sys.argv[1:4]
+SP=json.load(open(S+'/sp_of_block.json')) if os.path.exists(S+'/sp_of_block.json') else {}
 rd=lambda p:open(p,encoding='utf-8').read()
 U={u['i']:u for u in json.load(open(S+'/units.json'))}
 FIX={}
@@ -192,7 +193,7 @@ k='''<!DOCTYPE html>
 <body>
 <header>
 <div class="w">
-<p class="crumb"><a href="index.html">← 資料一覧</a> ｜ <a href="brahmasiddhi_taiyaku/index.html">対訳（全%d冊）</a> ｜ <a href="brahmasiddhi_kaidai/index.html">図解</a></p>
+<p class="crumb"><a href="index.html">← 資料一覧</a> ｜ <a href="brahmasiddhi_taiyaku/index.html">対訳（全%d冊）</a> ｜ <a href="brahmasiddhi_kaidai/index.html">図解</a> ｜ <a href="brahmasiddhi-sankhapani-kadan.html">シャンカパーニ注の科段</a></p>
 <h1>Brahmasiddhi 目次・詳しい科段<span class="dv" lang="sa">ब्रह्मसिद्धिः</span></h1>
 <p class="lede">Maṇḍanamiśra（マンダナミシュラ）が、詩節と自注の散文で不二一元論を説いた書です。「ブラフマンは歓喜であり、一つであり、認識である」と讃える冒頭の一詩節を解きほぐし（第一章）、ものごとの違いは知覚や推理では証明できないと論じ（第二章）、ウパニシャッドは命令の書ではなく真実を伝える書であることを示し（第三章）、未知のブラフマンを言葉がどう伝えるかに答えます（第四章）。</p>
 <p class="src">頁番号は S. Kuppuswami Sastri 校訂本（Madras Government Oriental Manuscripts Series 4, 1937）のもの。冒頭句は、同本にもとづく GRETIL の電子テキスト（Diwakar Acharya 入力）を、刊本の OCR と機械で照らし合わせて整えたものです。引用の際は刊本を確認してください。</p>
@@ -246,7 +247,7 @@ for p in P:
     p['ks']=p['secs'][0]['no'],p['secs'][-1]['no']
     ch=p['secs'][0]['no'][0]; p['ch']=CH[ch][1].split('（')[0]
 for p in P:
-    n=p['n'];nav='<p class="bt-nav" style="font-family:\'Zen Kaku Gothic New\',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50%% - 23rem));padding:0">%s<a href="index.html">対訳の目次</a>　｜　<a href="../brahmasiddhi-kadan.html#k%s">目次と詳しい科段</a>　｜　<a href="../brahmasiddhi_kaidai/index.html">図解</a>　｜　<a href="../index.html">資料一覧</a>%s</p>'%('<a href="part%02d.html">← 第%d冊</a>　｜　'%(n-1,n-1) if n>1 else '',p['ks'][0].replace('.','-'),'　｜　<a href="part%02d.html">第%d冊 →</a>'%(n+1,n+1) if n<len(P) else '')
+    n=p['n'];spl=lambda n,b:(lambda x:' <a class="cx" href="../brahmasiddhi_sankhapani_taiyaku/part%02d.html#b%d">注 第%d冊 b%d</a>'%(x[0],x[1],x[0],x[1]) if x else '')(SP.get('b%02d-%d'%(n,b)));nav='<p class="bt-nav" style="font-family:\'Zen Kaku Gothic New\',sans-serif;font-size:.9rem;margin:1rem max(1rem,calc(50%% - 23rem));padding:0">%s<a href="index.html">対訳の目次</a>　｜　<a href="../brahmasiddhi-kadan.html#k%s">目次と詳しい科段</a>　｜　<a href="../brahmasiddhi_kaidai/index.html">図解</a>　｜　<a href="../index.html">資料一覧</a>%s</p>'%('<a href="part%02d.html">← 第%d冊</a>　｜　'%(n-1,n-1) if n>1 else '',p['ks'][0].replace('.','-'),'　｜　<a href="part%02d.html">第%d冊 →</a>'%(n+1,n+1) if n<len(P) else '')
     tocn='<li><a href="#intro">入口</a></li><li><a href="#map">全体の地図</a></li><li><a href="#kada">科段</a></li>'+''.join('<li><a href="#s%d"><b>%s</b>%s</a></li>'%(s['s'],s['no'],short(plain(s))) for s in p['secs'])
     rows='';kd=''
     for s in p['secs']:
@@ -262,7 +263,7 @@ for p in P:
         for b in s['blocks']:
             pill={'p':'<span class="pill j">反論</span> ','s':'<span class="pill a">答え</span> ','':''}[b['f']]
             ex='<div class="exp"><span class="lbl">解説</span>%s</div>'%''.join('<p>%s</p>'%link(x) for x in b['exp']) if b['exp'] else ''
-            body+='<div class="mula" id="b%d">\n  <span class="ref">BS <a class="cx" href="../brahmasiddhi-kadan.html#k%s">科段 %s</a> <span class="pgref">%s</span></span>\n  <h3 class="bh">%s%s</h3>\n  <div class="src deva" lang="sa">%s</div>\n  <div class="tr">%s</div>%s\n</div>\n'%(b['b'],b['no'].replace('.','-'),b['no'],pp(U[b['a']]['pg'],U[b['z']]['pe'],''),pill,re.sub(r'^(反論|答え|定説)：','',b['t']),src(b['a'],b['z']),''.join('<p>%s</p>'%x for x in b['tr']),ex)
+            body+='<div class="mula" id="b%d">\n  <span class="ref">BS <a class="cx" href="../brahmasiddhi-kadan.html#k%s">科段 %s</a> <span class="pgref">%s</span>%s</span>\n  <h3 class="bh">%s%s</h3>\n  <div class="src deva" lang="sa">%s</div>\n  <div class="tr">%s</div>%s\n</div>\n'%(b['b'],b['no'].replace('.','-'),b['no'],pp(U[b['a']]['pg'],U[b['z']]['pe'],''),spl(n,b['b']),pill,re.sub(r'^(反論|答え|定説)：','',b['t']),src(b['a'],b['z']),''.join('<p>%s</p>'%x for x in b['tr']),ex)
         body+='</section>\n'
     zk=json.load(open(S+'/zu_of_part.json')).get(str(n),[]) if os.path.exists(S+'/zu_of_part.json') else []
     zl='<p class="cap">この冊の図解：'+'、'.join('<a href="../brahmasiddhi_kaidai/zu%02d.html">%s</a>'%(a,t) for a,t in zk)+'</p>' if zk else ''
@@ -329,14 +330,14 @@ open(O+'/brahmasiddhi_taiyaku/index.html','w').write('''<!DOCTYPE html>
 </head>
 <body>
 <main>
-<p class="back"><a href="../index.html">← 資料一覧</a>　｜　<a href="../brahmasiddhi-kadan.html">目次と詳しい科段</a>　｜　<a href="../brahmasiddhi_kaidai/index.html">図解</a></p>
+<p class="back"><a href="../index.html">← 資料一覧</a>　｜　<a href="../brahmasiddhi-kadan.html">目次と詳しい科段</a>　｜　<a href="../brahmasiddhi_kaidai/index.html">図解</a>　｜　<a href="../brahmasiddhi_sankhapani_taiyaku/index.html">シャンカパーニ注の対訳</a></p>
 <h1>Brahmasiddhi 対訳</h1>
 <p class="lede">Maṇḍanamiśra（マンダナミシュラ）『ブラフマ・シッディ』の全文を、サンスクリット原文（デーヴァナーガリー）・和訳・解説の形で%d冊に分けて読みます。本文は省略していません（全%dブロック）。はじめての方は、<a href="../brahmasiddhi_kaidai/index.html">図解</a>で話の筋をつかんでから読むのがおすすめです。</p>
 <table>
 <thead><tr><th>冊</th><th>題</th><th>章</th><th>詩節</th><th>刊本</th><th>科段</th></tr></thead>
 <tbody>%s</tbody>
 </table>
-<p class="lede">原文は S. Kuppuswami Sastri 校訂本（Madras 1937）にもとづく <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mandanamizra-brahmasiddhi.xml">GRETIL 電子テキスト</a>（入力 Diwakar Acharya、CC BY-NC-SA 4.0）です。刊本の OCR と機械で照らし合わせ、脱落などは刊本によって補いました。全文字を目で照合したものではなく、訳にも「試読」とした箇所があります。Śaṅkhapāṇi の注は訳していません。</p>
+<p class="lede">原文は S. Kuppuswami Sastri 校訂本（Madras 1937）にもとづく <a href="https://gretil.sub.uni-goettingen.de/gretil/corpustei/sa_mandanamizra-brahmasiddhi.xml">GRETIL 電子テキスト</a>（入力 Diwakar Acharya、CC BY-NC-SA 4.0）です。刊本の OCR と機械で照らし合わせ、脱落などは刊本によって補いました。全文字を目で照合したものではなく、訳にも「試読」とした箇所があります。Śaṅkhapāṇi（シャンカパーニ）の注は、<a href="../brahmasiddhi_sankhapani_taiyaku/index.html">注の対訳</a>に分けて載せています。各ブロックの「注」から、対応する箇所へ移れます。</p>
 </main>
 </body>
 </html>
