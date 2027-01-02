@@ -354,6 +354,10 @@ def head(base,title,desc):
     h=base[:base.index('</style>')+8]
     h=re.sub(r'<title>.*?</title>',f'<title>{title}</title>',h); return re.sub(r'(<meta name="description" content=").*?"',lambda m:m[1]+desc+'"',h).replace('</style>','.kv{font-size:.82rem;color:var(--muted);line-height:1.7;margin:8px 0 0}.kv p{margin:2px 0;overflow-wrap:anywhere}</style>')
 zu=lambda n:f'zu{n:02d}.html'
+MF={}
+for _i,_p in enumerate(sorted(glob.glob(here+'/m*.txt')),1):
+    _t=open(_p,encoding='utf-8').read(); _a,_b=map(int,re.search(r'^#old (\d+)-(\d+)',_t,re.M).groups())
+    for _o in range(_a,_b+1): MF[_o]=(_i,os.path.basename(_p)[:-4]+'.html',re.search(r'^#title (.*)',_t,re.M)[1])
 hasz=[os.path.exists(f'{here}/{zu(i+1)}') for i in range(len(PARTS)+9)]
 # ======== 対訳 ========
 TB=rd('vivarana_taiyaku/part06.html').replace('</style>','.mula{scroll-margin-top:84px}</style>',1)
@@ -564,7 +568,7 @@ for i,d in enumerate(PARTS,1):
     t=d['title']; kid=d['kid']; no=d['no']; g=d['g']
     allr=srng([b for s in d['sec'] for b in s['b'] if b['k']==d['src']])
     o=[head(TB,f'Bhāmatī 対訳（{kan(i)}）{t}',f'ヴァーチャスパティ・ミシュラ『バーマティー』の対訳 第{i}冊。{t}（{g['t']} {allr}）。')]
-    zl=f'<div><b>図解</b>この冊の要点を図と表にまとめたものは<a href="../bhamati_kaidai/{zu(int(d["zu"]))}">図解{d["zu"]}</a>にある</div>' if hasz[int(d['zu'])-1] else ''
+    zl=f'<div><b>図解</b>この冊の要点を図と表で解説したものは<a href="../bhamati_kaidai/{MF[int(d["zu"])][1]}#z{int(d["zu"])}">図解{MF[int(d["zu"])][0]}「{MF[int(d["zu"])][2]}」</a>にある</div>' if int(d['zu']) in MF else ''
     short=lambda x,n=14:x if len(x)<=n else x[:n]+'…'
     o.append(f'''
 </head>
@@ -821,42 +825,83 @@ ZB=rd('vivarana_kaidai/zu02.html').replace('</style>','.tw+p,.tw+.caveat,.tw+.qa
 zs=sorted(glob.glob(here+'/zu*.html'),key=lambda p:(len(p),p)); Z=[]
 for p in zs:
     t=open(p,encoding='utf-8').read(); m=dict(re.findall(r'^#(\w+) (.*)$',t,re.M)); m['body']=re.sub(r'^#\w+ .*\n','',t,flags=re.M); m['f']=os.path.basename(p); Z.append(m)
-def lk(s): return re.sub(r'\[\[(\d+)(?: b(\d+))?\]\]',lambda m:f'<a href="../bhamati_taiyaku/part{int(m[1]):02d}.html{"#b"+m[2] if m[2] else ""}">第{m[1]}冊{" b"+m[2] if m[2] else ""}</a>',s)
-for i,m in enumerate(Z,1):
-    for q in re.findall(r'\[\[(\d+) b(\d+)\]\]',m['body']): assert 1<=int(q[1])<=PARTS[int(q[0])-1]['n'],q
-    secs=re.split(r'^@ ',m['body'],flags=re.M)[1:]; out=[];nav=[]
-    for j,s in enumerate(secs):
-        hd,bd=s.split('\n',1); sid,ht=hd.split(' ',1); nav.append((sid,ht))
-        out.append(f'<section class="band{" alt" if j%2 else ""}" id="{sid}"><div class="in"><h2>{ht}</h2>\n{lk(bd.strip())}</div></section>')
-    prev=f'<a href="{zu(i-1)}" style="color:var(--saf)">← 図解{i-1}</a>' if i>1 else ''
-    nx=f'<a href="{zu(i+1)}" style="color:var(--saf)">図解{i+1} →</a>' if i<len(Z) else ''
-    wr(f'bhamati_kaidai/{m["f"]}',head(ZB,f'図解{i}　{m["title"]}｜Bhāmatī',f'『バーマティー』の図解{i}。{m["sub"]}')+f'''
+sys.path.insert(0,here); import figs
+MS=[]
+for p in sorted(glob.glob(here+'/m*.txt')):
+    t=open(p,encoding='utf-8').read(); m=dict(re.findall(r'^#(\w+) (.*)$',t,re.M)); a,b=map(int,(m['old']+'-'+m['old']).split('-')[:2]); m['r']=range(a,b+1)
+    m['add']={}
+    for s in re.split(r'^== ',re.sub(r'^#\w+ .*\n','',t,flags=re.M),flags=re.M)[1:]:
+        k,bd=s.split('\n',1); assert k.strip() not in m['add'],(p,k); m['add'][k.strip()]=bd
+    for k in m['add']: assert k in('top','end') or int(k.rstrip('z')) in m['r'],(p,k)
+    m['f']=os.path.basename(p)[:-4]+'.html'; MS.append(m)
+WH={o:(i,c,m) for i,m in enumerate(MS,1) for c,o in enumerate(m['r'],1)}
+if sorted(WH)!=list(range(1,len(Z)+1)): print('図解の未収録',sorted(set(range(1,len(Z)+1))-set(WH)))
+def lk(s,me=None):
+    def old(x):
+        n=int(x[1]); q=f'#z{n}'+('-'+x[2] if x[2] else '')
+        if n not in WH: return x[3]
+        i,c,m=WH[n]; lab=re.sub(r'(図解)?\d+',lambda y:(y[1] or '')+(f'{i}の{c}' if y[1] else f'{i}-{c}'),x[3],count=1)
+        return f'<a href="{"" if m is me else m["f"]}{q}">{lab}</a>'
+    s=re.sub(r'<a href="zu(\d+)\.html(?:#([\w-]+))?">(.*?)</a>',old,s)
+    s=re.sub(r'\{\{(\d+)(?:\|([^}]*))?\}\}',lambda x:f'<a href="{"" if WH[int(x[1])][2] is me else WH[int(x[1])][2]["f"]}#z{x[1]}">{x[2] or "図解%dの%d"%WH[int(x[1])][:2]}</a>',s)
+    def bl(x):
+        n=int(x[1]); assert 1<=n<=len(PARTS) and (not x[2] or 1<=int(x[2])<=PARTS[n-1]['n']),x[0]
+        return f'<a href="../bhamati_taiyaku/part{n:02d}.html{"#b"+x[2] if x[2] else ""}">第{n}冊{" b"+x[2] if x[2] else ""}</a>'
+    return re.sub(r'\[\[(\d+)(?: b(\d+))?\]\]',bl,s)
+ZC=ZB.replace('</style>',figs.CSS+'</style>',1)
+for i,m in enumerate(MS,1):
+    go=lambda n:f' <a class="go" href="#z{n}">→ くわしく</a>'
+    R=lambda k:f'<div class="add">{lk(figs.render(m["add"][k],go),m)}</div>' if k in m['add'] else ''
+    out=[];nav=[];al=0
+    def band(id_,h,b):
+        global al
+        out.append(f'<section class="band ch{" alt" if al%2 else ""}" id="{id_}"><div class="in">{h}\n{b}</div></section>'); al+=1
+    if 'top' in m['add']: band('zentai','<h2>はじめに：全体の見取り図</h2>',R('top')); nav.append(('zentai','全体の見取り図'))
+    for c,o in enumerate(m['r'],1):
+        z=Z[o-1]; b=[f'<p class="led">{lk(z["lead"],m)}</p>',R(str(o))]
+        for s in re.split(r'^@ ',z['body'],flags=re.M)[1:]:
+            hd,bd=s.split('\n',1); sid,ht=hd.split(' ',1); b.append(f'<div class="sec" id="z{o}-{sid}"><h3>{ht}</h3>\n{lk(bd.strip().replace('次の図解','次の話').replace('前の図解','前の話').replace('図解125で','{{125}}で').replace('（図解128）','（{{128}}）'),m)}</div>')
+        b.append(R(f'{o}z')); band(f'z{o}',f'<h2><span class="no_">{c}</span><span>{z["title"]}</span></h2>','\n'.join(x for x in b if x)); nav.append((f'z{o}',f'{c}　{z["title"]}'))
+    if 'end' in m['add']: band('matome','<h2>まとめ</h2>',R('end')); nav.append(('matome','まとめ'))
+    a,b=m['r'][0],m['r'][-1]; rng=f'第{a}冊' if a==b else f'第{a}〜{b}冊'; m['rng']=rng
+    prev=f'<a href="{MS[i-2]["f"]}" style="color:var(--saf)">← 図解{i-1}　{MS[i-2]["title"]}</a>' if i>1 else ''
+    nx=f'<a href="{MS[i]["f"]}" style="color:var(--saf)">図解{i+1}　{MS[i]["title"]} →</a>' if i<len(MS) else ''
+    wr(f'bhamati_kaidai/{m["f"]}',head(ZC,f'図解{i}　{m["title"]}｜Bhāmatī',f'『バーマティー』の図解{i}。{m["sub"]}')+f"""
 </head>
 <body>
 <header class="band hero"><div class="in">
 <p class="kd-site"><a href="index.html">← 図解の目次</a>　｜　<a href="../bhamati_taiyaku/index.html">対訳</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a>　｜　<a href="../index.html#vacaspati">資料一覧</a></p>
+<p class="kd-site">図解{i}　{m["part"]}</p>
 <h1>{m["title"]}</h1>
-<p class="lead">{m["lead"]}</p>
-<nav class="nav" aria-label="このページの節">{''.join(f'<a href="#{a}">{b}</a>' for a,b in nav)}</nav>
+<p class="lead">{lk(m["lead"],m)}</p>
+<nav class="nav" aria-label="このページの節">{''.join(f'<a href="#{a_}">{b_}</a>' for a_,b_ in nav)}</nav>
 </div></header>
 
 {chr(10).join(out)}
 
-<footer class="band"><div class="in"><p class="note">{PARTS[i-1]["g"]["t"].replace("・附託の論","（附託の論）")}の注釈、対訳{m["rng"]}。「第1冊 b3」などの印は、対訳の該当箇所へのリンクです。図と表は、このページのために作ったもので、原典にはありません。</p>
+<footer class="band"><div class="in"><p class="note">{m["part"]}の注釈、対訳<a href="../bhamati_taiyaku/part{a:02d}.html">{rng}</a>。「第1冊 b3」などの印は、対訳の該当箇所へのリンクです。図と表は、このページのために作ったもので、原典にはありません。</p>
 <p class="kd-site" style="display:flex;gap:16px;flex-wrap:wrap">{prev}<a href="index.html" style="color:var(--saf)">図解の目次</a>{nx}</p></div></footer>
 </body>
 </html>
-''')
-zrow=''.join(f'<tr><td><a href="{m["f"]}">{i}</a></td><td><a href="{m["f"]}">{m["title"]}</a></td><td>{m["rng"]}</td><td>{m["sub"]}</td></tr>\n' for i,m in enumerate(Z,1))
-wr('bhamati_kaidai/index.html',head(ZI,'Bhāmatī の図解','『バーマティー』の議論を図と表で整理したページの目次。').replace('td{white-space:nowrap}td:nth-child(2),td:nth-child(5){white-space:normal}','td{white-space:nowrap}td:nth-child(2),td:nth-child(4){white-space:normal}')+f'''</head>
+""")
+# 以前の304枚の住所から、新しい頁へ送る
+for o,(i,c,m) in WH.items():
+    wr(f'bhamati_kaidai/{zu(o)}',f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>図解{i}　{m["title"]}｜Bhāmatī</title><meta name="robots" content="noindex"><link rel="canonical" href="{m["f"]}"><meta http-equiv="refresh" content="0; url={m["f"]}#z{o}"></head>
+<body><p>この図解は、<a href="{m["f"]}#z{o}">図解{i}「{m["title"]}」</a>にまとめました。</p></body></html>
+""")
+zg=[]
+for i,m in enumerate(MS,1):
+    g=re.match(r'序論|第\d章',m['part'])[0]
+    if not zg or zg[-1][0]!=g: zg.append((g,[]))
+    zg[-1][1].append(f'<tr><td><a href="{m["f"]}">{i}</a></td><td><a href="{m["f"]}">{m["title"]}</a></td><td>{m["part"]}<br>{m["rng"]}</td><td>{"／".join(f"""<a href="{m["f"]}#z{o}">{Z[o-1]["title"]}</a>""" for o in m["r"])}</td></tr>')
+ZT={'序論':'序論　取りちがえの論','第1章':'第1章　聖典は、そろってブラフマンを語る','第2章':'第2章　ほかの説とぶつからないこと','第3章':'第3章　そこへ至る手だて','第4章':'第4章　得られる果報'}
+wr('bhamati_kaidai/index.html',head(ZI,'Bhāmatī の図解','『バーマティー』の議論を図と表で解説したページの目次。').replace('td{white-space:nowrap}td:nth-child(2),td:nth-child(5){white-space:normal}','td:first-child{white-space:nowrap}td:nth-child(2){min-width:11em;font-weight:700}td:nth-child(3){min-width:8em}td:nth-child(4){line-height:1.9;font-size:.92em}')+f"""</head>
 <body><main>
 <p class="crumb"><a href="../index.html#vacaspati">← 資料一覧</a>　｜　<a href="../bhamati_taiyaku/index.html">対訳</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a></p>
 <h1>Bhāmatī の図解</h1>
-<p>ヴァーチャスパティ・ミシュラ（Vācaspatimiśra）『バーマティー』の議論を、図と表で整理したものです。本文にある「第1冊 b3」などの印は、対訳の該当箇所へのリンクです。序論（附託の論）と{RN}{PT}の分がそろっています。</p>
-<div class="tw"><table>
-<thead><tr><th>#</th><th>題</th><th>対訳</th><th>主な内容</th></tr></thead>
-<tbody>
-{zrow}</tbody></table></div>
+<p>ヴァーチャスパティ・ミシュラ（Vācaspatimiśra）『バーマティー』の議論を、図と表で解説した{len(MS)}枚です。論題のまとまりごとに一枚とし、はじめに全体の見取り図、終わりにまとめを置きました。「主な内容」の題を押すと、その箇所へじかに移ります。本文にある「第1冊 b3」などの印は、対訳の該当箇所へのリンクです。</p>
+{"".join(f'<h2>{ZT[g]}</h2><div class="tw"><table><thead><tr><th>#</th><th>題</th><th>範囲</th><th>主な内容</th></tr></thead><tbody>{"".join(r)}</tbody></table></div>' for g,r in zg)}
 </main></body></html>
-''')
-print('parts',N,'sections',nsec,'blocks',nblk,'zu',len(Z),'topics',len(TOC))
+""")
+print('parts',N,'sections',nsec,'blocks',nblk,'zu',len(MS),len(Z),'topics',len(TOC))
