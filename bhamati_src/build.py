@@ -776,7 +776,7 @@ wr('bhamati_taiyaku/kanren.html',head(IB,'Bhāmatī この書を引く文献','�
 <main>
 <p class="back"><a href="index.html">← 対訳の目次</a>　｜　<a href="../bhamati_kadan.html">目次と詳しい科段</a>　｜　<a href="../bhamati_kaidai/index.html">図解</a>　｜　<a href="../index.html#vacaspati">資料一覧</a></p>
 <h1>この書を引く文献</h1>
-<p class="lede">このサイトのリンク集にある対訳のうち、『バーマティー』か著者ヴァーチャスパティ・ミシュラの説にふれるもの、ほぼ同じ文のあるものを、段ごとに結びました。全部で{len(REL)}件です。どちらの欄からも、その箇所が開きます。相手の対訳の段の下にも、ここへもどるリンクを付けています（順次公開）。</p>
+<p class="lede">このサイトのリンク集にある対訳のうち、『バーマティー』か著者ヴァーチャスパティ・ミシュラの説にふれるもの、ほぼ同じ文のあるものを、段ごとに結びました。全部で{len(REL)}件です。どちらの欄からも、その箇所が開きます。相手の対訳の段の下にも、ここへもどるリンクがあります。</p>
 <p class="lede">{'・'.join(f'<a href="#{w.split("_")[0].strip(".") or "vidhirasayana"}">{RW[w][0]}</a>（{sum(r[1]==w for r in REL)}件）' for w in RORD)}</p>
 <h2>よく引かれる所</h2>
 <div class="tw"><table class="v"><thead><tr><th>『バーマティー』の段</th><th style="white-space:nowrap">件数</th><th>引く、またはかかわる文献</th></tr></thead><tbody>
